@@ -783,12 +783,13 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5" for="m-freq">How often</label>
                 <select id="m-freq" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2.5 text-sm bg-[#FAF7F2]">
                   <option value="once">Once</option>
-                  <option value="fortnightly">Every 2 weeks (2 times a month) (3% off each visit)</option>
-                  <option value="weekly">Weekly (4 times a month) (5% off each visit)</option>
-                  <option value="twice-weekly">2 times a week (8 times a month) (8% off each visit)</option>
-                  <option value="thrice-weekly">3 times a week (12 times a month) (10% off each visit)</option>
-                  <option value="weekdays">Weekdays (5 times a week) (12% off each visit)</option>
-                  <option value="daily">Every day (15% off each visit)</option>
+                  <option value="monthly">Once a month (₦2,000 off each visit)</option>
+                  <option value="fortnightly">Every 2 weeks (2 times a month) (₦2,000 off each visit)</option>
+                  <option value="weekly">Weekly (4 times a month) (₦2,000 off each visit)</option>
+                  <option value="twice-weekly">2 times a week (8 times a month) (₦2,000 off each visit)</option>
+                  <option value="thrice-weekly">3 times a week (12 times a month) (₦2,000 off each visit)</option>
+                  <option value="weekdays">Weekdays (5 times a week) (₦2,000 off each visit)</option>
+                  <option value="daily">Every day (₦2,000 off each visit)</option>
                 </select>
               </div>
             </div>
@@ -985,20 +986,23 @@
     }
   };
 
-  // How often. Discount applies to each visit.
+  // How often. Every plan visit costs PLAN_OFF less than a one-off clean.
+  const PLAN_OFF = 2000;
   const FREQUENCIES = [
-    { key: "once", label: "Once", perMonth: 1, discount: 0 },
-    { key: "fortnightly", label: "Every 2 weeks (2 times a month)", perMonth: 2, discount: 0.03 },
-    { key: "weekly", label: "Weekly (4 times a month)", perMonth: 4, discount: 0.05 },
-    { key: "twice-weekly", label: "2 times a week (8 times a month)", perMonth: 8, discount: 0.08 },
-    { key: "thrice-weekly", label: "3 times a week (12 times a month)", perMonth: 12, discount: 0.1 },
-    { key: "weekdays", label: "Weekdays (5 times a week)", perMonth: 20, discount: 0.12 },
-    { key: "daily", label: "Every day", perMonth: 30, discount: 0.15 }
+    { key: "once", label: "Once", short: "One-off", perMonth: 1, off: 0 },
+    { key: "monthly", label: "Once a month", short: "Monthly", perMonth: 1, off: PLAN_OFF },
+    { key: "fortnightly", label: "Every 2 weeks (2 times a month)", short: "Every 2 weeks", perMonth: 2, off: PLAN_OFF },
+    { key: "weekly", label: "Weekly (4 times a month)", short: "Weekly", perMonth: 4, off: PLAN_OFF },
+    { key: "twice-weekly", label: "2 times a week (8 times a month)", short: "2 times a week", perMonth: 8, off: PLAN_OFF },
+    { key: "thrice-weekly", label: "3 times a week (12 times a month)", short: "3 times a week", perMonth: 12, off: PLAN_OFF },
+    { key: "weekdays", label: "Weekdays (5 times a week)", short: "Weekdays", perMonth: 20, off: PLAN_OFF },
+    { key: "daily", label: "Every day", short: "Every day", perMonth: 30, off: PLAN_OFF }
   ];
 
   const ADDONS = [
     { key: "oven", label: "Inside the oven", price: 4500 },
     { key: "fridge", label: "Inside the fridge", price: 4000 },
+    { key: "windows", label: "Inside windows", price: 4500 },
     { key: "sofa", label: "Sofa wash", price: 9500 },
     { key: "carpet", label: "Carpet or rug wash", price: 7000 },
     { key: "laundry", label: "Laundry and ironing (one basket)", price: 6000 },
@@ -1045,7 +1049,7 @@
     let visit = roundTo(raw * scale, 500);
 
     const freq = (rate.recurring && FREQUENCIES.find(f => f.key === (input && input.frequency))) || FREQUENCIES[0];
-    if (freq.discount) visit = roundTo(visit * (1 - freq.discount), 100);
+    if (freq.off) visit = Math.max(visit - freq.off, roundTo(visit / 2, 500));
 
     const supplies = input && input.supplies ? suppliesFee(rooms) : 0;
     const picked = new Set(Array.isArray(input && input.addons) ? input.addons : []);
@@ -1063,6 +1067,7 @@
       serviceId, service: rate.name, rooms, frequency: freq, supplies, addons,
       suggestedKeepers: suggested, extraKeepers, extraKeeperFee,
       perVisit, perMonth: perVisit * freq.perMonth, visits: freq.perMonth,
+      isPlan: freq.off > 0, savedPerMonth: freq.off * freq.perMonth,
       keepers, hours: onSite,
       crew: `${keepers} ${keepers === 1 ? KEEPER.one : KEEPER.many} · about ${onSite} ${onSite === 1 ? "hour" : "hours"}`,
       summary: describeRooms(rooms)
@@ -1089,7 +1094,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);
@@ -1568,7 +1573,9 @@
     function keeperNote(q) {
       return q.extraKeepers
         ? `${q.extraKeepers} extra, +${formatNaira(q.extraKeeperFee)}`
-        : `We suggest ${q.suggestedKeepers}. Extra ${TAKPricing.KEEPER.many} +${formatNaira(TAKPricing.EXTRA_KEEPER_FEE)} each`;
+        : q.suggestedKeepers > 1
+          ? `We suggest ${q.suggestedKeepers}. Extra ${TAKPricing.KEEPER.many} +${formatNaira(TAKPricing.EXTRA_KEEPER_FEE)} each`
+          : `Add a ${TAKPricing.KEEPER.one} to finish sooner, +${formatNaira(TAKPricing.EXTRA_KEEPER_FEE)} each`;
     }
 
     function bookFromPicker() {
@@ -1743,7 +1750,7 @@
           <div class="wrap cta">
             <div>
               <h2>Want us every week or every month?</h2>
-              <p class="lede muted">We clean homes, short-lets, offices and estates on a weekly, fortnightly or monthly schedule. Tell us what you need and we'll send a written quote.</p>
+              <p class="lede muted">Go on a plan and every visit is ₦2,000 off, with a Keeper on standby for your home. Offices and estates get a written quote.</p>
               <div class="acts">
                 <button class="btn btn-primary" onclick="openBookingModal('quote')">Get a quote</button>
                 ${routeLink("/subscription-plans", "See the plans", "btn btn-quiet")}
@@ -1876,7 +1883,7 @@
                 <div><dt>Clear scope</dt><dd>We confirm what's included before the appointment.</dd></div>
                 <div><dt>A checklist</dt><dd>Teams work through an agreed room-by-room list.</dd></div>
                 <div><dt>Written quotes</dt><dd>Jobs outside the standard list are quoted after photos or a site visit.</dd></div>
-                <div><dt>Someone to call</dt><dd>${todo("supervisor phone or email for complaints")}</dd></div>
+                <div><dt>Someone to call</dt><dd>If anything isn't right, call or WhatsApp <a class="text-link" href="tel:+2348084817489">0808 481 7489</a>, or email <a class="text-link" href="mailto:hello@takcare.com.ng">hello@takcare.com.ng</a>.</dd></div>
               </dl>
             </div>
           </div>
@@ -1884,36 +1891,155 @@
       `;
     }
 
-    // 4. PLANS
+    // 4. PLANS: a calculator. Every plan visit is TAKPricing.PLAN_OFF cheaper than a one-off clean.
+    const PLAN_SERVICES = [
+      { id: "srv-1", label: "Home cleaning", category: "cleaning" },
+      { id: "srv-14", label: "Short-let turnover", category: "shortlet" }
+    ];
+    const plan = { service: "srv-1", bedrooms: 2, bathrooms: 2, frequency: "weekly", supplies: false };
+
+    function planQuote(frequency) {
+      const srv = appState.services.find(s => s.id === plan.service);
+      if (!srv || srv.mode !== "rooms") return null;
+      return TAKPricing.quote(srv.id, {
+        rooms: { bedrooms: plan.bedrooms, bathrooms: plan.bathrooms, livingRooms: 1, kitchens: 1 },
+        frequency: frequency || plan.frequency,
+        supplies: plan.supplies
+      }, srv.basePrice);
+    }
+
+    function setPlan(field, value) {
+      plan[field] = value;
+      document.querySelectorAll(`[data-plan="${field}"]`).forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.value === value ? "true" : "false");
+      });
+      updatePlanOutput();
+    }
+
+    function stepPlan(key, delta) {
+      const c = PICKER_COUNTS.find(x => x.key === key);
+      plan[key] = Math.min(c.max, Math.max(c.min, plan[key] + delta));
+      document.getElementById("plan-" + key).textContent = plan[key];
+      document.querySelectorAll(`[data-plan-step="${key}"]`).forEach(btn => {
+        btn.disabled = btn.dataset.dir === "-1" ? plan[key] <= c.min : plan[key] >= c.max;
+      });
+      updatePlanOutput();
+    }
+
+    function planText(q) {
+      const one = planQuote("once");
+      return {
+        month: formatNaira(q.perMonth),
+        visit: `${formatNaira(q.perVisit)} a visit (one-off price ${formatNaira(one.perVisit)}), ${q.visits} ${q.visits === 1 ? "visit" : "visits"} a month`,
+        saved: `You save ${formatNaira(q.savedPerMonth)} a month`,
+        crew: q.crew
+      };
+    }
+
+    function updatePlanOutput() {
+      const q = planQuote();
+      if (!q) return;
+      const t = planText(q);
+      document.getElementById("plan-month").textContent = t.month;
+      document.getElementById("plan-visit").textContent = t.visit;
+      document.getElementById("plan-saved").textContent = t.saved;
+      document.getElementById("plan-crew").textContent = t.crew;
+      document.getElementById("plan-supplies-fee").textContent = formatNaira(TAKPricing.suppliesFee({ bedrooms: plan.bedrooms }));
+    }
+
+    function startPlan() {
+      const srv = PLAN_SERVICES.find(s => s.id === plan.service);
+      openBookingModal("book", srv.category);
+      const mSrv = document.getElementById("m-service");
+      for (let i = 0; i < mSrv.options.length; i++) {
+        if (mSrv.options[i].value === plan.service) { mSrv.selectedIndex = i; break; }
+      }
+      appState.modalRooms.bedrooms = plan.bedrooms;
+      appState.modalRooms.bathrooms = plan.bathrooms;
+      document.getElementById("m-freq").value = plan.frequency;
+      const sup = document.querySelector(`input[name="m-supplies"][value="${plan.supplies ? 1 : 0}"]`);
+      if (sup) sup.checked = true;
+      renderModalRooms();
+      recalculateModalPrice();
+    }
+
     function renderSubscriptionsPage(outlet) {
       updatePageSEO(
-        "Recurring Cleaning & Home Care Plans | TAK Care",
-        "Weekly, bi-weekly and monthly cleaning and property upkeep plans. Request a written quote for your property size.",
+        "Cleaning Plans: Weekly, Fortnightly and Monthly | TAK Care",
+        "Work out your monthly cleaning plan price. Every plan visit is ₦2,000 off, and you get a Keeper on standby.",
         "/subscription-plans",
         "OfferCatalog"
       );
-      const plans = [
-        { name: "Monthly", freq: "1 visit a month", price: todo("starting price"), desc: "Upkeep for smaller flats, offices or spaces that aren't used much." },
-        { name: "Fortnightly", freq: "2 visits a month", price: todo("starting price"), desc: "A clean every two weeks, with the same checklist each time." },
-        { name: "Weekly", freq: "4 visits a month", price: todo("starting price"), desc: "For busy households and offices with a lot of foot traffic." },
-        { name: "Your own schedule", freq: "Days and scope agreed with you", price: "Written quote", desc: "For several short-lets, estates, schools and commercial buildings." }
-      ];
+      const K = TAKPricing.KEEPER;
+      const off = formatNaira(TAKPricing.PLAN_OFF);
+      const plans = TAKPricing.FREQUENCIES.filter(f => f.off);
+      const q = planQuote();
+      const t = q ? planText(q) : { month: "", visit: "", saved: "", crew: "" };
+      const chip = (field, value, label) =>
+        `<button type="button" class="chip" data-plan="${field}" data-value="${value}" aria-pressed="${plan[field] === value}" onclick="setPlan('${field}', '${value}')">${label}</button>`;
+
       outlet.innerHTML = `
         <section class="band">
           <div class="wrap">
             <div class="sec-head">
-              <h1>Regular cleaning plans</h1>
-              <p class="lede">Set a schedule for your home, office, short-let or estate. The price depends on the size of the property, where it is and what's on the checklist.</p>
+              <h1>Cleaning plans</h1>
+              <p class="lede">Choose how often we come. Every plan visit costs ${off} less than a one-off clean, and you get a ${K.one} on standby for your home.</p>
             </div>
-            <div class="rows">
-              ${plans.map(p => `
-                <div class="plan">
-                  <div><h2 style="font-size:1.5rem">${p.name}</h2><small>${p.freq}</small></div>
-                  <p class="muted">${p.desc}</p>
-                  <div class="plan-price">${p.price}</div>
-                  <button class="btn btn-primary btn-sm" onclick="openBookingModal('quote')">Get a quote</button>
-                </div>
-              `).join("")}
+            <dl class="items">
+              <div><dt>A ${K.one} on standby</dt><dd>The same ${K.one} comes each time and keeps your days free for you. Need help between visits? Call us and we send your ${K.one} first.</dd></div>
+              <div><dt>${off} off every visit</dt><dd>Weekly, every 2 weeks, once a month or more often. The more often we come, the more you save each month.</dd></div>
+              <div><dt>The same checklist</dt><dd>Your ${K.one} learns your home and works through the same room-by-room list each visit.</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="picker" aria-labelledby="plan-title">
+          <div class="wrap">
+            <h2 id="plan-title">Work out your plan</h2>
+            <p class="picker-intro">The price includes one living room and one kitchen. You can add more rooms and extras when you book.</p>
+
+            <fieldset>
+              <legend>Service</legend>
+              <div class="chips">${PLAN_SERVICES.map(x => chip("service", x.id, x.label)).join("")}</div>
+            </fieldset>
+            <fieldset>
+              <legend>How often</legend>
+              <div class="chips">${plans.map(f => chip("frequency", f.key, f.short)).join("")}</div>
+            </fieldset>
+            <div class="counts-row">
+              ${PICKER_COUNTS.map(c => `
+                <fieldset>
+                  <legend>${c.label}</legend>
+                  <div class="stepper">
+                    <button type="button" data-plan-step="${c.key}" data-dir="-1" aria-label="One less: ${c.label.toLowerCase()}" onclick="stepPlan('${c.key}', -1)" ${plan[c.key] <= c.min ? "disabled" : ""}>&minus;</button>
+                    <output id="plan-${c.key}" aria-live="polite">${plan[c.key]}</output>
+                    <button type="button" data-plan-step="${c.key}" data-dir="1" aria-label="One more: ${c.label.toLowerCase()}" onclick="stepPlan('${c.key}', 1)" ${plan[c.key] >= c.max ? "disabled" : ""}>+</button>
+                  </div>
+                </fieldset>`).join("")}
+            </div>
+
+            <div class="picker-out">
+              <div>
+                <span class="price-label">Price a month</span>
+                <output id="plan-month" class="price" aria-live="polite">${t.month}</output>
+                <p class="price-note" id="plan-visit">${t.visit}</p>
+                <p class="price-note"><b id="plan-saved">${t.saved}</b> · <span id="plan-crew">${t.crew}</span></p>
+              </div>
+              <label class="bq">
+                <input type="checkbox" ${plan.supplies ? "checked" : ""} onchange="plan.supplies = this.checked; updatePlanOutput();" />
+                <span>Bring cleaning supplies (+<span id="plan-supplies-fee">${formatNaira(TAKPricing.suppliesFee({ bedrooms: plan.bedrooms }))}</span> a visit)</span>
+              </label>
+              <button class="btn btn-gold" onclick="startPlan()">Start this plan</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-paper">
+          <div class="wrap cta">
+            <div>
+              <h2>Offices, estates and several short-lets</h2>
+              <p class="lede muted">For bigger places we agree the days and the checklist with you, then send a written price.</p>
+              <div class="acts"><button class="btn btn-primary" onclick="openBookingModal('quote')">Get a quote</button></div>
             </div>
           </div>
         </section>
@@ -2232,7 +2358,8 @@
       document.getElementById("m-keepers-less").disabled = q.extraKeepers <= 0;
       document.getElementById("m-keepers-more").disabled = q.keepers >= TAKPricing.MAX_KEEPERS;
       document.getElementById("m-keepers-note").textContent =
-        `We suggest ${q.suggestedKeepers} for these rooms. Each extra ${K.one} is +${formatNaira(TAKPricing.EXTRA_KEEPER_FEE)} a visit, and the job finishes sooner.`;
+        (q.suggestedKeepers > 1 ? `We suggest ${q.suggestedKeepers} for these rooms. ` : "") +
+        `Each extra ${K.one} is +${formatNaira(TAKPricing.EXTRA_KEEPER_FEE)} a visit, and the job finishes sooner.`;
     }
 
     function renderModalAddons() {
@@ -2318,8 +2445,8 @@
       banner.innerHTML = roomPriced
         ? "<strong>Priced room by room.</strong> On the next step, set the rooms, how often, and whether we bring supplies. The price changes as you go."
         : "<strong>Set price.</strong> Any extras you add on the next step are added to it.";
-      live.textContent = q.visits > 1 ? `${formatNaira(q.perVisit)} a visit` : formatNaira(q.perVisit);
-      crew.textContent = q.visits > 1 ? `${formatNaira(q.perMonth)} a month · ${q.crew}` : q.crew;
+      live.textContent = q.isPlan ? `${formatNaira(q.perVisit)} a visit` : formatNaira(q.perVisit);
+      crew.textContent = q.isPlan ? `${formatNaira(q.perMonth)} a month · ${q.crew}` : q.crew;
       return q.perVisit;
     }
 
@@ -2348,7 +2475,7 @@
       document.getElementById("rev-service").textContent = srv ? srv.name : "";
       document.getElementById("rev-property").textContent = q && q.summary ? `${propType}: ${q.summary}` : propType;
       document.getElementById("rev-location").textContent = document.getElementById("m-location").value;
-      document.getElementById("rev-schedule").textContent = `${dateVal}, ${document.getElementById("m-time").value}${q && q.visits > 1 ? ", " + q.frequency.label.toLowerCase() : ""}`;
+      document.getElementById("rev-schedule").textContent = `${dateVal}, ${document.getElementById("m-time").value}${q && q.isPlan ? ", " + q.frequency.label.toLowerCase() : ""}`;
       document.getElementById("rev-addons").textContent = extras.length ? extras.join(", ") : "None";
 
       if (priceVal === 0) {
@@ -2357,7 +2484,7 @@
         nextBtn.textContent = "Send quote request";
       } else {
         document.getElementById("rev-workflow-tag").textContent = q.crew || "Booking";
-        document.getElementById("rev-total").textContent = q.visits > 1
+        document.getElementById("rev-total").textContent = q.isPlan
           ? `${formatNaira(q.perVisit)} a visit (${formatNaira(q.perMonth)} a month)`
           : formatNaira(q.perVisit);
         nextBtn.textContent = "Confirm booking";

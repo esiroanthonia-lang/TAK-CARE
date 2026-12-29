@@ -39,20 +39,23 @@
     }
   };
 
-  // How often. Discount applies to each visit.
+  // How often. Every plan visit costs PLAN_OFF less than a one-off clean.
+  const PLAN_OFF = 2000;
   const FREQUENCIES = [
-    { key: "once", label: "Once", perMonth: 1, discount: 0 },
-    { key: "fortnightly", label: "Every 2 weeks (2 times a month)", perMonth: 2, discount: 0.03 },
-    { key: "weekly", label: "Weekly (4 times a month)", perMonth: 4, discount: 0.05 },
-    { key: "twice-weekly", label: "2 times a week (8 times a month)", perMonth: 8, discount: 0.08 },
-    { key: "thrice-weekly", label: "3 times a week (12 times a month)", perMonth: 12, discount: 0.1 },
-    { key: "weekdays", label: "Weekdays (5 times a week)", perMonth: 20, discount: 0.12 },
-    { key: "daily", label: "Every day", perMonth: 30, discount: 0.15 }
+    { key: "once", label: "Once", short: "One-off", perMonth: 1, off: 0 },
+    { key: "monthly", label: "Once a month", short: "Monthly", perMonth: 1, off: PLAN_OFF },
+    { key: "fortnightly", label: "Every 2 weeks (2 times a month)", short: "Every 2 weeks", perMonth: 2, off: PLAN_OFF },
+    { key: "weekly", label: "Weekly (4 times a month)", short: "Weekly", perMonth: 4, off: PLAN_OFF },
+    { key: "twice-weekly", label: "2 times a week (8 times a month)", short: "2 times a week", perMonth: 8, off: PLAN_OFF },
+    { key: "thrice-weekly", label: "3 times a week (12 times a month)", short: "3 times a week", perMonth: 12, off: PLAN_OFF },
+    { key: "weekdays", label: "Weekdays (5 times a week)", short: "Weekdays", perMonth: 20, off: PLAN_OFF },
+    { key: "daily", label: "Every day", short: "Every day", perMonth: 30, off: PLAN_OFF }
   ];
 
   const ADDONS = [
     { key: "oven", label: "Inside the oven", price: 4500 },
     { key: "fridge", label: "Inside the fridge", price: 4000 },
+    { key: "windows", label: "Inside windows", price: 4500 },
     { key: "sofa", label: "Sofa wash", price: 9500 },
     { key: "carpet", label: "Carpet or rug wash", price: 7000 },
     { key: "laundry", label: "Laundry and ironing (one basket)", price: 6000 },
@@ -99,7 +102,7 @@
     let visit = roundTo(raw * scale, 500);
 
     const freq = (rate.recurring && FREQUENCIES.find(f => f.key === (input && input.frequency))) || FREQUENCIES[0];
-    if (freq.discount) visit = roundTo(visit * (1 - freq.discount), 100);
+    if (freq.off) visit = Math.max(visit - freq.off, roundTo(visit / 2, 500));
 
     const supplies = input && input.supplies ? suppliesFee(rooms) : 0;
     const picked = new Set(Array.isArray(input && input.addons) ? input.addons : []);
@@ -117,6 +120,7 @@
       serviceId, service: rate.name, rooms, frequency: freq, supplies, addons,
       suggestedKeepers: suggested, extraKeepers, extraKeeperFee,
       perVisit, perMonth: perVisit * freq.perMonth, visits: freq.perMonth,
+      isPlan: freq.off > 0, savedPerMonth: freq.off * freq.perMonth,
       keepers, hours: onSite,
       crew: `${keepers} ${keepers === 1 ? KEEPER.one : KEEPER.many} · about ${onSite} ${onSite === 1 ? "hour" : "hours"}`,
       summary: describeRooms(rooms)
@@ -143,7 +147,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);
