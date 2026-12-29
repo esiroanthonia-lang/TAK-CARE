@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="seo-title">TAK Care | Cleaning, Home Care, Property Care & Facilities Management in Nigeria</title>
+  <meta id="seo-description" name="description" content="Professional residential & commercial cleaning, home organisation, property care, short-let turnover, and facilities management across Lagos, Abuja & Port Harcourt. Book online or request a quote." />
+  <link id="seo-canonical" rel="canonical" href="https://takcare.ng/" />
+  <meta property="og:type" content="website" />
+  <meta id="og-title" property="og:title" content="TAK Care | Cleaning, Home & Property Care — We care for your space." />
+  <meta id="og-description" property="og:description" content="Complete cleaning, home care, property care, short-let support and facilities management for Nigerian homes and commercial properties." />
+
+  <!-- Fonts: Fraunces (Editorial Display) & Plus Jakarta Sans (Clean UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            editorial: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#0A2917',
+              900: '#0F3D22',
+              800: '#14532D',
+              700: '#166534',
+              logo: '#0F5C2E',
+            },
+            ivory: {
+              50: '#FDFCFA',
+              100: '#FAF7F2',
+              200: '#F4EFE6',
+              300: '#E5DFD3',
+            },
+            champagne: {
+              400: '#DFC48C',
+              500: '#C8A96A',
+              600: '#B5924C',
+              logo: '#D4A237',
+              700: '#8F6F30',
+            },
+            charcoal: '#14281D',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Dynamic Structured Data (JSON-LD) -->
+  <script id="seo-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HousekeepingService",
+    "name": "TAK Care",
+    "slogan": "We care for your space.",
+    "description": "Professional cleaning, home care, property care, short-let turnover support and facilities management across Nigeria.",
+    "url": "https://takcare.ng/",
+    "areaServed": ["Lagos", "Abuja", "Port Harcourt"],
+    "priceRange": "₦₦"
+  }
+  </script>
+
+  <style>
+    :root {
+      --tak-forest-deep: #0A2917;
+      --tak-forest: #0F3D22;
+      --tak-forest-mid: #14532D;
+      --tak-ivory: #FAF7F2;
+      --tak-ivory-soft: #F4EFE6;
+      --tak-rule: #E5DFD3;
+      --tak-gold: #C8A96A;
+      --tak-gold-ink: #8F6F30;
+      --tak-ink: #14281D;
+      --tak-muted: #4A5950;
+    }
+    body {
+      background-color: var(--tak-ivory);
+      color: var(--tak-ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-editorial {
+      letter-spacing: -0.02em;
+    }
+    /* Accessible keyboard focus */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--tak-gold);
+      outline-offset: 2px;
+    }
+    /* Architectural card — quiet borders, restrained elevation */
+    .arch-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--tak-rule);
+      border-radius: 3px;
+    }
+    .arch-card-gold {
+      background-color: #FFFFFF;
+      border: 1px solid var(--tak-gold);
+      border-radius: 3px;
+    }
+    /* Refined sentence-case section label (replaces noisy ALL-CAPS eyebrow) */
+    .eyebrow-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--tak-gold-ink);
+    }
+    .eyebrow-label::before {
+      content: "";
+      display: inline-block;
+      width: 1.5rem;
+      height: 1px;
+      background-color: var(--tak-gold);
+    }
+    /* Plain, accessible hover & focus states — no scroll animations */
+    .page-enter {
+      animation: none;
+    }
+    /* Toast notification */
+    #tak-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    #tak-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0F3D22] selection:text-[#FAF7F2]">
+
+  <!-- TOP UTILITY & PORTAL SWITCHER BAR -->
+  <div class="bg-[#0A2917] text-[#FAF7F2] border-b border-[#C8A96A]/35 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-semibold tracking-wider uppercase text-[#DFC48C]">TAK Care Operational Platform</span>
+        <span class="text-[#FAF7F2]/30">|</span>
+        <button onclick="toggleSeoInspector()" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#14532D] hover:bg-[#166534] border border-[#C8A96A]/50 rounded-sm text-[#FAF7F2] font-medium transition">
+          <svg class="w-3.5 h-3.5 text-[#DFC48C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          <span>Inspect Page SEO Metadata</span>
+        </button>
+      </div>
+
+      <!-- 3-View Platform Switcher -->
+      <div class="flex items-center gap-1.5" role="tablist" aria-label="Platform View Switcher">
+        <button id="tab-btn-public" onclick="switchPlatformView('public')" class="px-3 py-1.5 rounded-sm font-semibold uppercase tracking-wider bg-[#C8A96A] text-[#0A2917] transition">
+          Public Website
+        </button>
+        <button id="tab-btn-customer" onclick="switchPlatformView('customer')" class="px-3 py-1.5 rounded-sm font-semibold uppercase tracking-wider bg-[#0F3D22] text-[#FAF7F2] border border-[#C8A96A]/40 hover:border-[#C8A96A] transition">
+          Customer Portal (<span id="nav-cust-count">2</span>)
+        </button>
+        <button id="tab-btn-admin" onclick="switchPlatformView('admin')" class="px-3 py-1.5 rounded-sm font-semibold uppercase tracking-wider bg-[#0F3D22] text-[#FAF7F2] border border-[#C8A96A]/40 hover:border-[#C8A96A] transition">
+          Admin Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Live SEO Metadata Inspector -->
+    <div id="seo-inspector-drawer" class="hidden bg-[#0F3D22] border-t border-[#C8A96A]/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid md:grid-cols-4 gap-4 text-xs">
+        <div class="bg-[#0A2917] p-3 border border-[#C8A96A]/30 rounded-sm">
+          <div class="text-[#DFC48C] uppercase font-bold tracking-wider mb-1">Active Route &amp; Canonical</div>
+          <div id="insp-route" class="font-mono text-[#FAF7F2] break-all">https://takcare.ng/</div>
+        </div>
+        <div class="bg-[#0A2917] p-3 border border-[#C8A96A]/30 rounded-sm">
+          <div class="text-[#DFC48C] uppercase font-bold tracking-wider mb-1">Document &lt;title&gt;</div>
+          <div id="insp-title" class="text-[#FAF7F2] leading-snug">TAK Care | Cleaning, Home Care, Property Care &amp; Facilities Management in Nigeria</div>
+        </div>
+        <div class="bg-[#0A2917] p-3 border border-[#C8A96A]/30 rounded-sm">
+          <div class="text-[#DFC48C] uppercase font-bold tracking-wider mb-1">Meta Description</div>
+          <div id="insp-desc" class="text-[#FAF7F2]/85 leading-snug">Professional residential &amp; commercial cleaning, home organisation, property care, short-let turnover, and facilities management.</div>
+        </div>
+        <div class="bg-[#0A2917] p-3 border border-[#C8A96A]/30 rounded-sm">
+          <div class="text-[#DFC48C] uppercase font-bold tracking-wider mb-1">Active JSON-LD Schema</div>
+          <div id="insp-schema" class="font-mono text-[#DFC48C]">HousekeepingService + FAQPage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY NAVIGATION HEADER -->
+  <header id="main-header" class="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#E5DFD3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-24">
+        <!-- Custom Uploaded TAK Care Logo Lockup (Star-Free Inline SVG) -->
+        <a href="#/" onclick="navigateRoute('/'); return false;" class="flex items-center py-1" aria-label="TAK Care Home">
+          <svg class="h-14 sm:h-16 w-auto" viewBox="0 0 430 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAK Care — Cleaning, Home & Property Care">
+            <defs>
+              <linearGradient id="takGoldGradHeader" x1="12" y1="62" x2="145" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D4A237"/>
+                <stop offset="55%" stop-color="#E5B94C"/>
+                <stop offset="100%" stop-color="#C8962E"/>
+              </linearGradient>
+            </defs>
+            <!-- Pitched Roof with Left Chimney (Stars Removed) -->
+            <path d="M36 46V31C36 29.3 37.3 28 39 28H49C50.7 28 52 29.3 52 31V35L81 14L142 56C143.5 57 142.8 59.5 141 59.5H133L81 24L29 59.5H21C19.2 59.5 18.5 57 20 56L36 46Z" fill="#0F5C2E"/>
+            <!-- 2x2 Warm Gold Windowpane -->
+            <rect x="70" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="82" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="70" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="82" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+            <!-- Forest Green Leaf with White Inner Vein -->
+            <path d="M62 96C62 76 82 65 107 62C118 60.5 127 57 132 53C131 73 118 92 94 96C80 98.5 68 97.5 62 96Z" fill="#0F5C2E"/>
+            <path d="M65 95C78 82 96 73 119 66" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Golden Crescent Swoosh -->
+            <path d="M54 46C22 62 11 92 26 108C42 124 92 115 139 87C95 106 51 109 39 95C29 83 36 62 54 46Z" fill="url(#takGoldGradHeader)"/>
+            <!-- TAK Care Wordmark -->
+            <text x="148" y="81" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5" fill="#0F5C2E">TAK</text>
+            <text x="263" y="81" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="54" letter-spacing="-1" fill="#0F5C2E">Care</text>
+            <!-- Horizontal Gold Underline Bar -->
+            <rect x="144" y="89" width="272" height="3.5" rx="1.5" fill="#D4A237"/>
+            <!-- Subtitle -->
+            <text x="146" y="114" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18.5" letter-spacing="-0.2" fill="#0F5C2E">Cleaning, Home &amp; Property Care</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#14281D]" aria-label="Main Navigation">
+          <a href="#/" onclick="navigateRoute('/'); return false;" class="hover:text-[#0F5C2E] transition">Home</a>
+          <a href="#/about" onclick="navigateRoute('/about'); return false;" class="hover:text-[#0F5C2E] transition">About Us</a>
+
+          <!-- Services Dropdown -->
+          <div class="relative group py-3">
+            <button class="inline-flex items-center gap-1 hover:text-[#0F5C2E] transition">
+              <span>Our Services</span>
+              <svg class="w-3.5 h-3.5 text-[#8F6F30]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="hidden group-hover:block absolute left-0 top-full w-72 bg-white border border-[#C8A96A] shadow-xl rounded-sm py-2 z-50">
+              <a href="#/services/cleaning-services" onclick="navigateRoute('/services/cleaning-services'); return false;" class="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#14281D] hover:bg-[#FAF7F2] hover:text-[#0F5C2E] border-b border-[#E5DFD3]/60">
+                1. Cleaning Services
+                <span class="block text-[11px] font-normal normal-case tracking-normal text-[#57534E] mt-0.5">Residential, deep, post-construction &amp; commercial</span>
+              </a>
+              <a href="#/services/home-care" onclick="navigateRoute('/services/home-care'); return false;" class="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#14281D] hover:bg-[#FAF7F2] hover:text-[#0F5C2E] border-b border-[#E5DFD3]/60">
+                2. Home Care
+                <span class="block text-[11px] font-normal normal-case tracking-normal text-[#57534E] mt-0.5">Laundry, ironing, wardrobe &amp; pantry organisation</span>
+              </a>
+              <a href="#/services/property-care" onclick="navigateRoute('/services/property-care'); return false;" class="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#14281D] hover:bg-[#FAF7F2] hover:text-[#0F5C2E] border-b border-[#E5DFD3]/60">
+                3. Property Care
+                <span class="block text-[11px] font-normal normal-case tracking-normal text-[#57534E] mt-0.5">Visual inspections, maintenance &amp; tenant handover</span>
+              </a>
+              <a href="#/services/facilities-management" onclick="navigateRoute('/services/facilities-management'); return false;" class="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#14281D] hover:bg-[#FAF7F2] hover:text-[#0F5C2E] border-b border-[#E5DFD3]/60">
+                4. Facilities Management
+                <span class="block text-[11px] font-normal normal-case tracking-normal text-[#57534E] mt-0.5">Corporate janitorial, common-area &amp; estate support</span>
+              </a>
+              <a href="#/services/short-let-property-support" onclick="navigateRoute('/services/short-let-property-support'); return false;" class="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#14281D] hover:bg-[#FAF7F2] hover:text-[#0F5C2E]">
+                5. Short-let &amp; Property Support
+                <span class="block text-[11px] font-normal normal-case tracking-normal text-[#57534E] mt-0.5">Turnover cleaning, fresh linen &amp; guest preparation</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="#/subscription-plans" onclick="navigateRoute('/subscription-plans'); return false;" class="hover:text-[#0F5C2E] transition">Subscription Plans</a>
+          <a href="#/projects" onclick="navigateRoute('/projects'); return false;" class="hover:text-[#0F5C2E] transition">Projects</a>
+          <a href="#/faq" onclick="navigateRoute('/faq'); return false;" class="hover:text-[#0F5C2E] transition">FAQs</a>
+          <a href="#/contact" onclick="navigateRoute('/contact'); return false;" class="hover:text-[#0F5C2E] transition">Contact</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <button onclick="openBookingModal('quote')" class="px-4 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-[#0F3D22] bg-[#FAF7F2] border border-[#C8A96A] hover:bg-[#F4EFE6] transition">
+            Request a Quote
+          </button>
+          <button onclick="openBookingModal('book')" class="px-5 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#0F3D22] hover:bg-[#14532D] border border-[#0F3D22] transition">
+            Book a Service
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-sm border border-[#E5DFD3] text-[#0F3D22]" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-6 pt-3 border-t border-[#E5DFD3] space-y-2 text-sm">
+        <a href="#/" onclick="navigateRoute('/'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-[#14281D]">Home</a>
+        <a href="#/about" onclick="navigateRoute('/about'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-[#14281D]">About Us</a>
+        <div class="pl-3 border-l-2 border-[#C8A96A] space-y-1.5 py-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Service Pages</div>
+          <a href="#/services/cleaning-services" onclick="navigateRoute('/services/cleaning-services'); toggleMobileMenu(); return false;" class="block py-1 text-[#14281D]">Cleaning Services</a>
+          <a href="#/services/home-care" onclick="navigateRoute('/services/home-care'); toggleMobileMenu(); return false;" class="block py-1 text-[#14281D]">Home Care</a>
+          <a href="#/services/property-care" onclick="navigateRoute('/services/property-care'); toggleMobileMenu(); return false;" class="block py-1 text-[#14281D]">Property Care</a>
+          <a href="#/services/facilities-management" onclick="navigateRoute('/services/facilities-management'); toggleMobileMenu(); return false;" class="block py-1 text-[#14281D]">Facilities Management</a>
+          <a href="#/services/short-let-property-support" onclick="navigateRoute('/services/short-let-property-support'); toggleMobileMenu(); return false;" class="block py-1 text-[#14281D]">Short-let &amp; Property Support</a>
+        </div>
+        <a href="#/subscription-plans" onclick="navigateRoute('/subscription-plans'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-[#14281D]">Subscription Plans</a>
+        <a href="#/projects" onclick="navigateRoute('/projects'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-[#14281D]">Projects &amp; Gallery</a>
+        <a href="#/faq" onclick="navigateRoute('/faq'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-[#14281D]">FAQs</a>
+        <a href="#/contact" onclick="navigateRoute('/contact'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-[#14281D]">Contact Us</a>
+        <div class="grid grid-cols-2 gap-2 pt-3">
+          <button onclick="openBookingModal('quote'); toggleMobileMenu();" class="py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-[#0F3D22] bg-[#FAF7F2] border border-[#C8A96A]">Request a Quote</button>
+          <button onclick="openBookingModal('book'); toggleMobileMenu();" class="py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#0F3D22]">Book a Service</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC WEBSITE (MULTI-PAGE SEO ROUTER CONTAINER)              -->
+  <!-- ===================================================================== -->
+  <main id="platform-public">
+    <div id="public-route-outlet"></div>
+
+    <!-- FOOTER (With Full Star-Free TAK Care Logo Lockup & Internal Links to All 5 SEO Service Pages) -->
+    <footer class="bg-[#0A2917] text-[#FAF7F2]/85 border-t border-[#C8A96A]/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#C8A96A]/25">
+          <div class="space-y-4">
+            <!-- Full Brand Lockup on Warm Ivory Card (Includes Tagline & Tapered Gold Rules, Zero Stars) -->
+            <div class="bg-[#FAF7F2] p-4 rounded-sm border border-[#C8A96A] inline-block">
+              <svg class="h-20 w-auto" viewBox="0 0 430 162" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAK Care — Cleaning, Home & Property Care. We care for your space.">
+                <defs>
+                  <linearGradient id="takGoldGradFooter" x1="12" y1="62" x2="145" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D4A237"/>
+                    <stop offset="55%" stop-color="#E5B94C"/>
+                    <stop offset="100%" stop-color="#C8962E"/>
+                  </linearGradient>
+                </defs>
+                <!-- Pitched Roof with Left Chimney (Stars Removed) -->
+                <path d="M36 46V31C36 29.3 37.3 28 39 28H49C50.7 28 52 29.3 52 31V35L81 14L142 56C143.5 57 142.8 59.5 141 59.5H133L81 24L29 59.5H21C19.2 59.5 18.5 57 20 56L36 46Z" fill="#0F5C2E"/>
+                <!-- 2x2 Warm Gold Windowpane -->
+                <rect x="70" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+                <rect x="82" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+                <rect x="70" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+                <rect x="82" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+                <!-- Forest Green Leaf with White Inner Vein -->
+                <path d="M62 96C62 76 82 65 107 62C118 60.5 127 57 132 53C131 73 118 92 94 96C80 98.5 68 97.5 62 96Z" fill="#0F5C2E"/>
+                <path d="M65 95C78 82 96 73 119 66" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Golden Crescent Swoosh -->
+                <path d="M54 46C22 62 11 92 26 108C42 124 92 115 139 87C95 106 51 109 39 95C29 83 36 62 54 46Z" fill="url(#takGoldGradFooter)"/>
+                <!-- TAK Care Wordmark -->
+                <text x="148" y="81" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5" fill="#0F5C2E">TAK</text>
+                <text x="263" y="81" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="54" letter-spacing="-1" fill="#0F5C2E">Care</text>
+                <!-- Horizontal Gold Bar -->
+                <rect x="144" y="89" width="272" height="3.5" rx="1.5" fill="#D4A237"/>
+                <!-- Subtitle -->
+                <text x="146" y="114" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18.5" letter-spacing="-0.2" fill="#0F5C2E">Cleaning, Home &amp; Property Care</text>
+                <!-- Tapered Gold Lines + Italicized Tagline -->
+                <polygon points="36,143 86,141.8 86,144.2" fill="#D4A237"/>
+                <text x="215" y="148" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="500" font-size="21" fill="#0F5C2E">We care for your space.</text>
+                <polygon points="394,143 344,141.8 344,144.2" fill="#D4A237"/>
+              </svg>
+            </div>
+            <p class="text-xs text-[#FAF7F2]/75 leading-relaxed">
+              TAK Care — Cleaning, Home &amp; Property Care. We provide practical cleaning, home care, property care and facilities management solutions for homes, businesses and properties across Nigeria.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#DFC48C] mb-4">Quick Links</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#/" onclick="navigateRoute('/'); return false;" class="hover:text-[#DFC48C] transition">Home</a></li>
+              <li><a href="#/about" onclick="navigateRoute('/about'); return false;" class="hover:text-[#DFC48C] transition">About Us</a></li>
+              <li><a href="#/subscription-plans" onclick="navigateRoute('/subscription-plans'); return false;" class="hover:text-[#DFC48C] transition">Subscription Plans</a></li>
+              <li><a href="#/projects" onclick="navigateRoute('/projects'); return false;" class="hover:text-[#DFC48C] transition">Projects &amp; Gallery</a></li>
+              <li><a href="#/contact" onclick="navigateRoute('/contact'); return false;" class="hover:text-[#DFC48C] transition">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#DFC48C] mb-4">Our Services (SEO Pages)</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#/services/cleaning-services" onclick="navigateRoute('/services/cleaning-services'); return false;" class="hover:text-[#DFC48C] transition">Cleaning Services</a></li>
+              <li><a href="#/services/home-care" onclick="navigateRoute('/services/home-care'); return false;" class="hover:text-[#DFC48C] transition">Home Care</a></li>
+              <li><a href="#/services/property-care" onclick="navigateRoute('/services/property-care'); return false;" class="hover:text-[#DFC48C] transition">Property Care</a></li>
+              <li><a href="#/services/facilities-management" onclick="navigateRoute('/services/facilities-management'); return false;" class="hover:text-[#DFC48C] transition">Facilities Management</a></li>
+              <li><a href="#/services/short-let-property-support" onclick="navigateRoute('/services/short-let-property-support'); return false;" class="hover:text-[#DFC48C] transition">Short-let &amp; Property Support</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#DFC48C] mb-4">Customer Support</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#/faq" onclick="navigateRoute('/faq'); return false;" class="hover:text-[#DFC48C] transition">Frequently Asked Questions</a></li>
+              <li><button onclick="openBookingModal('book')" class="hover:text-[#DFC48C] transition">Book a Service</button></li>
+              <li><button onclick="openBookingModal('quote')" class="hover:text-[#DFC48C] transition">Request a Quote</button></li>
+              <li><button onclick="switchPlatformView('customer')" class="hover:text-[#DFC48C] transition">Customer Account Login</button></li>
+              <li class="pt-2 text-xs text-[#FAF7F2]/65">Service Coverage: Lagos (Island &amp; Mainland), Abuja FCT &amp; Port Harcourt</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/65">
+          <div>&copy; 2026 TAK Care. All rights reserved. We care for your space.</div>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#/careers" onclick="navigateRoute('/careers'); return false;" class="hover:text-[#DFC48C]">Careers</a>
+            <span>&bull;</span>
+            <a href="#/privacy-policy" onclick="navigateRoute('/privacy-policy'); return false;" class="hover:text-[#DFC48C]">Privacy Policy</a>
+            <span>&bull;</span>
+            <a href="#/terms-and-conditions" onclick="navigateRoute('/terms-and-conditions'); return false;" class="hover:text-[#DFC48C]">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: CUSTOMER ACCOUNT DASHBOARD                                    -->
+  <!-- ===================================================================== -->
+  <section id="platform-customer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#E5DFD3]">
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:block bg-white p-2.5 rounded-sm border border-[#E5DFD3]">
+          <svg class="h-11 w-auto" viewBox="0 0 155 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M36 46V31C36 29.3 37.3 28 39 28H49C50.7 28 52 29.3 52 31V35L81 14L142 56C143.5 57 142.8 59.5 141 59.5H133L81 24L29 59.5H21C19.2 59.5 18.5 57 20 56L36 46Z" fill="#0F5C2E"/>
+            <rect x="70" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="82" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="70" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="82" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+            <path d="M62 96C62 76 82 65 107 62C118 60.5 127 57 132 53C131 73 118 92 94 96C80 98.5 68 97.5 62 96Z" fill="#0F5C2E"/>
+            <path d="M65 95C78 82 96 73 119 66" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M54 46C22 62 11 92 26 108C42 124 92 115 139 87C95 106 51 109 39 95C29 83 36 62 54 46Z" fill="#D4A237"/>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow-label">Your TAK Care Account</div>
+          <h1 class="font-editorial font-bold text-2xl sm:text-3xl text-[#0F3D22] mt-1">Welcome Back, Adebayo Johnson</h1>
+          <p class="text-sm text-[#57534E]">Manage your bookings, saved Nigerian properties, active subscription visits, quotations and receipts.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openBookingModal('book')" class="px-4 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#0F3D22] hover:bg-[#14532D]">
+          + New Service Booking
+        </button>
+        <button onclick="switchPlatformView('public')" class="px-4 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider text-[#0F3D22] bg-white border border-[#E5DFD3] hover:bg-[#FAF7F2]">
+          Back to Website
+        </button>
+      </div>
+    </div>
+
+    <!-- Customer Summary Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Active Bookings &amp; Quotes</div>
+        <div id="cust-stat-bookings" class="font-editorial font-bold text-3xl text-[#0F3D22] mt-2">2</div>
+        <div class="text-xs text-[#57534E] mt-1">Synced live with TAK Care dispatch</div>
+      </div>
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Active Subscription</div>
+        <div class="font-editorial font-bold text-2xl text-[#0F3D22] mt-2">Standard Plan</div>
+        <div class="text-xs text-[#57534E] mt-1">2 visits/month &bull; 1 visit remaining</div>
+      </div>
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Saved Properties</div>
+        <div id="cust-stat-props" class="font-editorial font-bold text-3xl text-[#0F3D22] mt-2">2</div>
+        <div class="text-xs text-[#57534E] mt-1">Lekki Phase 1 &amp; Ikeja GRA</div>
+      </div>
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Payment Standing</div>
+        <div class="font-editorial font-bold text-2xl text-[#0F3D22] mt-2">Verified</div>
+        <div class="text-xs text-[#57534E] mt-1">Paystack / Bank Transfer enabled</div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- My Bookings & Quotations -->
+      <div class="lg:col-span-2 arch-card p-6">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#E5DFD3]">
+          <h2 class="font-editorial font-bold text-xl text-[#0F3D22]">My Bookings &amp; Quotation Requests</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8F6F30]">Live Status</span>
+        </div>
+        <div id="customer-bookings-list" class="space-y-4"></div>
+      </div>
+
+      <!-- My Saved Nigerian Properties -->
+      <div class="arch-card p-6 space-y-5">
+        <div class="pb-3 border-b border-[#E5DFD3]">
+          <h2 class="font-editorial font-bold text-xl text-[#0F3D22]">My Saved Properties</h2>
+          <p class="text-xs text-[#57534E] mt-1">Reuse property dimensions for faster checkout.</p>
+        </div>
+        <div id="customer-properties-list" class="space-y-3"></div>
+        <form onsubmit="addSavedProperty(event)" class="pt-3 border-t border-[#E5DFD3] space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Save Another Property</div>
+          <input id="new-prop-label" type="text" required placeholder="Label (e.g., Victoria Island Short-Let)" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-xs bg-[#FAF7F2]" />
+          <select id="new-prop-type" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-xs bg-[#FAF7F2]">
+            <option value="3-Bedroom Flat">3-Bedroom Flat</option>
+            <option value="Terrace Duplex + 1-Room BQ">Terrace Duplex + 1-Room BQ</option>
+            <option value="Semi-Detached Duplex + 1-Room BQ">Semi-Detached Duplex + 1-Room BQ</option>
+            <option value="Fully Detached Duplex + 2-Room BQ">Fully Detached Duplex + 2-Room BQ</option>
+            <option value="Mini Flat (Room & Parlour)">Mini Flat (Room &amp; Parlour)</option>
+            <option value="Short-Let / Serviced Apartment">Short-Let / Serviced Apartment</option>
+          </select>
+          <input id="new-prop-addr" type="text" required placeholder="Street & Area (e.g., Admiralty Way, Lekki Phase 1)" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-xs bg-[#FAF7F2]" />
+          <button type="submit" class="w-full py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider bg-[#0F3D22] text-[#FAF7F2] hover:bg-[#14532D]">
+            Save Property Address
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: CENTRAL ADMINISTRATION DASHBOARD                              -->
+  <!-- ===================================================================== -->
+  <section id="platform-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#E5DFD3]">
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:block bg-white p-2.5 rounded-sm border border-[#E5DFD3]">
+          <svg class="h-11 w-auto" viewBox="0 0 155 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M36 46V31C36 29.3 37.3 28 39 28H49C50.7 28 52 29.3 52 31V35L81 14L142 56C143.5 57 142.8 59.5 141 59.5H133L81 24L29 59.5H21C19.2 59.5 18.5 57 20 56L36 46Z" fill="#0F5C2E"/>
+            <rect x="70" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="82" y="45" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="70" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+            <rect x="82" y="57" width="9" height="9" rx="1" fill="#D4A237"/>
+            <path d="M62 96C62 76 82 65 107 62C118 60.5 127 57 132 53C131 73 118 92 94 96C80 98.5 68 97.5 62 96Z" fill="#0F5C2E"/>
+            <path d="M65 95C78 82 96 73 119 66" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M54 46C22 62 11 92 26 108C42 124 92 115 139 87C95 106 51 109 39 95C29 83 36 62 54 46Z" fill="#D4A237"/>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow-label">Management Control Centre</div>
+          <h1 class="font-editorial font-bold text-2xl sm:text-3xl text-[#0F3D22] mt-1">TAK Care Administration Dashboard</h1>
+          <p class="text-sm text-[#57534E]">Manage bookings, prepare quotations, assign staff teams, adjust live service prices and review quality checklists.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 self-start">
+        <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider text-[#8F6F30] bg-[#FAF7F2] border border-[#C8A96A] hover:bg-[#F4EFE6]">
+          Reset Demo Data
+        </button>
+        <button onclick="switchPlatformView('public')" class="px-4 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider text-[#0F3D22] bg-white border border-[#E5DFD3] hover:bg-[#FAF7F2]">
+          Exit Admin View
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin KPI Bar -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Confirmed Revenue</div>
+        <div id="admin-kpi-rev" class="font-editorial font-bold text-2xl text-[#0F3D22] mt-2">₦85,000</div>
+        <div class="text-xs text-[#57534E] mt-1">Updated automatically on booking/payment</div>
+      </div>
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Total Pipeline Orders</div>
+        <div id="admin-kpi-orders" class="font-editorial font-bold text-2xl text-[#0F3D22] mt-2">2</div>
+        <div class="text-xs text-[#57534E] mt-1">Bookings &amp; pending quotations</div>
+      </div>
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Active Field Teams</div>
+        <div class="font-editorial font-bold text-2xl text-[#0F3D22] mt-2">4 Supervisors</div>
+        <div class="text-xs text-[#57534E] mt-1">Lagos Island, Mainland &amp; Abuja</div>
+      </div>
+      <div class="arch-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Service Coverage Areas</div>
+        <div class="font-editorial font-bold text-2xl text-[#0F3D22] mt-2">12 Districts</div>
+        <div class="text-xs text-[#57534E] mt-1">Automated location check active</div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Bookings & Quotations Queue -->
+      <div class="lg:col-span-2 arch-card p-6">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#E5DFD3]">
+          <h2 class="font-editorial font-bold text-xl text-[#0F3D22]">Bookings, Quotations &amp; Staff Assignment</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8F6F30]">Admin Actions</span>
+        </div>
+        <div id="admin-bookings-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Service & Live Naira Pricing Manager -->
+      <div class="arch-card p-6 space-y-5">
+        <div class="pb-3 border-b border-[#E5DFD3]">
+          <h2 class="font-editorial font-bold text-xl text-[#0F3D22]">Service &amp; Pricing Controls</h2>
+          <p class="text-xs text-[#57534E] mt-1">Edit base Naira rates or toggle instant booking vs. quotation mode without a developer.</p>
+        </div>
+        <div id="admin-services-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4-STEP INTERACTIVE BOOKING & QUOTATION MODAL (NIGERIAN PROPERTIES)    -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-[#0A2917]/75 backdrop-blur-xs overflow-y-auto">
+    <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+      <div class="bg-white border border-[#C8A96A] rounded-sm max-w-3xl w-full shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="bg-[#0F3D22] text-[#FAF7F2] px-6 py-5 flex items-center justify-between border-b border-[#C8A96A]">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-[#DFC48C]">TAK Care Scheduling &amp; Quotations</div>
+            <h2 id="modal-heading" class="font-editorial font-bold text-xl sm:text-2xl mt-0.5">Book a Service with TAK Care</h2>
+          </div>
+          <button onclick="closeBookingModal()" class="p-2 rounded-sm border border-[#C8A96A]/40 text-[#FAF7F2] hover:bg-[#14532D]" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="grid grid-cols-4 bg-[#FAF7F2] border-b border-[#E5DFD3] text-xs font-bold uppercase tracking-wider">
+          <div id="step-tab-1" class="py-3 px-3 text-center border-b-2 border-[#0F3D22] text-[#0F3D22]">1. Service</div>
+          <div id="step-tab-2" class="py-3 px-3 text-center text-[#57534E]">2. Property</div>
+          <div id="step-tab-3" class="py-3 px-3 text-center text-[#57534E]">3. Schedule</div>
+          <div id="step-tab-4" class="py-3 px-3 text-center text-[#57534E]">4. Review</div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- STEP 1: Service Category & Specific Service -->
+          <div id="modal-step-1" class="space-y-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-2">Select Service Category</label>
+              <select id="m-category" onchange="populateModalServices()" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2] focus:outline-none focus:border-[#0F3D22]">
+                <option value="cleaning">Cleaning Services (Residential, Deep &amp; Commercial)</option>
+                <option value="home">Home Care (Laundry, Ironing &amp; Home Organisation)</option>
+                <option value="property">Property Care (Inspections, Maintenance &amp; Handover)</option>
+                <option value="facilities">Facilities Management (Commercial &amp; Estate Support)</option>
+                <option value="shortlet">Short-let &amp; Property Support (Turnover &amp; Linen)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-2">Select Specific Service</label>
+              <select id="m-service" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2] focus:outline-none focus:border-[#0F3D22]"></select>
+            </div>
+            <div id="m-mode-banner" class="p-4 bg-[#FAF7F2] border-l-2 border-[#C8A96A] text-xs text-[#14281D]"></div>
+          </div>
+
+          <!-- STEP 2: Nigerian Property Details & Add-Ons -->
+          <div id="modal-step-2" class="hidden space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Nigerian Property Type</label>
+                <select id="m-prop-type" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2.5 text-sm bg-[#FAF7F2]">
+                  <option value="Self-Contain (Self-Con)" data-mult="0.8">Self-Contain ("Self-Con")</option>
+                  <option value="Mini Flat (Room & Parlour)" data-mult="0.95">Mini Flat (Room &amp; Parlour)</option>
+                  <option value="2-Bedroom Flat" data-mult="1.1">2-Bedroom Flat</option>
+                  <option value="3-Bedroom Flat" data-mult="1.25" selected>3-Bedroom Flat</option>
+                  <option value="Bungalow (Detached / Semi-Detached)" data-mult="1.45">Bungalow (Detached / Semi-Detached)</option>
+                  <option value="Terrace Duplex" data-mult="1.55">Terrace Duplex</option>
+                  <option value="Semi-Detached Duplex" data-mult="1.75">Semi-Detached Duplex</option>
+                  <option value="Fully Detached Duplex" data-mult="2.0">Fully Detached Duplex</option>
+                  <option value="Maisonette / Penthouse" data-mult="1.85">Maisonette / Penthouse</option>
+                  <option value="Short-Let / Serviced Apartment" data-mult="1.15">Short-Let / Serviced Apartment</option>
+                  <option value="Lock-Up Shop / Office Space" data-mult="1.6">Lock-Up Shop / Office Space</option>
+                  <option value="Residential Estate / Commercial Facility" data-mult="2.2">Residential Estate / Commercial Facility</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Service District / City</label>
+                <select id="m-location" onchange="checkServiceLocation()" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2.5 text-sm bg-[#FAF7F2]">
+                  <option value="Lekki Phase 1 / Ikate, Lagos">Lekki Phase 1 / Ikate, Lagos</option>
+                  <option value="Victoria Island / Ikoyi, Lagos">Victoria Island / Ikoyi, Lagos</option>
+                  <option value="Ajah / Sangotedo, Lagos">Ajah / Sangotedo, Lagos</option>
+                  <option value="Ikeja GRA / Maryland, Lagos">Ikeja GRA / Maryland, Lagos</option>
+                  <option value="Yaba / Surulere, Lagos">Yaba / Surulere, Lagos</option>
+                  <option value="Magodo / Omole Phase 1, Lagos">Magodo / Omole Phase 1, Lagos</option>
+                  <option value="Maitama / Wuse II, Abuja">Maitama / Wuse II, Abuja</option>
+                  <option value="Gwarinpa / Jahi, Abuja">Gwarinpa / Jahi, Abuja</option>
+                  <option value="GRA Phase 2, Port Harcourt">GRA Phase 2, Port Harcourt</option>
+                  <option value="Other Location (Coverage Check)">Other Location (Coverage Check)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="m-location-notice" class="hidden p-3 bg-[#FAF7F2] border-l-2 border-[#B5924C] text-xs text-[#8F6F30]">
+              Note: Locations outside our primary Lagos, Abuja, and Port Harcourt zones undergo a quick coverage &amp; logistics confirmation before dispatch.
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Bedrooms / Rooms</label>
+                <select id="m-rooms" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
+                  <option value="1">1 Room</option>
+                  <option value="2">2 Rooms</option>
+                  <option value="3" selected>3 Rooms</option>
+                  <option value="4">4 Rooms</option>
+                  <option value="5">5+ Rooms</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Bathrooms / Toilets</label>
+                <select id="m-baths" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
+                  <option value="1">1 Bath</option>
+                  <option value="2">2 Baths</option>
+                  <option value="3" selected>3 Baths (+Visitor)</option>
+                  <option value="4">4 Baths</option>
+                  <option value="5">5+ Baths</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Boys' Quarters (BQ)</label>
+                <select id="m-bq" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
+                  <option value="0">None</option>
+                  <option value="1">1-Room BQ (+₦5,000)</option>
+                  <option value="2">2-Room BQ (+₦10,000)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Property Condition</label>
+                <select id="m-condition" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
+                  <option value="Routine / Occupied">Routine / Occupied</option>
+                  <option value="Vacant / Move-In Ready">Vacant / Move-In</option>
+                  <option value="Post-Renovation / Dusty">Post-Renovation / Dusty</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <label class="inline-flex items-center gap-2.5 text-xs font-semibold text-[#14281D] cursor-pointer">
+                <input id="m-compound" type="checkbox" onchange="recalculateModalPrice()" class="w-4 h-4 accent-[#0F3D22] rounded-sm" />
+                <span>Include External Compound / Interlocking Paving Sweeping &amp; Washing (+₦8,000)</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Street Address / Estate Name</label>
+              <input id="m-address" type="text" placeholder="e.g., Plot 14, Admiralty Way, Lekki Phase 1" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2 text-sm bg-[#FAF7F2]" />
+            </div>
+
+            <!-- Optional Service Add-Ons -->
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-2">Optional Service Add-Ons</div>
+              <div class="grid sm:grid-cols-3 gap-2 text-xs">
+                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Oven Cleaning" data-price="4500" onchange="recalculateModalPrice()">Oven Clean</span>
+                  <span class="font-bold text-[#0F3D22]">₦4,500</span>
+                </label>
+                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Refrigerator Cleaning" data-price="4000" onchange="recalculateModalPrice()">Fridge Clean</span>
+                  <span class="font-bold text-[#0F3D22]">₦4,000</span>
+                </label>
+                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Sofa Upholstery Clean" data-price="9500" onchange="recalculateModalPrice()">Sofa Clean</span>
+                  <span class="font-bold text-[#0F3D22]">₦9,500</span>
+                </label>
+                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Carpet & Rug Wash" data-price="7000" onchange="recalculateModalPrice()">Carpet / Rug</span>
+                  <span class="font-bold text-[#0F3D22]">₦7,000</span>
+                </label>
+                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Laundry & Ironing Basket" data-price="6000" onchange="recalculateModalPrice()">Laundry/Iron</span>
+                  <span class="font-bold text-[#0F3D22]">₦6,000</span>
+                </label>
+                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Fresh Linen & Towel Change" data-price="5000" onchange="recalculateModalPrice()">Linen Change</span>
+                  <span class="font-bold text-[#0F3D22]">₦5,000</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Date, Frequency & Customer Details -->
+          <div id="modal-step-3" class="hidden space-y-4">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Preferred Date</label>
+                <input id="m-date" type="date" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Arrival Window</label>
+                <select id="m-time" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]">
+                  <option value="08:00 AM - 10:00 AM">08:00 AM - 10:00 AM</option>
+                  <option value="10:30 AM - 12:30 PM">10:30 AM - 12:30 PM</option>
+                  <option value="01:30 PM - 03:30 PM">01:30 PM - 03:30 PM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Frequency</label>
+                <select id="m-frequency" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]">
+                  <option value="One-Time Appointment">One-Time Appointment</option>
+                  <option value="Weekly Recurring">Weekly Recurring</option>
+                  <option value="Bi-Weekly (Twice Monthly)">Bi-Weekly (Twice Monthly)</option>
+                  <option value="Monthly Recurring">Monthly Recurring</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Full Name</label>
+                <input id="m-name" type="text" value="Adebayo Johnson" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Phone / WhatsApp</label>
+                <input id="m-phone" type="tel" value="+234 803 555 0194" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Email Address</label>
+                <input id="m-email" type="email" value="adebayo.johnson@example.ng" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Special Instructions / Access Notes</label>
+              <textarea id="m-notes" rows="2" placeholder="Estate gate pass instructions, fragile surfaces, or specific rooms to prioritise..." class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2 text-sm bg-[#FAF7F2]"></textarea>
+            </div>
+          </div>
+
+          <!-- STEP 4: Review & Confirm -->
+          <div id="modal-step-4" class="hidden space-y-5">
+            <div class="bg-[#FAF7F2] border border-[#C8A96A] p-5 rounded-sm space-y-3 text-sm">
+              <div class="flex items-center justify-between border-b border-[#E5DFD3] pb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">Order Summary</span>
+                <span id="rev-workflow-tag" class="px-2.5 py-1 bg-[#0F3D22] text-[#FAF7F2] text-xs font-bold uppercase tracking-wider rounded-sm">Direct Booking</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div><span class="text-[#57534E]">Service:</span> <strong id="rev-service" class="text-[#0F3D22]"></strong></div>
+                <div><span class="text-[#57534E]">Property:</span> <strong id="rev-property" class="text-[#0F3D22]"></strong></div>
+                <div><span class="text-[#57534E]">Location:</span> <strong id="rev-location" class="text-[#0F3D22]"></strong></div>
+                <div><span class="text-[#57534E]">Schedule:</span> <strong id="rev-schedule" class="text-[#0F3D22]"></strong></div>
+                <div class="sm:col-span-2"><span class="text-[#57534E]">Extras &amp; Add-Ons:</span> <strong id="rev-addons" class="text-[#0F3D22]">None</strong></div>
+              </div>
+              <div class="pt-3 border-t border-[#E5DFD3] flex items-center justify-between">
+                <span class="font-semibold text-[#14281D]">Estimated Total / Quotation Status</span>
+                <span id="rev-total" class="font-editorial font-bold text-2xl text-[#0F3D22]">₦35,000</span>
+              </div>
+            </div>
+
+            <div id="modal-confirmation-box" class="hidden p-5 bg-[#0F3D22] text-[#FAF7F2] border border-[#C8A96A] rounded-sm space-y-2">
+              <div class="text-xs font-bold uppercase tracking-widest text-[#DFC48C]">Request Recorded &amp; Synced</div>
+              <div id="modal-conf-msg" class="text-sm leading-relaxed"></div>
+              <div class="pt-2 flex flex-wrap gap-2">
+                <button onclick="closeBookingModal(); switchPlatformView('customer');" class="px-4 py-2 rounded-sm bg-[#C8A96A] text-[#0A2917] text-xs font-bold uppercase tracking-wider">
+                  View in Customer Portal
+                </button>
+                <button onclick="closeBookingModal(); switchPlatformView('admin');" class="px-4 py-2 rounded-sm bg-[#14532D] text-[#FAF7F2] border border-[#C8A96A]/50 text-xs font-bold uppercase tracking-wider">
+                  Open in Admin Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Navigation Footer -->
+          <div id="modal-nav-footer" class="mt-8 pt-5 border-t border-[#E5DFD3] flex items-center justify-between">
+            <button id="m-prev-btn" onclick="changeModalStep(-1)" class="invisible px-4 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-[#0F3D22] bg-[#FAF7F2] border border-[#E5DFD3]">
+              Previous Step
+            </button>
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#8F6F30]">Live Estimate</div>
+                <div id="m-live-price" class="font-editorial font-bold text-lg text-[#0F3D22]">₦31,250</div>
+              </div>
+              <button id="m-next-btn" onclick="changeModalStep(1)" class="px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#0F3D22] hover:bg-[#14532D]">
+                Continue
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION & FLOATING WHATSAPP QUICK SUPPORT                  -->
+  <!-- ===================================================================== -->
+  <div id="tak-toast" role="status" aria-live="polite">
+    <div class="bg-[#0A2917] text-[#FAF7F2] border border-[#C8A96A] px-5 py-3 rounded-sm shadow-2xl text-xs font-semibold flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-[#DFC48C]"></span>
+      <span id="tak-toast-msg">Saved successfully.</span>
+    </div>
+  </div>
+
+  <!-- MOBILE-FIRST STICKY ACTION BAR (Phone, WhatsApp, Request a Quote) -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F3D22] text-[#FAF7F2] border-t border-[#C8A96A] grid grid-cols-3 text-xs font-semibold">
+    <a href="tel:+2348000000000" class="py-3.5 text-center border-r border-[#C8A96A]/40 hover:bg-[#14532D] transition">Call</a>
+    <a href="https://wa.me/2348035550194?text=Hello%20TAK%20Care%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="py-3.5 text-center border-r border-[#C8A96A]/40 hover:bg-[#14532D] transition">WhatsApp</a>
+    <button onclick="openBookingModal('quote')" class="py-3.5 text-center bg-[#C8A96A] text-[#0A2917] font-bold hover:bg-[#B5924C] transition">Request a quote</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA, SEO ROUTER & LIVE PLATFORM LOGIC                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // Curated High-Resolution Photography (Spotless Homes, Workplaces, Short-Lets & Properties)
+    const IMAGES = {
+      heroHome: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+      cleaning: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+      homeCare: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
+      propertyCare: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      facilities: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      shortlet: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80",
+      kitchen: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+      living: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
+    };
+
+    // Core Service Catalog & SEO Page Definitions (Strictly TAK Care — Zero Nestcare/Childcare)
+    const SERVICE_PAGES = {
+      "cleaning-services": {
+        slug: "/services/cleaning-services",
+        name: "Cleaning Services",
+        seoTitle: "Residential & Commercial Cleaning Services in Nigeria | TAK Care",
+        seoDesc: "Professional regular home cleaning, deep cleaning, move-in/move-out, post-construction, office, upholstery and carpet cleaning across Lagos, Abuja & Port Harcourt.",
+        h1: "Professional Cleaning for Homes and Businesses",
+        eyebrow: "Service Category 01 — Residential & Commercial Hygiene",
+        heroImage: IMAGES.cleaning,
+        heroAlt: "Spotless modern marble bathroom and clean residential interior maintained by TAK Care",
+        lead: "A clean space makes a difference to how you live, work and feel. TAK Care provides residential and commercial cleaning services designed to keep your environment clean, comfortable and presentable—available as one-time appointments or recurring schedules.",
+        disclaimer: "Specialist clinical decontamination, regulated healthcare waste management, high-level external glazing, and hazardous industrial cleaning are only undertaken where the necessary qualifications, equipment and regulatory approvals are in place.",
+        groups: [
+          {
+            title: "Residential Cleaning Services",
+            items: [
+              { name: "Regular Home Cleaning", desc: "Routine dusting, sweeping, mopping, surface sanitisation, kitchen and bathroom cleaning, and waste removal." },
+              { name: "Deep Home Cleaning", desc: "Detailed attention to hard-to-reach surfaces, degreasing kitchens, descaling bathrooms, skirting boards and fixtures." },
+              { name: "One-Time Cleaning", desc: "Standalone cleaning appointment without committing to a recurring schedule." },
+              { name: "Move-In Cleaning", desc: "Full room, cabinet, floor, kitchen and bathroom preparation before you settle into a new home." },
+              { name: "Move-Out Cleaning", desc: "Thorough end-of-tenancy cleaning before landlord inspection, handover or a new occupant's arrival." },
+              { name: "Post-Construction & Post-Renovation Cleaning", desc: "Removal of fine cement dust, paint specks, builder residue and debris to prepare newly built or renovated spaces for occupation." },
+              { name: "Kitchen Cleaning", desc: "Focused cleaning of external cabinets, countertops, sinks, backsplashes and external appliance surfaces." },
+              { name: "Bathroom & Toilet Cleaning", desc: "Detailed sanitisation of toilets, shower enclosures, bathtubs, sinks, mirrors and wall/floor tiles." },
+              { name: "Window & Glass Cleaning", desc: "Streak-free cleaning of accessible windows, sliding glass doors and mirrors." },
+              { name: "Balcony & Terrace Cleaning", desc: "Sweeping, washing and dust removal for accessible residential balconies and terraces." }
+            ]
+          },
+          {
+            title: "Commercial & Institutional Cleaning",
+            items: [
+              { name: "Office Cleaning", desc: "Scheduled or one-time care for workstations, boardrooms, receptions, kitchenettes and staff washrooms." },
+              { name: "Retail & Showroom Cleaning", desc: "Neat, welcoming presentation for shops, boutiques and commercial showrooms." },
+              { name: "Restaurant & Commercial Kitchen Cleaning", desc: "Agreed dining space, floor and kitchen hygiene cleaning tailored to establishment standards." },
+              { name: "Hotel & Hospitality Cleaning", desc: "Common areas, lobbies and guest-facing space cleaning support." },
+              { name: "School & Educational Facility Cleaning", desc: "Classrooms, administrative offices, corridors and washrooms for clean learning environments." },
+              { name: "Clinic & Healthcare Facility Cleaning", desc: "Approved non-clinical and general healthcare area cleaning using appropriate hygiene protocols." },
+              { name: "Gym & Fitness Centre Cleaning", desc: "Workout floors, locker rooms, washrooms and agreed equipment surface cleaning." },
+              { name: "Warehouse & Industrial Space Cleaning", desc: "General warehouse floor and storage space cleaning subject to prior site assessment." },
+              { name: "Event Venue Cleaning", desc: "Pre-event preparation and post-event waste clearance, floor washing and washroom restoration." }
+            ]
+          },
+          {
+            title: "Specialist Surface & Upholstery Care",
+            items: [
+              { name: "Upholstery Cleaning", desc: "Fabric-safe stain and dust extraction for sofas, armchairs and upholstered dining chairs." },
+              { name: "Carpet & Rug Cleaning", desc: "Deep dirt removal and fibre refreshment tailored to rug material and condition." },
+              { name: "Mattress Cleaning", desc: "Surface dust, allergen and ordinary stain treatment for residential and hospitality mattresses." },
+              { name: "Floor Scrubbing & Polishing", desc: "Machine scrubbing and surface treatment for porcelain tiles, marble, granite and terrazzo." },
+              { name: "Oven Cleaning", desc: "Detailed interior degreasing of accessible oven cavities, racks and trays." },
+              { name: "Refrigerator Cleaning", desc: "Sanitisation of accessible interior shelves, drawers and exterior surfaces once emptied." },
+              { name: "Pressure Washing", desc: "High-pressure washing for interlocking driveways, walkways, compounds and suitable external walls." }
+            ]
+          }
+        ],
+        addons: ["Oven Cleaning (₦4,500)", "Refrigerator Cleaning (₦4,000)", "Sofa Upholstery Cleaning (₦9,500)", "Carpet & Rug Cleaning (₦7,000)", "Interior Window Cleaning (₦4,500)", "External Interlocking Compound Wash (₦8,000)"],
+        faqs: [
+          { q: "Do I need to provide cleaning materials and equipment?", a: "The arrangement for cleaning materials and equipment is confirmed during booking or quotation, depending on the selected service." },
+          { q: "How is post-construction cleaning priced?", a: "Because renovation dust and residue vary widely, post-construction cleaning is routed for a rapid quotation review—you can upload photos or request a site check." }
+        ]
+      },
+      "home-care": {
+        slug: "/services/home-care",
+        name: "Home Care",
+        seoTitle: "Home Care, Laundry, Ironing & Home Organisation | TAK Care",
+        seoDesc: "Practical household support in Nigeria including laundry, ironing, wardrobe organisation, kitchen & pantry decluttering, and home refresh packages.",
+        h1: "Practical Support for a More Organised Home",
+        eyebrow: "Service Category 02 — Household Organisation & Garment Care",
+        heroImage: IMAGES.homeCare,
+        heroAlt: "Neatly organised residential living space and wardrobe arranged by TAK Care Home Care",
+        lead: "Taking care of a home involves more than keeping it clean. Laundry, ironing, organisation and everyday household tasks take up valuable time. TAK Care's Home Care services provide structured, practical support for a calmer living environment.",
+        disclaimer: "During decluttering and organisation assignments, all decisions regarding discarding, donating or disposing of personal belongings remain strictly with the customer.",
+        groups: [
+          {
+            title: "Laundry & Ironing Services",
+            items: [
+              { name: "Laundry Services", desc: "Washing, drying, folding and sorting of everyday clothing, bed linen and towels, with collection and delivery where available." },
+              { name: "Ironing Services", desc: "Careful pressing and hanging/folding of workwear, shirts, trousers, everyday clothing and selected household fabrics." }
+            ]
+          },
+          {
+            title: "Home Organisation & Refresh",
+            items: [
+              { name: "Wardrobe Organisation", desc: "Categorising and arranging clothing, shoes and accessories for effortless daily access." },
+              { name: "Kitchen & Pantry Organisation", desc: "Arranging kitchen cabinets, shelves, countertops, food items and household supplies." },
+              { name: "General Decluttering & Storage Organisation", desc: "Sorting cupboards, utility rooms and household storage areas to maximise usable space." },
+              { name: "Home Refresh", desc: "Combined bed linen change, surface tidying, high-use area cleaning and living space preparation before visitors arrive." },
+              { name: "Household Support", desc: "Agreed practical assistance including basic restocking, pre-travel/post-travel home preparation and household errands." }
+            ]
+          }
+        ],
+        addons: ["Extra Ironing Bundle (₦4,500)", "Bed Linen & Towel Change (₦5,000)", "Wardrobe Re-arrangement (₦8,000)", "Pantry Labelling & Sorting (₦7,500)"],
+        faqs: [
+          { q: "How are laundry and ironing priced?", a: "Laundry and ironing can be booked by estimated basket/item count or bundled alongside a regular home cleaning appointment." },
+          { q: "Can I combine Home Organisation with Deep Cleaning?", a: "Yes. Many homeowners book a Deep Clean first, followed by Wardrobe and Kitchen Organisation." }
+        ]
+      },
+      "property-care": {
+        slug: "/services/property-care",
+        name: "Property Care",
+        seoTitle: "Property Inspection, Upkeep & Maintenance Coordination | TAK Care",
+        seoDesc: "Scheduled visual property inspections, maintenance coordination, tenant turnover handover and property preparation for landlords and diaspora property owners.",
+        h1: "Better Care for the Properties You Own and Manage",
+        eyebrow: "Service Category 03 — Landlord, Investor & Diaspora Property Support",
+        heroImage: IMAGES.propertyCare,
+        heroAlt: "Well-maintained residential duplex exterior managed under TAK Care Property Care",
+        lead: "Owning or managing a property comes with ongoing responsibilities. From routine visual inspections to preparing properties for new occupants and coordinating repairs, TAK Care helps homeowners, landlords, diaspora investors and property managers protect their assets.",
+        disclaimer: "TAK Care property inspections provide a documented visual condition check of visible surfaces, fittings and cleanliness—not a structural, engineering, electrical safety or legal certification inspection. Specialist technical repairs are referred to appropriately qualified providers.",
+        groups: [
+          {
+            title: "Property Care & Landlord Support",
+            items: [
+              { name: "Property Inspection (With Photo Report)", desc: "Visual checks of walls, floors, doors, windows, visible plumbing/electrical concerns, cleanliness and common areas with photographic documentation." },
+              { name: "Property Maintenance Coordination", desc: "Sourcing, scheduling and monitoring approved technicians for plumbing, electrical, painting, carpentry, AC servicing, generator and water pump upkeep." },
+              { name: "Property Preparation", desc: "Complete cleaning, floor/window care, waste removal and visual checks before property viewing, inspection or handover." },
+              { name: "Scheduled Property Upkeep", desc: "Periodic visits for unoccupied homes or investment properties to air rooms, check cleanliness and report emerging maintenance needs." },
+              { name: "Tenant Turnover & Handover Support", desc: "End-of-tenancy condition check, deep cleaning and handover readiness between outgoing and incoming occupants." }
+            ]
+          }
+        ],
+        addons: ["Photographic Condition Report (Included)", "Post-Tenancy Deep Clean", "Generator & AC Service Coordination", "External Compound Pressure Wash (₦8,000)"],
+        faqs: [
+          { q: "Can I request property inspections if I live abroad or outside the city?", a: "Yes. Our Property Inspection and Scheduled Upkeep services are specifically structured for absentee landlords and property investors who need reliable visual updates." },
+          { q: "Does TAK Care carry out structural or heavy electrical repairs directly?", a: "TAK Care coordinates and monitors approved, qualified technicians for specialist trades while handling cleaning, preparation and reporting directly." }
+        ]
+      },
+      "facilities-management": {
+        slug: "/services/facilities-management",
+        name: "Facilities Management",
+        seoTitle: "Commercial & Residential Estate Facilities Management | TAK Care",
+        seoDesc: "Integrated janitorial management, common-area estate upkeep, grounds maintenance coordination and facility reporting for Nigerian businesses and estates.",
+        h1: "Reliable Support for Better-Managed Facilities",
+        eyebrow: "Service Category 04 — Corporate, Commercial & Estate Operations",
+        heroImage: IMAGES.facilities,
+        heroAlt: "Clean executive commercial office space maintained by TAK Care Facilities Management",
+        lead: "Maintaining a commercial building, school, retail complex or residential estate requires consistent supervision and structured follow-up. TAK Care partners with organisations and estate managers to support smooth day-to-day facility care.",
+        disclaimer: "Corporate and estate facilities arrangements are tailored to facility size, footfall, operating hours and service-level reporting requirements following an initial site assessment.",
+        groups: [
+          {
+            title: "Integrated Facilities Support",
+            items: [
+              { name: "Cleaning & Janitorial Management", desc: "Supervised daily or scheduled office, washroom, floor and shared-space cleaning plus agreed washroom consumable replenishment." },
+              { name: "Facility Maintenance Coordination", desc: "Coordinated response and follow-up for plumbing, electrical, air-conditioning, generator, water system and minor building repairs." },
+              { name: "Common-Area & Estate Support", desc: "Consistent care for estate gatehouses, lobbies, staircases, corridors, shared washrooms, walkways and parking areas." },
+              { name: "Grounds & External Maintenance Coordination", desc: "Coordination of landscaping, garden upkeep, external sweeping, waste collection and pressure washing." },
+              { name: "Facility Monitoring & Reporting", desc: "Scheduled facility checklists, maintenance logs, completion reports and corrective action tracking." },
+              { name: "Corporate Facilities Support", desc: "Customised multi-location service agreements for corporate offices, retail chains and institutions." }
+            ]
+          }
+        ],
+        addons: ["Washroom Consumables Management", "Quarterly Floor Scrubbing & Polishing", "External Paving Pressure Wash", "Dedicated Site Supervisor"],
+        faqs: [
+          { q: "Can TAK Care manage multiple office branches or estate blocks?", a: "Yes. We prepare consolidated corporate proposals covering multiple locations with scheduled reporting." },
+          { q: "How do we start a Facilities Management arrangement?", a: "Click Request a Quote to submit your facility type, number of floors/units and required frequency—our operations team will schedule a site walkthrough." }
+        ]
+      },
+      "short-let-property-support": {
+        slug: "/services/short-let-property-support",
+        name: "Short-let & Property Support",
+        seoTitle: "Short-Let Turnover Cleaning & Linen Support in Nigeria | TAK Care",
+        seoDesc: "Fast guest-ready short-let apartment turnover cleaning, fresh bed linen & towel changes, laundry coordination and post-checkout condition checks.",
+        h1: "Keep Your Property Ready for Every Arrival",
+        eyebrow: "Service Category 05 — Serviced Apartments & Short-Let Hosts",
+        heroImage: IMAGES.shortlet,
+        heroAlt: "Hotel-grade bedroom and fresh bed linen prepared by TAK Care Short-Let Support",
+        lead: "Short-let apartments and serviced rentals depend on fast, dependable turnarounds and spotless presentation between guest stays. Whether you manage a single studio or a portfolio of apartments, TAK Care keeps every unit guest-ready.",
+        disclaimer: "Post-checkout condition checks document visible damage, missing agreed inventory items or urgent maintenance issues immediately so hosts can act before the next check-in.",
+        groups: [
+          {
+            title: "Short-Let Host & Operator Services",
+            items: [
+              { name: "Short-let Turnover Cleaning", desc: "Complete bedroom, bathroom, kitchen, living area, floor and balcony reset between guest checkout and check-in." },
+              { name: "Bed Linen & Towel Changes", desc: "Stripping used bedding, dressing beds to hospitality standard and arranging fresh bath and hand towels." },
+              { name: "Guest-Ready Property Preparation", desc: "Final visual styling, welcome amenity restocking and room-by-room readiness verification." },
+              { name: "Laundry Coordination", desc: "Collection, washing, drying and pressing of apartment bedsheets, duvet covers and towels." },
+              { name: "Property Condition Checks", desc: "Immediate post-checkout inspection to flag visible damage, missing items or plumbing/AC faults." },
+              { name: "Recurring Short-let Support", desc: "Priority retainer packages for hosts and property managers operating multiple short-let units." }
+            ]
+          }
+        ],
+        addons: ["Fresh Linen & Towel Change (₦5,000)", "Linen Wash & Press Bundle (₦6,000)", "Post-Checkout Damage Photo Check (₦3,500)", "Deep Upholstery Refresh (₦9,500)"],
+        faqs: [
+          { q: "Can we schedule same-day turnovers between morning checkout and afternoon check-in?", a: "Yes. Recurring short-let partners receive priority scheduling windows tailored to standard checkout/check-in times." },
+          { q: "Do you report damages or missing items left by guests?", a: "Yes. Our team carries out a visual condition check on arrival and sends photographic notes if any visible damage or missing items are spotted." }
+        ]
+      }
+    };
+
+    // Live Operational State (Synchronized across Public Website, Customer Portal & Admin Dashboard)
+    const appState = {
+      currentRoute: "/",
+      currentPlatformView: "public",
+      modalStep: 1,
+      modalMode: "book",
+      services: [
+        { id: "srv-1", category: "cleaning", name: "Regular Home Cleaning", basePrice: 25000, mode: "fixed", duration: "3-4 hrs" },
+        { id: "srv-2", category: "cleaning", name: "Deep Home Cleaning", basePrice: 45000, mode: "fixed", duration: "5-7 hrs" },
+        { id: "srv-3", category: "cleaning", name: "Move-In / Move-Out Cleaning", basePrice: 50000, mode: "fixed", duration: "6-8 hrs" },
+        { id: "srv-4", category: "cleaning", name: "Post-Construction & Renovation Cleaning", basePrice: 0, mode: "quote", duration: "Site Assessment" },
+        { id: "srv-5", category: "cleaning", name: "Office & Commercial Cleaning", basePrice: 35000, mode: "fixed", duration: "3-5 hrs" },
+        { id: "srv-6", category: "cleaning", name: "Upholstery, Carpet & Mattress Cleaning", basePrice: 22000, mode: "fixed", duration: "2-3 hrs" },
+        { id: "srv-7", category: "home", name: "Laundry & Ironing Service", basePrice: 12000, mode: "fixed", duration: "24-48 hrs" },
+        { id: "srv-8", category: "home", name: "Wardrobe, Kitchen & Pantry Organisation", basePrice: 28000, mode: "fixed", duration: "4-5 hrs" },
+        { id: "srv-9", category: "home", name: "Home Refresh & Household Support", basePrice: 22000, mode: "fixed", duration: "3-4 hrs" },
+        { id: "srv-10", category: "property", name: "Property Inspection (With Photo Report)", basePrice: 20000, mode: "fixed", duration: "2 hrs" },
+        { id: "srv-11", category: "property", name: "Property Preparation & Tenant Handover", basePrice: 48000, mode: "fixed", duration: "5-6 hrs" },
+        { id: "srv-12", category: "property", name: "Property Maintenance Coordination", basePrice: 0, mode: "quote", duration: "Custom Scope" },
+        { id: "srv-13", category: "facilities", name: "Commercial & Estate Facilities Management", basePrice: 0, mode: "quote", duration: "Monthly Retainer" },
+        { id: "srv-14", category: "shortlet", name: "Short-let Turnover Cleaning & Linen Change", basePrice: 20000, mode: "fixed", duration: "2-3 hrs" },
+        { id: "srv-15", category: "shortlet", name: "Multi-Unit Short-let Recurring Support", basePrice: 0, mode: "quote", duration: "Custom Schedule" }
+      ],
+      bookings: [
+        {
+          ref: "TAK-2026-1042",
+          customer: "Adebayo Johnson",
+          service: "Deep Home Cleaning",
+          property: "Semi-Detached Duplex (4 Beds, 4 Baths + 1-Room BQ)",
+          location: "Lekki Phase 1 / Ikate, Lagos",
+          date: "2026-12-30 • 08:00 AM",
+          addons: "External Compound Wash, Oven Cleaning",
+          amount: 85000,
+          isQuote: false,
+          status: "Booking confirmed",
+          staff: "Team Alpha (Sup. Chinedu O.)"
+        },
+        {
+          ref: "TAK-2026-1048",
+          customer: "Adebayo Johnson",
+          service: "Post-Construction & Renovation Cleaning",
+          property: "Fully Detached Duplex (5 Beds, 5 Baths + 2-Room BQ)",
+          location: "Ikeja GRA / Maryland, Lagos",
+          date: "2027-01-05 • 08:00 AM",
+          addons: "External Compound Wash",
+          amount: 0,
+          isQuote: true,
+          status: "Awaiting quotation",
+          staff: "Unassigned"
+        }
+      ],
+      savedProperties: [
+        { label: "Primary Residence", type: "Semi-Detached Duplex + 1-Room BQ", address: "Plot 18, Admiralty Way, Lekki Phase 1, Lagos" },
+        { label: "Renovation Project House", type: "Fully Detached Duplex + 2-Room BQ", address: "12 Oduduwa Crescent, Ikeja GRA, Lagos" }
+      ],
+      galleryFilter: "All"
+    };
+
+    function formatNaira(num) {
+      if (!num || num <= 0) return "Custom Quotation";
+      return "₦" + Number(num).toLocaleString("en-NG");
+    }
+
+    // =========================================================================
+    // PERSISTENCE, TOAST & SEO-AWARE HASH ROUTER
+    // =========================================================================
+    const STORAGE_KEY = "tak_care_state_v1";
+
+    function showToast(message) {
+      const toast = document.getElementById("tak-toast");
+      const msgEl = document.getElementById("tak-toast-msg");
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window._takToastTimer);
+      window._takToastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          services: appState.services,
+          bookings: appState.bookings,
+          savedProperties: appState.savedProperties
+        }));
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.services) && parsed.services.length) appState.services = parsed.services;
+        if (Array.isArray(parsed.bookings)) appState.bookings = parsed.bookings;
+        if (Array.isArray(parsed.savedProperties)) appState.savedProperties = parsed.savedProperties;
+      } catch (err) {
+        // Ignore corrupt storage
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      showToast("Demo data cleared — reloading fresh state...");
+      setTimeout(() => window.location.reload(), 600);
+    }
+
+    function navigateRoute(path) {
+      appState.currentRoute = path;
+      if (window.location.hash !== "#" + path) {
+        history.replaceState(null, "", "#" + path);
+      }
+      if (appState.currentPlatformView !== "public") {
+        switchPlatformView("public");
+      }
+      renderPublicRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updatePageSEO(title, description, slug, schemaType) {
+      document.title = title;
+      const descEl = document.getElementById("seo-description");
+      const canEl = document.getElementById("seo-canonical");
+      const ogTitleEl = document.getElementById("og-title");
+      const ogDescEl = document.getElementById("og-description");
+      if (descEl) descEl.setAttribute("content", description);
+      if (canEl) canEl.setAttribute("href", "https://takcare.ng" + slug);
+      if (ogTitleEl) ogTitleEl.setAttribute("content", title);
+      if (ogDescEl) ogDescEl.setAttribute("content", description);
+
+      // Update Inspector Drawer
+      const inspRoute = document.getElementById("insp-route");
+      const inspTitle = document.getElementById("insp-title");
+      const inspDesc = document.getElementById("insp-desc");
+      const inspSchema = document.getElementById("insp-schema");
+      if (inspRoute) inspRoute.textContent = "https://takcare.ng" + slug;
+      if (inspTitle) inspTitle.textContent = title;
+      if (inspDesc) inspDesc.textContent = description;
+      if (inspSchema) inspSchema.textContent = schemaType;
+
+      // Update JSON-LD Script
+      const jsonLdEl = document.getElementById("seo-jsonld");
+      if (jsonLdEl) {
+        jsonLdEl.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": title,
+          "provider": {
+            "@type": "HousekeepingService",
+            "name": "TAK Care",
+            "slogan": "We care for your space.",
+            "areaServed": ["Lagos", "Abuja", "Port Harcourt"]
+          },
+          "description": description,
+          "url": "https://takcare.ng" + slug
+        });
+      }
+    }
+
+    function toggleSeoInspector() {
+      document.getElementById("seo-inspector-drawer").classList.toggle("hidden");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    // =========================================================================
+    // RENDER PUBLIC WEBSITE ROUTES
+    // =========================================================================
+    function renderPublicRoute() {
+      const outlet = document.getElementById("public-route-outlet");
+      const route = appState.currentRoute || "/";
+
+      if (route.startsWith("/services/")) {
+        const key = route.replace("/services/", "");
+        if (SERVICE_PAGES[key]) {
+          renderServiceDetailPage(outlet, key);
+          return;
+        }
+      }
+      if (route === "/about") {
+        renderAboutPage(outlet);
+        return;
+      }
+      if (route === "/subscription-plans") {
+        renderSubscriptionsPage(outlet);
+        return;
+      }
+      if (route === "/projects") {
+        renderProjectsPage(outlet);
+        return;
+      }
+      if (route === "/faq") {
+        renderFaqPage(outlet);
+        return;
+      }
+      if (route === "/contact") {
+        renderContactPage(outlet);
+      } else if (route === "/careers") {
+        renderCareersPage(outlet);
+      } else if (route === "/privacy-policy") {
+        renderPrivacyPolicyPage(outlet);
+      } else if (route === "/terms-and-conditions") {
+        renderTermsPage(outlet);
+      } else {
+        renderHomePage(outlet);
+      }
+      outlet.classList.remove("page-enter");
+      void outlet.offsetWidth;
+      outlet.classList.add("page-enter");
+    }
+
+    // 1. HOME PAGE (Redesigned: plain sections, dividers, lists, photo spots, no invented claims)
+    function renderHomePage(outlet) {
+      updatePageSEO(
+        "TAK Care | Cleaning, Home Care, Property Care & Facilities Management",
+        "Residential and commercial cleaning, home care, property care, short-let turnover, and facilities management.",
+        "/",
+        "HousekeepingService + LocalBusiness"
+      );
+
+      outlet.innerHTML = `
+        <!-- SECTION 1: LEFT-ALIGNED HERO (Plain, Direct, Mobile-First) -->
+        <section class="bg-[#FAF7F2] border-b border-[#E5DFD3] pt-10 pb-14 sm:pt-16 sm:pb-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div class="lg:col-span-6 space-y-6 text-left">
+                <h1 class="font-editorial font-semibold text-4xl sm:text-5xl lg:text-[56px] text-[#0F3D22] leading-[1.08]">
+                  Cleaning, home care and property upkeep.
+                </h1>
+                <p class="text-base sm:text-lg text-[#14281D] leading-relaxed max-w-[56ch]">
+                  TAK Care cleans homes and offices, handles laundry and home organisation, inspects vacant properties, and supports day-to-day facility upkeep. Service area: [ADD REAL DETAIL: cities or neighbourhoods covered].
+                </p>
+
+                <!-- Primary actions: Request a quote, Phone, WhatsApp -->
+                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+                  <button onclick="openBookingModal('quote')" class="px-6 py-3.5 text-sm font-semibold bg-[#0F3D22] text-[#FAF7F2] hover:bg-[#14532D] transition text-center">
+                    Request a quote
+                  </button>
+                  <button onclick="openBookingModal('book')" class="px-6 py-3.5 text-sm font-semibold bg-white text-[#0F3D22] border border-[#0F3D22] hover:bg-[#F4EFE6] transition text-center">
+                    Book a service
+                  </button>
+                </div>
+
+                <!-- Direct Contact Line -->
+                <div class="pt-5 border-t border-[#E5DFD3] space-y-2 text-sm text-[#14281D]">
+                  <div>
+                    <span class="text-[#4A5950]">Phone:</span>
+                    <a href="tel:+2348000000000" class="font-semibold text-[#0F3D22] underline underline-offset-4 hover:text-[#8F6F30] ml-1">[ADD REAL DETAIL: business phone number]</a>
+                  </div>
+                  <div>
+                    <span class="text-[#4A5950]">WhatsApp:</span>
+                    <a href="https://wa.me/2348035550194?text=Hello%20TAK%20Care%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0F3D22] underline underline-offset-4 hover:text-[#8F6F30] ml-1">[ADD REAL DETAIL: WhatsApp number]</a>
+                  </div>
+                  <div>
+                    <span class="text-[#4A5950]">Hours:</span>
+                    <span class="ml-1">[ADD REAL DETAIL: days and opening hours]</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Large Editorial Photo Spot -->
+              <div class="lg:col-span-6">
+                <div class="w-full aspect-[4/3] bg-[#F4EFE6] border border-[#E5DFD3] flex items-center justify-center p-6 text-left">
+                  <p class="text-sm text-[#4A5950] font-medium max-w-sm">
+                    [PHOTO: TAK Care staff at work in a bright living room or freshly cleaned kitchen, wearing plain branded uniforms and carrying cleaning supplies]
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SERVICES LIST (Plain Hairline-Divided Rows, Exact Scope) -->
+        <section class="bg-white border-b border-[#E5DFD3] py-14 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10 text-left">
+              <h2 class="font-editorial font-semibold text-3xl sm:text-4xl text-[#0F3D22]">What we do</h2>
+              <p class="text-base text-[#4A5950] mt-2">
+                Select a service to read the full checklist and request a quote or booking.
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#E5DFD3] border-y border-[#E5DFD3]">
+              <!-- Row 1: Cleaning Services -->
+              <div class="py-8 grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-4">
+                  <h3 class="font-editorial font-semibold text-2xl text-[#0F3D22]">Cleaning services</h3>
+                  <a href="#/services/cleaning-services" onclick="navigateRoute('/services/cleaning-services'); return false;" class="inline-block mt-2 text-sm font-semibold text-[#8F6F30] underline underline-offset-4 hover:text-[#0F3D22]">
+                    See full cleaning list
+                  </a>
+                </div>
+                <div class="md:col-span-5 text-sm text-[#14281D] leading-relaxed">
+                  Regular home cleaning, deep cleaning, move-in and move-out cleaning, post-construction dust and residue removal, office cleaning, carpet and sofa cleaning, kitchen and bathroom sanitisation, accessible window cleaning, and pressure washing.
+                </div>
+                <div class="md:col-span-3 md:text-right">
+                  <button onclick="openBookingModal('quote', 'cleaning')" class="text-sm font-semibold text-[#0F3D22] border border-[#0F3D22] px-4 py-2.5 hover:bg-[#0F3D22] hover:text-[#FAF7F2] transition">
+                    Request a quote
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2: Home Care -->
+              <div class="py-8 grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-4">
+                  <h3 class="font-editorial font-semibold text-2xl text-[#0F3D22]">Home care</h3>
+                  <a href="#/services/home-care" onclick="navigateRoute('/services/home-care'); return false;" class="inline-block mt-2 text-sm font-semibold text-[#8F6F30] underline underline-offset-4 hover:text-[#0F3D22]">
+                    See full home care list
+                  </a>
+                </div>
+                <div class="md:col-span-5 text-sm text-[#14281D] leading-relaxed">
+                  Washing, drying, folding and ironing of everyday clothes and bed linen. Wardrobe sorting, kitchen and pantry arrangement, general decluttering, bed linen changes, and basic home refresh before visitors arrive.
+                </div>
+                <div class="md:col-span-3 md:text-right">
+                  <button onclick="openBookingModal('quote', 'home')" class="text-sm font-semibold text-[#0F3D22] border border-[#0F3D22] px-4 py-2.5 hover:bg-[#0F3D22] hover:text-[#FAF7F2] transition">
+                    Request a quote
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 3: Property Care -->
+              <div class="py-8 grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-4">
+                  <h3 class="font-editorial font-semibold text-2xl text-[#0F3D22]">Property care</h3>
+                  <a href="#/services/property-care" onclick="navigateRoute('/services/property-care'); return false;" class="inline-block mt-2 text-sm font-semibold text-[#8F6F30] underline underline-offset-4 hover:text-[#0F3D22]">
+                    See full property care list
+                  </a>
+                </div>
+                <div class="md:col-span-5 text-sm text-[#14281D] leading-relaxed">
+                  Visual property inspections with photo reports for landlords and owners living away. Coordinating plumbers, electricians, painters and AC technicians. Pre-handover cleaning and checks between outgoing and incoming tenants.
+                </div>
+                <div class="md:col-span-3 md:text-right">
+                  <button onclick="openBookingModal('quote', 'property')" class="text-sm font-semibold text-[#0F3D22] border border-[#0F3D22] px-4 py-2.5 hover:bg-[#0F3D22] hover:text-[#FAF7F2] transition">
+                    Request a quote
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 4: Facilities Management -->
+              <div class="py-8 grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-4">
+                  <h3 class="font-editorial font-semibold text-2xl text-[#0F3D22]">Facilities management</h3>
+                  <a href="#/services/facilities-management" onclick="navigateRoute('/services/facilities-management'); return false;" class="inline-block mt-2 text-sm font-semibold text-[#8F6F30] underline underline-offset-4 hover:text-[#0F3D22]">
+                    See full facilities list
+                  </a>
+                </div>
+                <div class="md:col-span-5 text-sm text-[#14281D] leading-relaxed">
+                  Scheduled janitorial staff for offices, schools and retail spaces. Common-area care for estate lobbies, corridors, staircases and walkways. Maintenance log tracking and consumable restocking.
+                </div>
+                <div class="md:col-span-3 md:text-right">
+                  <button onclick="openBookingModal('quote', 'facilities')" class="text-sm font-semibold text-[#0F3D22] border border-[#0F3D22] px-4 py-2.5 hover:bg-[#0F3D22] hover:text-[#FAF7F2] transition">
+                    Request a quote
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 5: Short-let & Property Support -->
+              <div class="py-8 grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-4">
+                  <h3 class="font-editorial font-semibold text-2xl text-[#0F3D22]">Short-let &amp; property support</h3>
+                  <a href="#/services/short-let-property-support" onclick="navigateRoute('/services/short-let-property-support'); return false;" class="inline-block mt-2 text-sm font-semibold text-[#8F6F30] underline underline-offset-4 hover:text-[#0F3D22]">
+                    See full short-let list
+                  </a>
+                </div>
+                <div class="md:col-span-5 text-sm text-[#14281D] leading-relaxed">
+                  Between-guest turnover cleaning for bedrooms, bathrooms, kitchens and living areas. Fresh bed linen and towel changes, linen laundry coordination, and post-checkout photo checks for visible damage or missing items.
+                </div>
+                <div class="md:col-span-3 md:text-right">
+                  <button onclick="openBookingModal('quote', 'shortlet')" class="text-sm font-semibold text-[#0F3D22] border border-[#0F3D22] px-4 py-2.5 hover:bg-[#0F3D22] hover:text-[#FAF7F2] transition">
+                    Request a quote
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: TWO-COLUMN EDITORIAL SPLIT (Large Photo + Plain Work Description) -->
+        <section class="bg-[#FAF7F2] border-b border-[#E5DFD3] py-14 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-6">
+              <div class="w-full aspect-[4/3] bg-[#FFFFFF] border border-[#E5DFD3] flex items-center justify-center p-6 text-left">
+                <p class="text-sm text-[#4A5950] font-medium max-w-sm">
+                  [PHOTO: cleaner at work in a client's kitchen wiping down granite countertops and stovetop]
+                </p>
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-5 text-left">
+              <h2 class="font-editorial font-semibold text-3xl sm:text-4xl text-[#0F3D22]">How we handle a booking</h2>
+              <ol class="space-y-4 text-sm sm:text-base text-[#14281D] leading-relaxed list-decimal list-inside">
+                <li>Tell us the service, property type, location and preferred date by phone, WhatsApp or the online form.</li>
+                <li>We confirm the price for standard jobs, or send a quote after reviewing your photos or doing a site visit.</li>
+                <li>Our team arrives during the agreed window and works from a written checklist.</li>
+                <li>You inspect the space before we leave and let us know if anything needs attention.</li>
+              </ol>
+              <p class="text-sm text-[#4A5950] pt-2">
+                Pricing and cleaning supply arrangements: [ADD REAL DETAIL: whether TAK Care brings equipment/supplies or uses client supplies, and your real starting rates].
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: PHOTO STRIP (Real Job Spots, No Stock Cards) -->
+        <section class="bg-white border-b border-[#E5DFD3] py-14 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <h2 class="font-editorial font-semibold text-3xl text-[#0F3D22]">Recent work</h2>
+                <p class="text-sm text-[#4A5950] mt-1">Replace these placeholders with real photos from completed jobs.</p>
+              </div>
+              <a href="#/projects" onclick="navigateRoute('/projects'); return false;" class="text-sm font-semibold text-[#0F3D22] underline underline-offset-4 hover:text-[#8F6F30]">
+                View projects page
+              </a>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2.5">
+                <div class="w-full aspect-[16/10] bg-[#FAF7F2] border border-[#E5DFD3] flex items-center justify-center p-6 text-left">
+                  <p class="text-sm text-[#4A5950] font-medium max-w-xs">[PHOTO: freshly cleaned bathroom tiles, glass shower door and sink after a deep clean]</p>
+                </div>
+                <p class="text-sm font-medium text-[#14281D]">[ADD REAL DETAIL: property type, area and job summary]</p>
+              </div>
+              <div class="space-y-2.5">
+                <div class="w-full aspect-[16/10] bg-[#FAF7F2] border border-[#E5DFD3] flex items-center justify-center p-6 text-left">
+                  <p class="text-sm text-[#4A5950] font-medium max-w-xs">[PHOTO: neatly made bed with fresh white linen inside a short-let apartment before guest check-in]</p>
+                </div>
+                <p class="text-sm font-medium text-[#14281D]">[ADD REAL DETAIL: property type, area and job summary]</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: RECURRING PLANS & PLAIN CONTACT CTA -->
+        <section class="bg-[#0F3D22] text-[#FAF7F2] py-14 sm:py-20 pb-24 sm:pb-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7 space-y-4 text-left">
+              <h2 class="font-editorial font-semibold text-3xl sm:text-4xl">Need regular cleaning or property upkeep?</h2>
+              <p class="text-base text-[#FAF7F2]/85 leading-relaxed max-w-[54ch]">
+                We offer weekly, bi-weekly and monthly schedules for homes, short-let apartments, offices and estates. Tell us what you need and we will send a written quote.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="openBookingModal('quote')" class="px-6 py-3.5 text-sm font-bold bg-[#C8A96A] text-[#0A2917] hover:bg-[#B5924C] transition">
+                  Request a quote
+                </button>
+                <a href="#/subscription-plans" onclick="navigateRoute('/subscription-plans'); return false;" class="px-6 py-3.5 text-sm font-semibold border border-[#FAF7F2]/60 text-[#FAF7F2] hover:border-[#FAF7F2] transition">
+                  See recurring plans
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 lg:border-l lg:border-[#C8A96A]/40 lg:pl-10 space-y-3 text-sm text-[#FAF7F2]/90">
+              <div class="font-semibold text-[#C8A96A]">Direct contact</div>
+              <div>Phone: <a href="tel:+2348000000000" class="underline underline-offset-4 hover:text-[#C8A96A]">[ADD REAL DETAIL: phone number]</a></div>
+              <div>WhatsApp: <a href="https://wa.me/2348035550194" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#C8A96A]">[ADD REAL DETAIL: WhatsApp number]</a></div>
+              <div>Email: <a href="mailto:hello@takcare.ng" class="underline underline-offset-4 hover:text-[#C8A96A]">[ADD REAL DETAIL: email address]</a></div>
+              <div>Office address: [ADD REAL DETAIL: street address]</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 2. DEDICATED SEO SERVICE CATEGORY PAGES
+    function renderServiceDetailPage(outlet, key) {
+      const srv = SERVICE_PAGES[key];
+      updatePageSEO(srv.seoTitle, srv.seoDesc, srv.slug, "Service + FAQPage");
+
+      const otherServices = Object.entries(SERVICE_PAGES).filter(([k]) => k !== key);
+
+      outlet.innerHTML = `
+        <article class="bg-[#FAF7F2]">
+          <!-- Breadcrumb & SEO Hero -->
+          <div class="bg-white border-b border-[#E5DFD3] py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <nav class="text-xs font-semibold text-[#57534E] mb-6" aria-label="Breadcrumb">
+                <a href="#/" onclick="navigateRoute('/'); return false;" class="hover:text-[#0F3D22]">Home</a>
+                <span class="mx-2 text-[#C8A96A]">/</span>
+                <span>Services</span>
+                <span class="mx-2 text-[#C8A96A]">/</span>
+                <span class="text-[#0F3D22] font-bold">${srv.name}</span>
+              </nav>
+
+              <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                  <div class="eyebrow-label">${srv.eyebrow}</div>
+                  <h1 class="font-editorial font-bold text-3xl sm:text-5xl text-[#0F3D22] leading-tight">${srv.h1}</h1>
+                  <p class="text-sm sm:text-base text-[#3F4E45] leading-relaxed">${srv.lead}</p>
+                  <div class="p-4 bg-[#FAF7F2] border-l-2 border-[#C8A96A] text-xs text-[#3F4E45] leading-relaxed">
+                    <strong class="text-[#0F3D22]">Scope &amp; Standards Note:</strong> ${srv.disclaimer}
+                  </div>
+                  <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="openBookingModal('book', '${key}')" class="px-6 py-3.5 rounded-sm text-xs font-bold uppercase tracking-widest bg-[#0F3D22] text-[#FAF7F2] hover:bg-[#14532D]">
+                      Book ${srv.name}
+                    </button>
+                    <button onclick="openBookingModal('quote', '${key}')" class="px-6 py-3.5 rounded-sm text-xs font-bold uppercase tracking-widest bg-[#FAF7F2] text-[#0F3D22] border border-[#C8A96A] hover:bg-[#F4EFE6]">
+                      Request Custom Quote
+                    </button>
+                  </div>
+                </div>
+                <div class="lg:col-span-5">
+                  <img src="${srv.heroImage}" alt="${srv.heroAlt}" class="w-full h-80 object-cover border border-[#C8A96A] rounded-sm" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Sub-Services Breakdown -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-14">
+            ${srv.groups.map(group => `
+              <div>
+                <div class="flex items-center justify-between pb-3 mb-6 border-b border-[#E5DFD3]">
+                  <h2 class="font-editorial font-bold text-2xl text-[#0F3D22]">${group.title}</h2>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#8F6F30]">${group.items.length} Services</span>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${group.items.map(item => `
+                    <div class="arch-card p-5 flex flex-col justify-between">
+                      <div>
+                        <h3 class="font-editorial font-bold text-lg text-[#0F3D22] mb-2">${item.name}</h3>
+                        <p class="text-xs sm:text-sm text-[#3F4E45] leading-relaxed">${item.desc}</p>
+                      </div>
+                      <div class="pt-4 mt-4 border-t border-[#E5DFD3]/70 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#8F6F30]">TAK Care Standard</span>
+                        <button onclick="openBookingModal('book', '${key}')" class="text-xs font-bold uppercase tracking-wider text-[#0F3D22] hover:text-[#8F6F30]">
+                          Select &rarr;
+                        </button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+
+            <!-- Compatible Add-Ons & Service FAQs -->
+            <div class="grid lg:grid-cols-2 gap-8 pt-4">
+              <div class="arch-card p-7">
+                <div class="eyebrow-label mb-2">Optional Enhancements</div>
+                <h2 class="font-editorial font-bold text-2xl text-[#0F3D22] mb-3">Compatible Service Add-Ons</h2>
+                <p class="text-xs sm:text-sm text-[#3F4E45] mb-4">Include extra tasks during checkout to complete everything in a single scheduled visit:</p>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                  ${srv.addons.map(a => `
+                    <li class="p-3 bg-[#FAF7F2] border border-[#E5DFD3] rounded-sm font-medium text-[#14281D] flex items-center justify-between">
+                      <span>${a}</span>
+                      <button onclick="openBookingModal('book', '${key}')" class="text-xs font-bold uppercase text-[#0F3D22]">Add</button>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+
+              <div class="arch-card p-7">
+                <div class="eyebrow-label mb-2">Service Questions</div>
+                <h2 class="font-editorial font-bold text-2xl text-[#0F3D22] mb-4">${srv.name} — FAQs</h2>
+                <div class="space-y-4">
+                  ${srv.faqs.map(f => `
+                    <div class="p-4 bg-[#FAF7F2] border border-[#E5DFD3] rounded-sm">
+                      <h3 class="font-bold text-sm text-[#0F3D22] mb-1.5">${f.q}</h3>
+                      <p class="text-xs sm:text-sm text-[#3F4E45] leading-relaxed">${f.a}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Internal Cross-Links to Other SEO Service Pages -->
+            <div class="pt-8 border-t border-[#E5DFD3]">
+              <h2 class="font-editorial font-bold text-xl text-[#0F3D22] mb-4">Explore Other TAK Care Service Pages</h2>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${otherServices.map(([, other]) => `
+                  <a href="#${other.slug}" onclick="navigateRoute('${other.slug}'); return false;" class="arch-card p-4 hover:border-[#C8A96A] transition block">
+                    <div class="font-editorial font-bold text-base text-[#0F3D22]">${other.name}</div>
+                    <div class="text-xs text-[#8F6F30] font-semibold mt-1">View Service Page &rarr;</div>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // 3. ABOUT US PAGE (Plain sections, dividers, no invented claims)
+    function renderAboutPage(outlet) {
+      updatePageSEO(
+        "About TAK Care | Cleaning, Home Care, Property Care & Facilities Management",
+        "About TAK Care, how we work, and the residential, commercial, landlord and short-let clients we serve.",
+        "/about",
+        "AboutPage"
+      );
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] border-b border-[#E5DFD3] py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7 space-y-5 text-left">
+              <h1 class="font-editorial font-semibold text-3xl sm:text-5xl text-[#0F3D22]">About TAK Care</h1>
+              <p class="text-base text-[#14281D] leading-relaxed max-w-[60ch]">
+                TAK Care handles cleaning, home care, property care and facilities upkeep for homes, offices, landlords and short-let operators.
+              </p>
+              <p class="text-sm text-[#4A5950] leading-relaxed max-w-[60ch]">
+                Company background: [ADD REAL DETAIL: year founded, cities covered, and team size].
+              </p>
+              <div class="pt-4 border-t border-[#E5DFD3] space-y-4">
+                <div>
+                  <h2 class="font-editorial font-semibold text-xl text-[#0F3D22]">What we focus on</h2>
+                  <p class="text-sm text-[#14281D] leading-relaxed mt-1 max-w-[60ch]">Turning up during the agreed window, working from a written checklist, and communicating clearly about scope and cost before a job starts.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="w-full aspect-[4/3] bg-[#F4EFE6] border border-[#E5DFD3] flex items-center justify-center p-6 text-left">
+                <p class="text-sm text-[#4A5950] font-medium">[PHOTO: TAK Care supervisor or team standing outside a completed residential or office job]</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white border-b border-[#E5DFD3] py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+            <div>
+              <h2 class="font-editorial font-semibold text-2xl text-[#0F3D22] mb-4">Who we work for</h2>
+              <ul class="divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] text-sm text-[#14281D]">
+                ${[
+                  "Homeowners and tenants",
+                  "Landlords and property investors living locally or abroad",
+                  "Short-let and serviced apartment hosts",
+                  "Offices, shops and commercial buildings",
+                  "Schools and residential estates"
+                ].map(item => `<li class="py-3">${item}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h2 class="font-editorial font-semibold text-2xl text-[#0F3D22] mb-4">Service standards</h2>
+              <ul class="divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] text-sm text-[#14281D]">
+                <li class="py-3"><strong>Clear scope:</strong> We confirm what is included before the appointment.</li>
+                <li class="py-3"><strong>Checklist delivery:</strong> Teams follow an agreed room-by-room list.</li>
+                <li class="py-3"><strong>Written quotes:</strong> Non-standard jobs are quoted after photos or a site check.</li>
+                <li class="py-3"><strong>Direct contact:</strong> [ADD REAL DETAIL: supervisor phone or escalation email].</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 4. SUBSCRIPTION PLANS PAGE (No invented prices)
+    function renderSubscriptionsPage(outlet) {
+      updatePageSEO(
+        "Recurring Cleaning & Home Care Plans | TAK Care",
+        "Weekly, bi-weekly and monthly cleaning and property upkeep plans. Request a written quote for your property size.",
+        "/subscription-plans",
+        "OfferCatalog"
+      );
+      const plans = [
+        { name: "Monthly plan", freq: "1 visit per month", price: "[ADD REAL DETAIL: starting price]", desc: "Routine upkeep for smaller flats, offices or lightly used spaces." },
+        { name: "Bi-weekly plan", freq: "2 visits per month", price: "[ADD REAL DETAIL: starting price]", desc: "Scheduled cleaning every two weeks with a consistent checklist." },
+        { name: "Weekly plan", freq: "4 visits per month", price: "[ADD REAL DETAIL: starting price]", desc: "Regular weekly cleaning for busy households and active offices." },
+        { name: "Custom schedule", freq: "Agreed days & scope", price: "Written quote", desc: "Multi-unit short-lets, estates, schools and commercial facilities." }
+      ];
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10 text-left">
+              <h1 class="font-editorial font-semibold text-3xl sm:text-5xl text-[#0F3D22]">Recurring plans</h1>
+              <p class="text-base text-[#4A5950] mt-3">
+                Set a regular schedule for your home, office, short-let or estate. Exact pricing depends on property size, location and checklist scope.
+              </p>
+            </div>
+            <div class="divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] bg-white">
+              ${plans.map(p => `
+                <div class="p-6 sm:p-8 grid md:grid-cols-12 gap-4 items-center">
+                  <div class="md:col-span-4">
+                    <h2 class="font-editorial font-semibold text-2xl text-[#0F3D22]">${p.name}</h2>
+                    <div class="text-sm text-[#8F6F30] font-medium mt-0.5">${p.freq}</div>
+                  </div>
+                  <div class="md:col-span-4 text-sm text-[#14281D] leading-relaxed">${p.desc}</div>
+                  <div class="md:col-span-2 text-sm font-semibold text-[#0F3D22]">${p.price}</div>
+                  <div class="md:col-span-2 md:text-right">
+                    <button onclick="openBookingModal('quote')" class="w-full md:w-auto px-4 py-2.5 text-xs font-semibold bg-[#0F3D22] text-[#FAF7F2] hover:bg-[#14532D] transition">
+                      Request a quote
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 5. PROJECTS & GALLERY PAGE (Photo placeholders with working filters)
+    function setGalleryFilter(cat) {
+      appState.galleryFilter = cat;
+      renderProjectsPage(document.getElementById("public-route-outlet"));
+    }
+
+    function renderProjectsPage(outlet) {
+      updatePageSEO(
+        "Projects & Gallery — TAK Care",
+        "Examples of completed cleaning, home care, short-let turnover, property preparation and facilities jobs.",
+        "/projects",
+        "CollectionPage"
+      );
+      const projects = [
+        { cat: "Residential Cleaning", title: "[ADD REAL DETAIL: property type & area]", desc: "[PHOTO: freshly cleaned living room floor and furniture]" },
+        { cat: "Deep Cleaning", title: "[ADD REAL DETAIL: property type & area]", desc: "[PHOTO: degreased kitchen stovetop, sink and cabinets]" },
+        { cat: "Short-let Turnover", title: "[ADD REAL DETAIL: apartment size & area]", desc: "[PHOTO: made bed with fresh white linen ready for guests]" },
+        { cat: "Home Organisation", title: "[ADD REAL DETAIL: room organised & area]", desc: "[PHOTO: neatly sorted wardrobe or pantry shelves]" },
+        { cat: "Property Preparation", title: "[ADD REAL DETAIL: property type & area]", desc: "[PHOTO: empty cleaned house before tenant handover]" },
+        { cat: "Facilities Support", title: "[ADD REAL DETAIL: office or estate name & area]", desc: "[PHOTO: cleaned office reception, boardroom or estate corridor]" }
+      ];
+      const categories = ["All", ...new Set(projects.map(p => p.cat))];
+      const active = appState.galleryFilter || "All";
+      const visible = active === "All" ? projects : projects.filter(p => p.cat === active);
+
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-8 text-left">
+              <h1 class="font-editorial font-semibold text-3xl sm:text-5xl text-[#0F3D22]">Recent work</h1>
+              <p class="text-base text-[#4A5950] mt-2">Replace these photo spots with real pictures from completed jobs.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-10 pb-6 border-b border-[#E5DFD3]">
+              ${categories.map(cat => `
+                <button onclick="setGalleryFilter('${cat}')" class="px-3.5 py-2 text-xs font-semibold border transition ${active === cat ? 'bg-[#0F3D22] text-[#FAF7F2] border-[#0F3D22]' : 'bg-white text-[#14281D] border-[#E5DFD3] hover:border-[#0F3D22]'}">
+                  ${cat}
+                </button>
+              `).join("")}
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${visible.map(pr => `
+                <article class="space-y-3">
+                  <div class="w-full aspect-[4/3] bg-white border border-[#E5DFD3] flex items-center justify-center p-5 text-left">
+                    <p class="text-sm text-[#4A5950] font-medium">${pr.desc}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-[#8F6F30]">${pr.cat}</div>
+                    <h2 class="font-editorial font-semibold text-lg text-[#0F3D22] mt-0.5">${pr.title}</h2>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 6. FAQ PAGE (Plain divided list)
+    function renderFaqPage(outlet) {
+      updatePageSEO(
+        "Frequently Asked Questions | TAK Care",
+        "Answers about booking TAK Care cleaning, home care, property inspections, short-let turnovers and quotes.",
+        "/faq",
+        "FAQPage"
+      );
+      const faqs = [
+        ["What areas do you cover?", "[ADD REAL DETAIL: list the cities, districts and estates TAK Care serves.]"],
+        ["Do I need to provide cleaning supplies and equipment?", "[ADD REAL DETAIL: explain whether TAK Care brings equipment and chemicals or uses the client's supplies.]"],
+        ["How are jobs priced?", "Standard home cleaning and short-let turnovers are quoted by property size and room count. Post-construction, commercial and facilities jobs are quoted after photos or a site check."],
+        ["Can you inspect a property if I live abroad or out of town?", "Yes. We carry out visual condition checks of visible areas and send photo notes. This is not a structural or engineering inspection."],
+        ["Do you handle plumbing or electrical repairs directly?", "We coordinate approved technicians for agreed repair requests and follow up on completion."],
+        ["How do I pay?", "[ADD REAL DETAIL: accepted payment methods, e.g., bank transfer, card, Paystack, and invoice terms.]"]
+      ];
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-12 sm:py-16">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-editorial font-semibold text-3xl sm:text-5xl text-[#0F3D22] mb-8">Frequently asked questions</h1>
+            <dl class="divide-y divide-[#E5DFD3] border-y border-[#E5DFD3]">
+              ${faqs.map(([q, a]) => `
+                <div class="py-6">
+                  <dt class="font-editorial font-semibold text-xl text-[#0F3D22]">${q}</dt>
+                  <dd class="text-sm sm:text-base text-[#14281D] leading-relaxed mt-2 max-w-[65ch]">${a}</dd>
+                </div>
+              `).join("")}
+            </dl>
+          </div>
+        </section>
+      `;
+    }
+
+    // 7. CONTACT US PAGE
+    function renderContactPage(outlet) {
+      updatePageSEO(
+        "Contact TAK Care | Call, WhatsApp or Request a Quote",
+        "Contact TAK Care by phone, WhatsApp, email or the enquiry form.",
+        "/contact",
+        "ContactPage"
+      );
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5 space-y-5 text-left">
+              <h1 class="font-editorial font-semibold text-3xl sm:text-5xl text-[#0F3D22]">Contact us</h1>
+              <p class="text-base text-[#14281D] leading-relaxed">
+                Call, message us on WhatsApp, or send the form with your property details.
+              </p>
+              <div class="divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] text-sm">
+                <div class="py-3.5"><span class="text-[#4A5950]">Phone:</span> <strong class="text-[#0F3D22] ml-1">[ADD REAL DETAIL: business phone number]</strong></div>
+                <div class="py-3.5"><span class="text-[#4A5950]">WhatsApp:</span> <strong class="text-[#0F3D22] ml-1">[ADD REAL DETAIL: WhatsApp number]</strong></div>
+                <div class="py-3.5"><span class="text-[#4A5950]">Email:</span> <strong class="text-[#0F3D22] ml-1">[ADD REAL DETAIL: email address]</strong></div>
+                <div class="py-3.5"><span class="text-[#4A5950]">Office:</span> <strong class="text-[#0F3D22] ml-1">[ADD REAL DETAIL: street address]</strong></div>
+                <div class="py-3.5"><span class="text-[#4A5950]">Hours:</span> <strong class="text-[#0F3D22] ml-1">[ADD REAL DETAIL: days and opening hours]</strong></div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-white border border-[#E5DFD3] p-6 sm:p-8">
+              <h2 class="font-editorial font-semibold text-2xl text-[#0F3D22] mb-5">Send an enquiry</h2>
+              <form onsubmit="submitContactEnquiry(event)" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <input type="text" required placeholder="Full name" class="w-full border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                  <input type="tel" required placeholder="Phone number" class="w-full border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <input type="email" required placeholder="Email address" class="w-full border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                  <select class="w-full border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]">
+                    <option>Cleaning services</option>
+                    <option>Home care</option>
+                    <option>Property care</option>
+                    <option>Facilities management</option>
+                    <option>Short-let &amp; property support</option>
+                  </select>
+                </div>
+                <input type="text" required placeholder="Property location / area" class="w-full border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                <textarea rows="4" required placeholder="What needs to be cleaned or managed, and when?" class="w-full border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]"></textarea>
+                <button type="submit" class="px-6 py-3.5 text-sm font-semibold bg-[#0F3D22] text-[#FAF7F2] hover:bg-[#14532D] transition">
+                  Send enquiry
+                </button>
+                <div id="contact-confirm" class="hidden p-4 bg-[#FAF7F2] border-l-2 border-[#0F3D22] text-sm text-[#0F3D22] font-medium">
+                  Enquiry received. We will review your message and reply shortly.
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitContactEnquiry(e) {
+      e.preventDefault();
+      document.getElementById("contact-confirm").classList.remove("hidden");
+      showToast("Enquiry sent — TAK Care will contact you shortly.");
+      e.target.reset();
+    }
+
+    // 8. CAREERS PAGE
+    function renderCareersPage(outlet) {
+      updatePageSEO(
+        "Careers at TAK Care | Join Our Cleaning & Facilities Team",
+        "Apply to join TAK Care as a professional cleaner, home organisation specialist, site supervisor or facilities coordinator in Lagos, Abuja or Port Harcourt.",
+        "/careers",
+        "WebPage"
+      );
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-16 lg:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="eyebrow-label">Careers</div>
+              <h1 class="font-editorial font-bold text-3xl sm:text-4xl text-[#0F3D22]">Build a Career With TAK Care</h1>
+              <p class="text-sm text-[#3F4E45] leading-relaxed">We are always looking for reliable, detail-oriented professionals to join our field teams across Lagos, Abuja and Port Harcourt.</p>
+              <div class="space-y-3">
+                ${[
+                  ["Field Cleaning Specialist", "Lagos (Island & Mainland) • Full-Time / Part-Time"],
+                  ["Home Organisation & Laundry Coordinator", "Lekki / Ikoyi / Ikeja • Full-Time"],
+                  ["Short-let Turnover Supervisor", "Victoria Island / Ikoyi • Flexible Shift"],
+                  ["Facilities Operations Officer", "Abuja FCT / Port Harcourt • Full-Time"]
+                ].map(([role, meta]) => `
+                  <div class="arch-card p-4">
+                    <div class="font-editorial font-bold text-base text-[#0F3D22]">${role}</div>
+                    <div class="text-xs text-[#8F6F30] font-semibold mt-0.5">${meta}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="lg:col-span-6 arch-card p-8">
+              <h2 class="font-editorial font-bold text-2xl text-[#0F3D22] mb-5">Submit an Application</h2>
+              <form onsubmit="event.preventDefault(); showToast('Application received — our HR team will review it.'); this.reset();" class="space-y-4">
+                <input type="text" required placeholder="Full Name" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <input type="tel" required placeholder="Phone Number" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                  <input type="email" required placeholder="Email Address" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]" />
+                </div>
+                <select class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]">
+                  <option>Field Cleaning Specialist</option>
+                  <option>Home Organisation &amp; Laundry Coordinator</option>
+                  <option>Short-let Turnover Supervisor</option>
+                  <option>Facilities Operations Officer</option>
+                </select>
+                <textarea rows="3" required placeholder="Briefly share your relevant experience and preferred work location..." class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2.5 text-sm bg-[#FAF7F2]"></textarea>
+                <button type="submit" class="px-7 py-3.5 rounded-sm text-xs font-bold uppercase tracking-widest bg-[#0F3D22] text-[#FAF7F2] hover:bg-[#14532D]">Submit Application</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 9. PRIVACY POLICY PAGE
+    function renderPrivacyPolicyPage(outlet) {
+      updatePageSEO(
+        "Privacy Policy | TAK Care",
+        "How TAK Care collects, uses and protects your personal and property information when you book services or request quotations.",
+        "/privacy-policy",
+        "WebPage"
+      );
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-16 lg:py-20">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <div class="eyebrow-label">Legal</div>
+              <h1 class="font-editorial font-bold text-3xl sm:text-4xl text-[#0F3D22] mt-2">Privacy Policy</h1>
+              <p class="text-xs text-[#57534E] mt-1">Last updated: December 2026</p>
+            </div>
+            <div class="arch-card p-8 space-y-5 text-sm text-[#3F4E45] leading-relaxed">
+              <div><h2 class="font-editorial font-bold text-lg text-[#0F3D22] mb-1">1. Information We Collect</h2><p>When you book a service, request a quotation or contact TAK Care, we may collect your name, phone number, email address, property address, property details and service preferences.</p></div>
+              <div><h2 class="font-editorial font-bold text-lg text-[#0F3D22] mb-1">2. How We Use Your Information</h2><p>Your information is used strictly to schedule and deliver requested services, prepare quotations, communicate appointment updates, issue receipts and improve our service quality.</p></div>
+              <div><h2 class="font-editorial font-bold text-lg text-[#0F3D22] mb-1">3. Data Protection &amp; Sharing</h2><p>We do not sell your personal data. Details are shared only with assigned field supervisors and approved service partners directly involved in fulfilling your request.</p></div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 10. TERMS & CONDITIONS PAGE
+    function renderTermsPage(outlet) {
+      updatePageSEO(
+        "Terms & Conditions | TAK Care",
+        "Service terms, booking policies, cancellation notice, payment conditions and property care standards for TAK Care.",
+        "/terms-and-conditions",
+        "WebPage"
+      );
+      outlet.innerHTML = `
+        <section class="bg-[#FAF7F2] py-16 lg:py-20">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <div class="eyebrow-label">Legal</div>
+              <h1 class="font-editorial font-bold text-3xl sm:text-4xl text-[#0F3D22] mt-2">Terms &amp; Conditions</h1>
+              <p class="text-xs text-[#57534E] mt-1">Last updated: December 2026</p>
+            </div>
+            <div class="arch-card p-8 space-y-5 text-sm text-[#3F4E45] leading-relaxed">
+              <div><h2 class="font-editorial font-bold text-lg text-[#0F3D22] mb-1">1. Service Scope &amp; Quotations</h2><p>Fixed-rate bookings apply to the selected property size and standard condition. Heavily soiled, post-construction or commercial sites are subject to assessment and formal quotation prior to work.</p></div>
+              <div><h2 class="font-editorial font-bold text-lg text-[#0F3D22] mb-1">2. Rescheduling &amp; Cancellations</h2><p>Please notify TAK Care at least 24 hours before your scheduled arrival window to reschedule or cancel without a late-notice fee.</p></div>
+              <div><h2 class="font-editorial font-bold text-lg text-[#0F3D22] mb-1">3. Access &amp; Valuables</h2><p>Customers are responsible for arranging estate gate access and securing cash, jewellery and sensitive valuables before the team arrives.</p></div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // HERO QUICK ESTIMATOR & 4-STEP BOOKING / QUOTATION ENGINE
+    // =========================================================================
+    function calculateHeroEstimate() {
+      const srvEl = document.getElementById("est-service");
+      const propEl = document.getElementById("est-prop-type");
+      const bqEl = document.getElementById("est-bq");
+      const compEl = document.getElementById("est-compound");
+      if (!srvEl || !propEl) return;
+
+      const base = Number(srvEl.value);
+      const mult = Number(propEl.options[propEl.selectedIndex].dataset.mult || 1);
+      const bqFee = Number(bqEl.value) * 5000;
+      const compFee = compEl.checked ? 8000 : 0;
+      const total = Math.round((base * mult + bqFee + compFee) / 500) * 500;
+      document.getElementById("est-total").textContent = formatNaira(total);
+    }
+
+    function transferEstimatorToModal() {
+      const srvName = document.getElementById("est-service").options[document.getElementById("est-service").selectedIndex].dataset.name;
+      const propVal = document.getElementById("est-prop-type").value;
+      const bqVal = document.getElementById("est-bq").value;
+      const compChecked = document.getElementById("est-compound").checked;
+
+      openBookingModal("book");
+      const mSrv = document.getElementById("m-service");
+      for (let i = 0; i < mSrv.options.length; i++) {
+        if (mSrv.options[i].text.includes(srvName)) {
+          mSrv.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById("m-prop-type").value = propVal;
+      document.getElementById("m-bq").value = bqVal;
+      document.getElementById("m-compound").checked = compChecked;
+      recalculateModalPrice();
+    }
+
+    function openBookingModal(mode = "book", preselectCategory = null) {
+      appState.modalMode = mode;
+      appState.modalStep = 1;
+      document.getElementById("modal-heading").textContent = mode === "quote" ? "Request a TAK Care Quotation" : "Book a Service with TAK Care";
+      document.getElementById("modal-confirmation-box").classList.add("hidden");
+      document.getElementById("modal-nav-footer").classList.remove("hidden");
+
+      if (preselectCategory && document.getElementById("m-category")) {
+        document.getElementById("m-category").value = preselectCategory;
+      }
+      populateModalServices();
+      updateModalStepUI();
+      document.getElementById("booking-modal").classList.remove("hidden");
+    }
+
+    function closeBookingModal() {
+      document.getElementById("booking-modal").classList.add("hidden");
+    }
+
+    function populateModalServices() {
+      const cat = document.getElementById("m-category").value;
+      const sel = document.getElementById("m-service");
+      const filtered = appState.services.filter(s => s.category === cat);
+      sel.innerHTML = filtered.map(s => `
+        <option value="${s.id}" data-base="${s.basePrice}" data-mode="${s.mode}">
+          ${s.name} — ${s.mode === "quote" ? "Assessment / Custom Quote" : "From " + formatNaira(s.basePrice)}
+        </option>
+      `).join("");
+      recalculateModalPrice();
+    }
+
+    function checkServiceLocation() {
+      const loc = document.getElementById("m-location").value;
+      const notice = document.getElementById("m-location-notice");
+      if (loc.includes("Other Location")) {
+        notice.classList.remove("hidden");
+      } else {
+        notice.classList.add("hidden");
+      }
+    }
+
+    function recalculateModalPrice() {
+      const sel = document.getElementById("m-service");
+      if (!sel || !sel.options[sel.selectedIndex]) return;
+      const opt = sel.options[sel.selectedIndex];
+      const base = Number(opt.dataset.base || 0);
+      const srvMode = opt.dataset.mode;
+
+      const propSel = document.getElementById("m-prop-type");
+      const mult = Number(propSel.options[propSel.selectedIndex].dataset.mult || 1);
+      const bqFee = Number(document.getElementById("m-bq").value || 0) * 5000;
+      const compFee = document.getElementById("m-compound").checked ? 8000 : 0;
+      const condition = document.getElementById("m-condition").value;
+
+      let addonTotal = 0;
+      document.querySelectorAll(".m-addon:checked").forEach(cb => {
+        addonTotal += Number(cb.dataset.price || 0);
+      });
+
+      const isQuoteRequired = srvMode === "quote" || appState.modalMode === "quote" || condition === "Post-Renovation / Dusty";
+      const banner = document.getElementById("m-mode-banner");
+
+      if (isQuoteRequired) {
+        banner.innerHTML = "<strong>Quotation Workflow Selected:</strong> Because this service or property condition requires an assessment, submitting this form will generate a reference number and route your details to TAK Care management for a tailored quotation.";
+        document.getElementById("m-live-price").textContent = "Quotation Review";
+      } else {
+        const total = Math.round((base * mult + bqFee + compFee + addonTotal) / 500) * 500;
+        banner.innerHTML = "<strong>Instant Fixed-Rate Booking:</strong> Your Naira price updates automatically based on your Nigerian property classification, BQ rooms, compound wash and selected add-ons.";
+        document.getElementById("m-live-price").textContent = formatNaira(total);
+        return total;
+      }
+      return 0;
+    }
+
+    function changeModalStep(delta) {
+      if (appState.modalStep === 4 && delta === 1) {
+        submitBookingOrder();
+        return;
+      }
+      appState.modalStep = Math.min(4, Math.max(1, appState.modalStep + delta));
+      updateModalStepUI();
+    }
+
+    function updateModalStepUI() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("modal-step-" + i).classList.toggle("hidden", i !== appState.modalStep);
+        const tab = document.getElementById("step-tab-" + i);
+        if (i === appState.modalStep) {
+          tab.className = "py-3 px-3 text-center border-b-2 border-[#0F3D22] text-[#0F3D22] bg-white";
+        } else {
+          tab.className = "py-3 px-3 text-center text-[#57534E]";
+        }
+      }
+
+      document.getElementById("m-prev-btn").classList.toggle("invisible", appState.modalStep === 1);
+      const nextBtn = document.getElementById("m-next-btn");
+      const priceVal = recalculateModalPrice();
+
+      if (appState.modalStep === 4) {
+        const srvText = document.getElementById("m-service").options[document.getElementById("m-service").selectedIndex].text.split(" — ")[0];
+        const propText = `${document.getElementById("m-prop-type").value} (${document.getElementById("m-rooms").value} Beds, ${document.getElementById("m-baths").value} Baths${Number(document.getElementById("m-bq").value) > 0 ? ', ' + document.getElementById("m-bq").value + '-Room BQ' : ''})`;
+        const locText = document.getElementById("m-location").value;
+        const dateVal = document.getElementById("m-date").value || "Next Available Slot";
+        const schedText = `${dateVal} • ${document.getElementById("m-time").value} (${document.getElementById("m-frequency").value})`;
+
+        const addons = [];
+        if (document.getElementById("m-compound").checked) addons.push("External Compound Wash");
+        document.querySelectorAll(".m-addon:checked").forEach(cb => addons.push(cb.dataset.name));
+
+        document.getElementById("rev-service").textContent = srvText;
+        document.getElementById("rev-property").textContent = propText;
+        document.getElementById("rev-location").textContent = locText;
+        document.getElementById("rev-schedule").textContent = schedText;
+        document.getElementById("rev-addons").textContent = addons.length ? addons.join(", ") : "None";
+
+        if (priceVal === 0) {
+          document.getElementById("rev-workflow-tag").textContent = "Awaiting Quotation";
+          document.getElementById("rev-total").textContent = "Assessment Quote";
+          nextBtn.textContent = "Submit Quote Request";
+        } else {
+          document.getElementById("rev-workflow-tag").textContent = "Direct Booking";
+          document.getElementById("rev-total").textContent = formatNaira(priceVal);
+          nextBtn.textContent = "Confirm & Proceed to Payment";
+        }
+      } else {
+        nextBtn.textContent = "Continue";
+      }
+    }
+
+    function submitBookingOrder() {
+      const priceVal = recalculateModalPrice();
+      const srvText = document.getElementById("m-service").options[document.getElementById("m-service").selectedIndex].text.split(" — ")[0];
+      const propText = `${document.getElementById("m-prop-type").value} (${document.getElementById("m-rooms").value} Beds, ${document.getElementById("m-baths").value} Baths${Number(document.getElementById("m-bq").value) > 0 ? ', ' + document.getElementById("m-bq").value + '-Room BQ' : ''})`;
+      const locText = document.getElementById("m-location").value;
+      const dateVal = document.getElementById("m-date").value || "2027-01-08";
+      const schedText = `${dateVal} • ${document.getElementById("m-time").value}`;
+      const custName = document.getElementById("m-name").value || "Adebayo Johnson";
+
+      const addons = [];
+      if (document.getElementById("m-compound").checked) addons.push("External Compound Wash");
+      document.querySelectorAll(".m-addon:checked").forEach(cb => addons.push(cb.dataset.name));
+
+      const ref = "TAK-2026-" + Math.floor(1050 + Math.random() * 8900);
+      const isQuote = priceVal === 0;
+
+      appState.bookings.unshift({
+        ref,
+        customer: custName,
+        service: srvText,
+        property: propText,
+        location: locText,
+        date: schedText,
+        addons: addons.length ? addons.join(", ") : "None",
+        amount: priceVal,
+        isQuote,
+        status: isQuote ? "Awaiting quotation" : "Booking received",
+        staff: "Unassigned"
+      });
+
+      syncPlatformDashboards();
+      saveState();
+      showToast(`${isQuote ? "Quote request" : "Booking"} ${ref} saved!`);
+      document.getElementById("modal-nav-footer").classList.add("hidden");
+      document.getElementById("modal-confirmation-box").classList.remove("hidden");
+      document.getElementById("modal-conf-msg").innerHTML = `
+        Your ${isQuote ? "quotation request" : "booking request"} has been received. Your reference number is <strong>${ref}</strong>. It is now visible in both your Customer Account and the TAK Care Administration Dashboard.
+      `;
+    }
+
+    // =========================================================================
+    // PLATFORM VIEW SWITCHING & LIVE CUSTOMER / ADMIN SYNCHRONIZATION
+    // =========================================================================
+    function switchPlatformView(view) {
+      appState.currentPlatformView = view;
+      ["public", "customer", "admin"].forEach(v => {
+        document.getElementById("platform-" + v).classList.toggle("hidden", v !== view);
+        const btn = document.getElementById("tab-btn-" + v);
+        if (v === view) {
+          btn.className = "px-3 py-1.5 rounded-sm font-semibold uppercase tracking-wider bg-[#C8A96A] text-[#0A2917] transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-sm font-semibold uppercase tracking-wider bg-[#0F3D22] text-[#FAF7F2] border border-[#C8A96A]/40 hover:border-[#C8A96A] transition";
+        }
+      });
+      syncPlatformDashboards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncPlatformDashboards() {
+      document.getElementById("nav-cust-count").textContent = appState.bookings.length;
+      document.getElementById("cust-stat-bookings").textContent = appState.bookings.length;
+      document.getElementById("cust-stat-props").textContent = appState.savedProperties.length;
+      document.getElementById("admin-kpi-orders").textContent = appState.bookings.length;
+
+      const totalRev = appState.bookings.reduce((sum, b) => sum + (b.isQuote ? 0 : Number(b.amount || 0)), 0);
+      document.getElementById("admin-kpi-rev").textContent = formatNaira(totalRev);
+
+      // Render Customer Bookings
+      const custList = document.getElementById("customer-bookings-list");
+      custList.innerHTML = appState.bookings.map((b, idx) => `
+        <div class="p-4 bg-[#FAF7F2] border border-[#E5DFD3] rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold text-[#0F3D22]">${b.ref}</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-white border border-[#C8A96A] text-[#8F6F30] rounded-sm">${b.status}</span>
+            </div>
+            <div class="font-editorial font-bold text-base text-[#0F3D22]">${b.service}</div>
+            <div class="text-xs text-[#3F4E45]">${b.property} &bull; ${b.location}</div>
+            <div class="text-xs text-[#57534E]">Schedule: ${b.date} &bull; Assigned: ${b.staff}</div>
+          </div>
+          <div class="text-left sm:text-right space-y-2">
+            <div class="font-editorial font-bold text-lg text-[#0F3D22]">${b.amount > 0 ? formatNaira(b.amount) : "Pending Quote"}</div>
+            ${b.status === "Quotation sent — Ready to accept" ? `
+              <button onclick="acceptCustomerQuote(${idx})" class="px-3.5 py-2 rounded-sm text-xs font-bold uppercase tracking-wider bg-[#0F3D22] text-[#FAF7F2]">
+                Accept &amp; Pay Quote
+              </button>
+            ` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      // Render Saved Properties
+      document.getElementById("customer-properties-list").innerHTML = appState.savedProperties.map(p => `
+        <div class="p-3.5 bg-[#FAF7F2] border border-[#E5DFD3] rounded-sm text-xs">
+          <div class="font-bold text-[#0F3D22]">${p.label}</div>
+          <div class="text-[#8F6F30] font-semibold mt-0.5">${p.type}</div>
+          <div class="text-[#57534E] mt-0.5">${p.address}</div>
+        </div>
+      `).join("");
+
+      // Render Admin Bookings Queue
+      const adminList = document.getElementById("admin-bookings-list");
+      adminList.innerHTML = appState.bookings.map((b, idx) => `
+        <div class="p-4 bg-[#FAF7F2] border border-[#E5DFD3] rounded-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#0F3D22]">${b.ref}</span>
+              <span class="mx-2 text-[#C8A96A]">|</span>
+              <strong class="text-sm text-[#0F3D22]">${b.customer}</strong>
+              <span class="text-xs text-[#57534E]"> — ${b.service}</span>
+            </div>
+            <span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#0F3D22] text-[#FAF7F2] rounded-sm">${b.status}</span>
+          </div>
+          <div class="text-xs text-[#3F4E45]">${b.property} &bull; ${b.location} &bull; Add-ons: ${b.addons}</div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E5DFD3]">
+            <select onchange="assignAdminStaff(${idx}, this.value)" class="rounded-sm border border-[#E5DFD3] px-2.5 py-1.5 text-xs bg-white">
+              <option value="Unassigned" ${b.staff === 'Unassigned' ? 'selected' : ''}>Assign Supervisor...</option>
+              <option value="Team Alpha (Sup. Chinedu O.)" ${b.staff === 'Team Alpha (Sup. Chinedu O.)' ? 'selected' : ''}>Team Alpha (Sup. Chinedu O.)</option>
+              <option value="Team Beta (Sup. Zainab M.)" ${b.staff === 'Team Beta (Sup. Zainab M.)' ? 'selected' : ''}>Team Beta (Sup. Zainab M.)</option>
+              <option value="Team Gamma (Sup. Tunde A.)" ${b.staff === 'Team Gamma (Sup. Tunde A.)' ? 'selected' : ''}>Team Gamma (Sup. Tunde A.)</option>
+            </select>
+            <select onchange="updateAdminStatus(${idx}, this.value)" class="rounded-sm border border-[#E5DFD3] px-2.5 py-1.5 text-xs bg-white">
+              <option value="Booking received" ${b.status === 'Booking received' ? 'selected' : ''}>Booking received</option>
+              <option value="Booking confirmed" ${b.status === 'Booking confirmed' ? 'selected' : ''}>Booking confirmed</option>
+              <option value="Staff assigned" ${b.status === 'Staff assigned' ? 'selected' : ''}>Staff assigned</option>
+              <option value="Service in progress" ${b.status === 'Service in progress' ? 'selected' : ''}>Service in progress</option>
+              <option value="Service completed" ${b.status === 'Service completed' ? 'selected' : ''}>Service completed</option>
+            </select>
+            ${b.isQuote ? `
+              <button onclick="issueAdminQuote(${idx})" class="px-3 py-1.5 rounded-sm text-xs font-bold uppercase tracking-wider bg-[#C8A96A] text-[#0A2917]">
+                Send ₦95,000 Quote
+              </button>
+            ` : `<span class="ml-auto font-editorial font-bold text-sm text-[#0F3D22]">${formatNaira(b.amount)}</span>`}
+          </div>
+        </div>
+      `).join("");
+
+      // Render Admin Service Price Controls
+      document.getElementById("admin-services-list").innerHTML = appState.services.slice(0, 7).map((s, idx) => `
+        <div class="p-3 bg-[#FAF7F2] border border-[#E5DFD3] rounded-sm flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-bold text-[#0F3D22]">${s.name}</div>
+            <div class="text-[11px] text-[#57534E]">${s.mode === 'quote' ? 'Assessment Quotation' : 'Fixed Base Rate'}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${s.mode === 'fixed' ? `
+              <input type="number" step="1000" value="${s.basePrice}" onchange="updateAdminServicePrice(${idx}, this.value)" class="w-24 rounded-sm border border-[#E5DFD3] px-2 py-1 text-right font-bold text-[#0F3D22] bg-white" />
+            ` : `<span class="px-2 py-1 bg-white border border-[#C8A96A] text-[#8F6F30] font-bold">Quote</span>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addSavedProperty(e) {
+      e.preventDefault();
+      appState.savedProperties.push({
+        label: document.getElementById("new-prop-label").value,
+        type: document.getElementById("new-prop-type").value,
+        address: document.getElementById("new-prop-addr").value
+      });
+      e.target.reset();
+      saveState();
+      syncPlatformDashboards();
+      showToast("Property saved to your account.");
+    }
+
+    function assignAdminStaff(idx, staffName) {
+      appState.bookings[idx].staff = staffName;
+      if (staffName !== "Unassigned") appState.bookings[idx].status = "Staff assigned";
+      saveState();
+      syncPlatformDashboards();
+      showToast(`Assigned ${staffName}`);
+    }
+
+    function updateAdminStatus(idx, status) {
+      appState.bookings[idx].status = status;
+      saveState();
+      syncPlatformDashboards();
+      showToast(`Status updated to: ${status}`);
+    }
+
+    function issueAdminQuote(idx) {
+      appState.bookings[idx].amount = 95000;
+      appState.bookings[idx].status = "Quotation sent — Ready to accept";
+      saveState();
+      syncPlatformDashboards();
+      showToast("Quotation of ₦95,000 sent to customer.");
+    }
+
+    function acceptCustomerQuote(idx) {
+      appState.bookings[idx].isQuote = false;
+      appState.bookings[idx].status = "Booking confirmed";
+      saveState();
+      syncPlatformDashboards();
+      showToast("Quote accepted — booking confirmed!");
+    }
+
+    function updateAdminServicePrice(idx, newVal) {
+      appState.services[idx].basePrice = Number(newVal || 0);
+      saveState();
+      syncPlatformDashboards();
+      showToast("Service base price updated.");
+    }
+
+    // Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash) appState.currentRoute = initialHash;
+      renderPublicRoute();
+      calculateHeroEstimate();
+      syncPlatformDashboards();
+    });
+  </script>
+</body>
+</html>
