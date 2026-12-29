@@ -181,6 +181,8 @@
     .hero-photo { margin: 0; }
     .hero-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
     @media (min-width: 900px) { .hero .hero-photo img { aspect-ratio: 5 / 6; } }
+    .hero-photo img.keeper-photo { aspect-ratio: 4 / 5; object-position: center 22%; }
+    @media (min-width: 900px) { .hero .hero-photo img.keeper-photo { aspect-ratio: 4 / 5; } }
     .facts { border-top: 1px solid var(--line); margin-top: 32px; font-size: 15px; }
     .facts div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .facts dt { color: var(--muted); }
@@ -200,6 +202,12 @@
     }
     .chip:hover { border-color: #fff; }
     .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--forest); }
+    .counts-row { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+    .stepper { display: inline-flex; align-items: center; gap: 14px; }
+    .stepper button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+    .stepper button:hover:not(:disabled) { border-color: #fff; background: rgba(255,255,255,.08); }
+    .stepper button:disabled { opacity: .35; cursor: default; }
+    .stepper output { min-width: 2ch; text-align: center; font-size: 24px; font-weight: 700; }
     .picker-out { display: grid; gap: 20px; margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.2); align-items: end; }
     @media (min-width: 900px) { .picker-out { grid-template-columns: minmax(0, 1fr) auto auto; gap: 28px; } }
     .price-label { font-size: 16px; color: rgba(255,255,255,.85); }
@@ -691,7 +699,7 @@
         <!-- Step Indicator -->
         <div class="grid grid-cols-4 bg-[#FAF7F2] border-b border-[#E5DFD3] text-xs font-bold uppercase tracking-wider">
           <div id="step-tab-1" class="py-3 px-3 text-center border-b-2 border-[#0F3D22] text-[#0F3D22]">1. Service</div>
-          <div id="step-tab-2" class="py-3 px-3 text-center text-[#57534E]">2. Property</div>
+          <div id="step-tab-2" class="py-3 px-3 text-center text-[#57534E]">2. Rooms</div>
           <div id="step-tab-3" class="py-3 px-3 text-center text-[#57534E]">3. Schedule</div>
           <div id="step-tab-4" class="py-3 px-3 text-center text-[#57534E]">4. Review</div>
         </div>
@@ -761,50 +769,42 @@
               We cover Lagos, Ogun and Ibadan. For anywhere else, we'll call to confirm we can come before booking you in.
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Bedrooms / Rooms</label>
-                <select id="m-rooms" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
-                  <option value="1">1 Room</option>
-                  <option value="2">2 Rooms</option>
-                  <option value="3" selected>3 Rooms</option>
-                  <option value="4">4 Rooms</option>
-                  <option value="5">5+ Rooms</option>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5" for="m-condition">Condition of the property</label>
+                <select id="m-condition" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2.5 text-sm bg-[#FAF7F2]">
+                  <option value="Routine / Occupied">Lived in, normal condition</option>
+                  <option value="Vacant / Move-In Ready">Empty</option>
+                  <option value="Post-Renovation / Dusty">After building work (we'll send a price)</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Bathrooms / Toilets</label>
-                <select id="m-baths" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
-                  <option value="1">1 Bath</option>
-                  <option value="2">2 Baths</option>
-                  <option value="3" selected>3 Baths (+Visitor)</option>
-                  <option value="4">4 Baths</option>
-                  <option value="5">5+ Baths</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Boys' Quarters (BQ)</label>
-                <select id="m-bq" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
-                  <option value="0">None</option>
-                  <option value="1">1-Room BQ (+₦5,000)</option>
-                  <option value="2">2-Room BQ (+₦10,000)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#0F3D22] mb-1">Property Condition</label>
-                <select id="m-condition" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-2.5 py-2 text-xs bg-[#FAF7F2]">
-                  <option value="Routine / Occupied">Routine / Occupied</option>
-                  <option value="Vacant / Move-In Ready">Vacant / Move-In</option>
-                  <option value="Post-Renovation / Dusty">Post-Renovation / Dusty</option>
+              <div id="m-freq-wrap">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5" for="m-freq">How often</label>
+                <select id="m-freq" onchange="recalculateModalPrice()" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2.5 text-sm bg-[#FAF7F2]">
+                  <option value="once">Once</option>
+                  <option value="fortnightly">Every 2 weeks (2 times a month) (3% off each visit)</option>
+                  <option value="weekly">Weekly (4 times a month) (5% off each visit)</option>
+                  <option value="twice-weekly">2 times a week (8 times a month) (8% off each visit)</option>
+                  <option value="thrice-weekly">3 times a week (12 times a month) (10% off each visit)</option>
+                  <option value="weekdays">Weekdays (5 times a week) (12% off each visit)</option>
+                  <option value="daily">Every day (15% off each visit)</option>
                 </select>
               </div>
             </div>
 
-            <div class="pt-1">
-              <label class="inline-flex items-center gap-2.5 text-xs font-semibold text-[#14281D] cursor-pointer">
-                <input id="m-compound" type="checkbox" onchange="recalculateModalPrice()" class="w-4 h-4 accent-[#0F3D22] rounded-sm" />
-                <span>Include External Compound / Interlocking Paving Sweeping &amp; Washing (+₦8,000)</span>
-              </label>
+            <div id="m-room-panel" class="space-y-4">
+              <div>
+                <div class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Rooms to clean</div>
+                <div id="m-rooms" class="grid sm:grid-cols-2 gap-x-8"></div>
+              </div>
+              <fieldset class="p-3.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2]">
+                <legend class="px-1 text-sm font-bold text-[#0F3D22]">Do you need us to bring cleaning supplies?</legend>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#14281D]">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="m-supplies" value="0" checked onchange="recalculateModalPrice()" class="accent-[#0F3D22]"> No, I have my own products</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="m-supplies" value="1" onchange="recalculateModalPrice()" class="accent-[#0F3D22]"><span>Yes, bring them (<span id="m-supplies-price"></span>)</span></label>
+                </div>
+                <p class="mt-2 text-xs text-[#57534E]">If you say no, please have cleaning products ready for your Keepers.</p>
+              </fieldset>
             </div>
 
             <div>
@@ -812,41 +812,15 @@
               <input id="m-address" type="text" placeholder="e.g., Plot 14, Admiralty Way, Lekki Phase 1" class="w-full rounded-sm border border-[#E5DFD3] px-3.5 py-2 text-sm bg-[#FAF7F2]" />
             </div>
 
-            <!-- Optional Service Add-Ons -->
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-2">Optional Service Add-Ons</div>
-              <div class="grid sm:grid-cols-3 gap-2 text-xs">
-                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
-                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Oven Cleaning" data-price="4500" onchange="recalculateModalPrice()">Oven Clean</span>
-                  <span class="font-bold text-[#0F3D22]">₦4,500</span>
-                </label>
-                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
-                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Refrigerator Cleaning" data-price="4000" onchange="recalculateModalPrice()">Fridge Clean</span>
-                  <span class="font-bold text-[#0F3D22]">₦4,000</span>
-                </label>
-                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
-                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Sofa Upholstery Clean" data-price="9500" onchange="recalculateModalPrice()">Sofa Clean</span>
-                  <span class="font-bold text-[#0F3D22]">₦9,500</span>
-                </label>
-                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
-                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Carpet & Rug Wash" data-price="7000" onchange="recalculateModalPrice()">Carpet / Rug</span>
-                  <span class="font-bold text-[#0F3D22]">₦7,000</span>
-                </label>
-                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
-                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Laundry & Ironing Basket" data-price="6000" onchange="recalculateModalPrice()">Laundry/Iron</span>
-                  <span class="font-bold text-[#0F3D22]">₦6,000</span>
-                </label>
-                <label class="flex items-center justify-between p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
-                  <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-name="Fresh Linen & Towel Change" data-price="5000" onchange="recalculateModalPrice()">Linen Change</span>
-                  <span class="font-bold text-[#0F3D22]">₦5,000</span>
-                </label>
-              </div>
+              <div class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Extras</div>
+              <div id="m-addons" class="grid sm:grid-cols-3 gap-2 text-xs"></div>
             </div>
           </div>
 
           <!-- STEP 3: Date, Frequency & Customer Details -->
           <div id="modal-step-3" class="hidden space-y-4">
-            <div class="grid sm:grid-cols-3 gap-4">
+            <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Preferred Date</label>
                 <input id="m-date" type="date" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]" />
@@ -857,15 +831,6 @@
                   <option value="08:00 AM - 10:00 AM">08:00 AM - 10:00 AM</option>
                   <option value="10:30 AM - 12:30 PM">10:30 AM - 12:30 PM</option>
                   <option value="01:30 PM - 03:30 PM">01:30 PM - 03:30 PM</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-[#0F3D22] mb-1.5">Frequency</label>
-                <select id="m-frequency" class="w-full rounded-sm border border-[#E5DFD3] px-3 py-2 text-sm bg-[#FAF7F2]">
-                  <option value="One-Time Appointment">One-Time Appointment</option>
-                  <option value="Weekly Recurring">Weekly Recurring</option>
-                  <option value="Bi-Weekly (Twice Monthly)">Bi-Weekly (Twice Monthly)</option>
-                  <option value="Monthly Recurring">Monthly Recurring</option>
                 </select>
               </div>
             </div>
@@ -906,7 +871,7 @@
                 <div class="sm:col-span-2"><span class="text-[#57534E]">Extras &amp; Add-Ons:</span> <strong id="rev-addons" class="text-[#0F3D22]">None</strong></div>
               </div>
               <div class="pt-3 border-t border-[#E5DFD3] flex items-center justify-between">
-                <span class="font-semibold text-[#14281D]">Estimated Total / Quotation Status</span>
+                <span class="font-semibold text-[#14281D]">Price</span>
                 <span id="rev-total" class="font-editorial font-bold text-2xl text-[#0F3D22]">₦35,000</span>
               </div>
             </div>
@@ -932,8 +897,9 @@
             </button>
             <div class="flex items-center gap-4">
               <div class="text-right">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-[#8F6F30]">Live Estimate</div>
-                <div id="m-live-price" class="font-editorial font-bold text-lg text-[#0F3D22]">₦31,250</div>
+                <div class="text-[11px] font-bold text-[#8F6F30]">Price</div>
+                <div id="m-live-price" class="font-editorial font-bold text-lg text-[#0F3D22]"></div>
+                <div id="m-crew" class="text-xs text-[#57534E]"></div>
               </div>
               <button id="m-next-btn" onclick="changeModalStep(1)" class="px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-wider text-[#FAF7F2] bg-[#0F3D22] hover:bg-[#14532D]">
                 Continue
@@ -965,6 +931,148 @@
   <!-- ===================================================================== -->
   <!-- APPLICATION DATA, SEO ROUTER & LIVE PLATFORM LOGIC                    -->
   <!-- ===================================================================== -->
+  <script>
+/* TAK Care prices, priced room by room.
+   Shared by the website (shown live while booking) and the server (which works the
+   price out again, so the amount saved is always the real one).
+   Rates were set from the average of Lagos market prices in December 2026.
+   The admin "From" price for each room-priced service scales all its rates. */
+(function (root) {
+  const ROOMS = [
+    { key: "bedrooms", label: "Bedrooms", def: 1, max: 10 },
+    { key: "bathrooms", label: "Bathrooms and toilets", def: 1, max: 10 },
+    { key: "guestToilets", label: "Guest toilets", def: 0, max: 5 },
+    { key: "livingRooms", label: "Living rooms", def: 1, max: 5 },
+    { key: "kitchens", label: "Kitchens", def: 1, max: 3 },
+    { key: "offices", label: "Offices or studies", def: 0, max: 5 },
+    { key: "laundryRooms", label: "Laundry rooms or stores", def: 0, max: 5 },
+    { key: "bq", label: "Boys' quarters rooms", def: 0, max: 4 }
+  ];
+
+  // Naira per room, and hours of work per room, for each room-priced service.
+  const RATES = {
+    "srv-1": { // Regular home cleaning
+      name: "Regular cleaning", base: 2000, linen: 0, recurring: true,
+      price: { bedrooms: 3500, bathrooms: 2000, guestToilets: 1500, livingRooms: 3000, kitchens: 3000, offices: 2500, laundryRooms: 1500, bq: 3000 },
+      hours: { bedrooms: 0.75, bathrooms: 0.5, guestToilets: 0.25, livingRooms: 0.75, kitchens: 0.75, offices: 0.5, laundryRooms: 0.25, bq: 0.5 }
+    },
+    "srv-2": { // Deep home cleaning
+      name: "Deep cleaning", base: 0, linen: 0, recurring: false,
+      price: { bedrooms: 5500, bathrooms: 3500, guestToilets: 2500, livingRooms: 4000, kitchens: 4500, offices: 4000, laundryRooms: 2500, bq: 5000 },
+      hours: { bedrooms: 1.5, bathrooms: 1, guestToilets: 0.5, livingRooms: 1.5, kitchens: 1.5, offices: 1, laundryRooms: 0.5, bq: 1 }
+    },
+    "srv-3": { // Move-in or move-out cleaning
+      name: "Move-in or move-out cleaning", base: 6000, linen: 0, recurring: false,
+      price: { bedrooms: 7000, bathrooms: 4500, guestToilets: 3000, livingRooms: 6000, kitchens: 8000, offices: 5000, laundryRooms: 3000, bq: 6000 },
+      hours: { bedrooms: 1.75, bathrooms: 1.25, guestToilets: 0.5, livingRooms: 1.75, kitchens: 2, offices: 1.25, laundryRooms: 0.5, bq: 1.25 }
+    },
+    "srv-14": { // Short-let turnover: regular rates plus a linen change per bedroom
+      name: "Short-let turnover", base: 2000, linen: 1500, recurring: true,
+      price: { bedrooms: 3500, bathrooms: 2000, guestToilets: 1500, livingRooms: 3000, kitchens: 3000, offices: 2500, laundryRooms: 1500, bq: 3000 },
+      hours: { bedrooms: 1, bathrooms: 0.5, guestToilets: 0.25, livingRooms: 0.75, kitchens: 0.75, offices: 0.5, laundryRooms: 0.25, bq: 0.5 }
+    }
+  };
+
+  // How often. Discount applies to each visit.
+  const FREQUENCIES = [
+    { key: "once", label: "Once", perMonth: 1, discount: 0 },
+    { key: "fortnightly", label: "Every 2 weeks (2 times a month)", perMonth: 2, discount: 0.03 },
+    { key: "weekly", label: "Weekly (4 times a month)", perMonth: 4, discount: 0.05 },
+    { key: "twice-weekly", label: "2 times a week (8 times a month)", perMonth: 8, discount: 0.08 },
+    { key: "thrice-weekly", label: "3 times a week (12 times a month)", perMonth: 12, discount: 0.1 },
+    { key: "weekdays", label: "Weekdays (5 times a week)", perMonth: 20, discount: 0.12 },
+    { key: "daily", label: "Every day", perMonth: 30, discount: 0.15 }
+  ];
+
+  const ADDONS = [
+    { key: "oven", label: "Inside the oven", price: 4500 },
+    { key: "fridge", label: "Inside the fridge", price: 4000 },
+    { key: "sofa", label: "Sofa wash", price: 9500 },
+    { key: "carpet", label: "Carpet or rug wash", price: 7000 },
+    { key: "laundry", label: "Laundry and ironing (one basket)", price: 6000 },
+    { key: "compound", label: "Sweep and wash the compound", price: 8000 }
+  ];
+
+  // Cleaning products and equipment, if the customer doesn't have their own.
+  function suppliesFee(rooms) {
+    return 5500 + 500 * Math.min(10, Math.max(1, rooms.bedrooms || 0));
+  }
+
+  const KEEPER = { one: "Keeper", many: "Keepers" };
+  const HOURS_PER_KEEPER = 6;
+
+  function cleanRooms(input) {
+    const rooms = {};
+    ROOMS.forEach(r => {
+      const n = Math.floor(Number(input && input[r.key]));
+      rooms[r.key] = Number.isFinite(n) ? Math.min(r.max, Math.max(0, n)) : r.def;
+    });
+    return rooms;
+  }
+
+  function roundTo(n, step) { return Math.round(n / step) * step; }
+
+  // fromPrice: the service's admin "From" price; null keeps the default rates.
+  function quote(serviceId, input, fromPrice) {
+    const rate = RATES[serviceId];
+    if (!rate) return null;
+    const rooms = cleanRooms(input && input.rooms);
+    if (rooms.bedrooms + rooms.livingRooms + rooms.offices < 1) rooms.bedrooms = 1;
+
+    let raw = rate.base + rate.linen * rooms.bedrooms;
+    let hours = 0;
+    ROOMS.forEach(r => {
+      raw += (rate.price[r.key] || 0) * rooms[r.key];
+      hours += (rate.hours[r.key] || 0) * rooms[r.key];
+    });
+    const scale = fromPrice > 0 ? fromPrice / defaultFrom(serviceId) : 1;
+    let visit = roundTo(raw * scale, 500);
+
+    const freq = (rate.recurring && FREQUENCIES.find(f => f.key === (input && input.frequency))) || FREQUENCIES[0];
+    if (freq.discount) visit = roundTo(visit * (1 - freq.discount), 100);
+
+    const supplies = input && input.supplies ? suppliesFee(rooms) : 0;
+    const picked = new Set(Array.isArray(input && input.addons) ? input.addons : []);
+    const addons = ADDONS.filter(a => picked.has(a.key));
+    const addonTotal = addons.reduce((t, a) => t + a.price, 0);
+
+    const perVisit = visit + supplies + addonTotal;
+    const keepers = Math.min(4, Math.max(1, Math.ceil(hours / HOURS_PER_KEEPER)));
+    const onSite = Math.max(1, Math.round((hours / keepers) * 2) / 2);
+    return {
+      serviceId, service: rate.name, rooms, frequency: freq, supplies, addons,
+      perVisit, perMonth: perVisit * freq.perMonth, visits: freq.perMonth,
+      keepers, hours: onSite,
+      crew: `${keepers} ${keepers === 1 ? KEEPER.one : KEEPER.many} · about ${onSite} ${onSite === 1 ? "hour" : "hours"}`,
+      summary: describeRooms(rooms)
+    };
+  }
+
+  // Price for 1 bedroom, 1 bathroom, 1 living room and 1 kitchen, once, no extras.
+  function defaultFrom(serviceId) {
+    const rate = RATES[serviceId];
+    const rooms = { bedrooms: 1, bathrooms: 1, livingRooms: 1, kitchens: 1 };
+    let raw = rate.base + rate.linen;
+    Object.keys(rooms).forEach(k => { raw += rate.price[k] * rooms[k]; });
+    return roundTo(raw, 500);
+  }
+
+  const NAMES = {
+    bedrooms: ["bedroom", "bedrooms"], bathrooms: ["bathroom", "bathrooms"], guestToilets: ["guest toilet", "guest toilets"],
+    livingRooms: ["living room", "living rooms"], kitchens: ["kitchen", "kitchens"], offices: ["office or study", "offices or studies"],
+    laundryRooms: ["laundry room or store", "laundry rooms or stores"], bq: ["BQ room", "BQ rooms"]
+  };
+  function describeRooms(rooms) {
+    return ROOMS.filter(r => rooms[r.key] > 0)
+      .map(r => `${rooms[r.key]} ${NAMES[r.key][rooms[r.key] === 1 ? 0 : 1]}`)
+      .join(", ");
+  }
+
+  const api = { ROOMS, RATES, FREQUENCIES, ADDONS, KEEPER, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.TAKPricing = api;
+})(typeof window !== "undefined" ? window : this);
+  </script>
   <script>
     // Curated High-Resolution Photography (Spotless Homes, Workplaces, Short-Lets & Properties)
     const IMAGES = {
@@ -1174,9 +1282,9 @@
       modalStep: 1,
       modalMode: "book",
       services: [
-        { id: "srv-1", category: "cleaning", name: "Regular Home Cleaning", basePrice: 25000, mode: "fixed", duration: "3-4 hrs" },
-        { id: "srv-2", category: "cleaning", name: "Deep Home Cleaning", basePrice: 45000, mode: "fixed", duration: "5-7 hrs" },
-        { id: "srv-3", category: "cleaning", name: "Move-In / Move-Out Cleaning", basePrice: 50000, mode: "fixed", duration: "6-8 hrs" },
+        { id: "srv-1", category: "cleaning", name: "Regular Home Cleaning", basePrice: 13500, mode: "rooms", duration: "3-4 hrs" },
+        { id: "srv-2", category: "cleaning", name: "Deep Home Cleaning", basePrice: 17500, mode: "rooms", duration: "5-7 hrs" },
+        { id: "srv-3", category: "cleaning", name: "Move-In / Move-Out Cleaning", basePrice: 31500, mode: "rooms", duration: "6-8 hrs" },
         { id: "srv-4", category: "cleaning", name: "Post-Construction & Renovation Cleaning", basePrice: 0, mode: "quote", duration: "Site Assessment" },
         { id: "srv-5", category: "cleaning", name: "Office & Commercial Cleaning", basePrice: 35000, mode: "fixed", duration: "3-5 hrs" },
         { id: "srv-6", category: "cleaning", name: "Upholstery, Carpet & Mattress Cleaning", basePrice: 22000, mode: "fixed", duration: "2-3 hrs" },
@@ -1187,7 +1295,7 @@
         { id: "srv-11", category: "property", name: "Property Preparation & Tenant Handover", basePrice: 48000, mode: "fixed", duration: "5-6 hrs" },
         { id: "srv-12", category: "property", name: "Property Maintenance Coordination", basePrice: 0, mode: "quote", duration: "Custom Scope" },
         { id: "srv-13", category: "facilities", name: "Commercial & Estate Facilities Management", basePrice: 0, mode: "quote", duration: "Monthly Retainer" },
-        { id: "srv-14", category: "shortlet", name: "Short-let Turnover Cleaning & Linen Change", basePrice: 20000, mode: "fixed", duration: "2-3 hrs" },
+        { id: "srv-14", category: "shortlet", name: "Short-let Turnover Cleaning & Linen Change", basePrice: 15000, mode: "rooms", duration: "2-3 hrs" },
         { id: "srv-15", category: "shortlet", name: "Multi-Unit Short-let Recurring Support", basePrice: 0, mode: "quote", duration: "Custom Schedule" }
       ],
       bookings: [],
@@ -1355,30 +1463,31 @@
       return `<a href="${routeToHash(path) || "#"}" onclick="navigateRoute('${path}'); return false;" class="${cls || ""}">${label}</a>`;
     }
 
-    // Price picker on the home page. Uses the same prices and property multipliers as the booking form.
+    // Price picker on the home page. Uses the same room-by-room rules as the booking form.
     const PICKER_SERVICES = [
       { id: "srv-1", label: "Regular cleaning", category: "cleaning" },
       { id: "srv-2", label: "Deep cleaning", category: "cleaning" },
       { id: "srv-3", label: "Move-in or move-out", category: "cleaning" },
       { id: "srv-14", label: "Short-let turnover", category: "shortlet" }
     ];
-    const PICKER_PROPERTIES = [
-      { value: "Self-Contain (Self-Con)", label: "Self-con", mult: 0.8 },
-      { value: "Mini Flat (Room & Parlour)", label: "Mini flat", mult: 0.95 },
-      { value: "2-Bedroom Flat", label: "2-bedroom flat", mult: 1.1 },
-      { value: "3-Bedroom Flat", label: "3-bedroom flat", mult: 1.25 },
-      { value: "Bungalow (Detached / Semi-Detached)", label: "Bungalow", mult: 1.45 },
-      { value: "Terrace Duplex", label: "Terrace duplex", mult: 1.55 },
-      { value: "Semi-Detached Duplex", label: "Semi-detached duplex", mult: 1.75 },
-      { value: "Fully Detached Duplex", label: "Fully detached duplex", mult: 2.0 }
+    const PICKER_COUNTS = [
+      { key: "bedrooms", label: "Bedrooms", min: 1, max: 10 },
+      { key: "bathrooms", label: "Bathrooms and toilets", min: 1, max: 10 }
     ];
-    const picker = { service: "srv-2", property: "3-Bedroom Flat", bq: false };
+    const picker = { service: "srv-2", bedrooms: 3, bathrooms: 3, supplies: false };
+
+    function pickerQuote() {
+      const srv = appState.services.find(s => s.id === picker.service);
+      if (!srv || srv.mode !== "rooms") return null;
+      return TAKPricing.quote(srv.id, {
+        rooms: { bedrooms: picker.bedrooms, bathrooms: picker.bathrooms, livingRooms: 1, kitchens: 1 },
+        supplies: picker.supplies
+      }, srv.basePrice);
+    }
 
     function pickerPrice() {
-      const srv = appState.services.find(s => s.id === picker.service);
-      const prop = PICKER_PROPERTIES.find(p => p.value === picker.property);
-      if (!srv || !prop) return 0;
-      return Math.round((srv.basePrice * prop.mult + (picker.bq ? 5000 : 0)) / 500) * 500;
+      const q = pickerQuote();
+      return q ? q.perVisit : 0;
     }
 
     function setPicker(field, value) {
@@ -1389,9 +1498,25 @@
       updatePickerOutput();
     }
 
+    function stepPicker(key, delta) {
+      const c = PICKER_COUNTS.find(x => x.key === key);
+      picker[key] = Math.min(c.max, Math.max(c.min, picker[key] + delta));
+      const out = document.getElementById("pick-" + key);
+      if (out) out.textContent = picker[key];
+      document.querySelectorAll(`[data-step="${key}"]`).forEach(btn => {
+        btn.disabled = btn.dataset.dir === "-1" ? picker[key] <= c.min : picker[key] >= c.max;
+      });
+      updatePickerOutput();
+    }
+
     function updatePickerOutput() {
+      const q = pickerQuote();
       const out = document.getElementById("picker-price");
-      if (out) out.textContent = formatNaira(pickerPrice());
+      if (out) out.textContent = formatNaira(q ? q.perVisit : 0);
+      const crew = document.getElementById("picker-crew");
+      if (crew) crew.textContent = q ? q.crew : "";
+      const sup = document.getElementById("picker-supplies-fee");
+      if (sup) sup.textContent = formatNaira(TAKPricing.suppliesFee({ bedrooms: picker.bedrooms }));
     }
 
     function bookFromPicker() {
@@ -1401,8 +1526,11 @@
       for (let i = 0; i < mSrv.options.length; i++) {
         if (mSrv.options[i].value === picker.service) { mSrv.selectedIndex = i; break; }
       }
-      document.getElementById("m-prop-type").value = picker.property;
-      document.getElementById("m-bq").value = picker.bq ? "1" : "0";
+      appState.modalRooms.bedrooms = picker.bedrooms;
+      appState.modalRooms.bathrooms = picker.bathrooms;
+      const sup = document.querySelector(`input[name="m-supplies"][value="${picker.supplies ? 1 : 0}"]`);
+      if (sup) sup.checked = true;
+      renderModalRooms();
       recalculateModalPrice();
     }
 
@@ -1444,34 +1572,41 @@
               </dl>
             </div>
             <figure class="hero-photo">
-              <img src="${IMAGES.heroHome}" alt="Bright living room with a cream sofa in a Lagos apartment" />
+              <img class="keeper-photo" src="images/tak-care-keeper.jpg" alt="A TAK Care Keeper in a green TAK Care apron and yellow gloves, holding a cloth and spray bottle in a bright living room" />
             </figure>
           </div>
         </section>
 
         <section class="picker" aria-labelledby="picker-title">
           <div class="wrap">
-            <h2 id="picker-title">See the starting price for your home</h2>
-            <p class="picker-intro">Choose a service and the kind of property. We confirm the final price before the visit.</p>
+            <h2 id="picker-title">See the price for your home</h2>
+            <p class="picker-intro">Choose a service and the number of rooms. The price includes one living room and one kitchen. You can add more rooms when you book.</p>
 
             <fieldset>
               <legend>Service</legend>
               <div class="chips">${PICKER_SERVICES.map(s => chip("service", s.id, s.label)).join("")}</div>
             </fieldset>
-            <fieldset>
-              <legend>Property</legend>
-              <div class="chips">${PICKER_PROPERTIES.map(p => chip("property", p.value, p.label)).join("")}</div>
-            </fieldset>
+            <div class="counts-row">
+              ${PICKER_COUNTS.map(c => `
+                <fieldset>
+                  <legend>${c.label}</legend>
+                  <div class="stepper">
+                    <button type="button" data-step="${c.key}" data-dir="-1" aria-label="One less: ${c.label.toLowerCase()}" onclick="stepPicker('${c.key}', -1)" ${picker[c.key] <= c.min ? "disabled" : ""}>&minus;</button>
+                    <output id="pick-${c.key}" aria-live="polite">${picker[c.key]}</output>
+                    <button type="button" data-step="${c.key}" data-dir="1" aria-label="One more: ${c.label.toLowerCase()}" onclick="stepPicker('${c.key}', 1)" ${picker[c.key] >= c.max ? "disabled" : ""}>+</button>
+                  </div>
+                </fieldset>`).join("")}
+            </div>
 
             <div class="picker-out">
               <div>
-                <span class="price-label">Starting price</span>
+                <span class="price-label">Price per visit</span>
                 <output id="picker-price" class="price" aria-live="polite">${formatNaira(pickerPrice())}</output>
-                <p class="price-note">For a standard clean in a home in normal condition.</p>
+                <p class="price-note" id="picker-crew">${pickerQuote() ? pickerQuote().crew : ""}</p>
               </div>
               <label class="bq">
-                <input type="checkbox" ${picker.bq ? "checked" : ""} onchange="picker.bq = this.checked; updatePickerOutput();" />
-                Include a boys' quarters
+                <input type="checkbox" ${picker.supplies ? "checked" : ""} onchange="picker.supplies = this.checked; updatePickerOutput();" />
+                <span>Bring cleaning supplies (+<span id="picker-supplies-fee">${formatNaira(TAKPricing.suppliesFee({ bedrooms: picker.bedrooms }))}</span>)</span>
               </label>
               <button class="btn btn-gold" onclick="bookFromPicker()">Book this clean</button>
             </div>
@@ -1952,41 +2087,6 @@
     // =========================================================================
     // HERO QUICK ESTIMATOR & 4-STEP BOOKING / QUOTATION ENGINE
     // =========================================================================
-    function calculateHeroEstimate() {
-      const srvEl = document.getElementById("est-service");
-      const propEl = document.getElementById("est-prop-type");
-      const bqEl = document.getElementById("est-bq");
-      const compEl = document.getElementById("est-compound");
-      if (!srvEl || !propEl) return;
-
-      const base = Number(srvEl.value);
-      const mult = Number(propEl.options[propEl.selectedIndex].dataset.mult || 1);
-      const bqFee = Number(bqEl.value) * 5000;
-      const compFee = compEl.checked ? 8000 : 0;
-      const total = Math.round((base * mult + bqFee + compFee) / 500) * 500;
-      document.getElementById("est-total").textContent = formatNaira(total);
-    }
-
-    function transferEstimatorToModal() {
-      const srvName = document.getElementById("est-service").options[document.getElementById("est-service").selectedIndex].dataset.name;
-      const propVal = document.getElementById("est-prop-type").value;
-      const bqVal = document.getElementById("est-bq").value;
-      const compChecked = document.getElementById("est-compound").checked;
-
-      openBookingModal("book");
-      const mSrv = document.getElementById("m-service");
-      for (let i = 0; i < mSrv.options.length; i++) {
-        if (mSrv.options[i].text.includes(srvName)) {
-          mSrv.selectedIndex = i;
-          break;
-        }
-      }
-      document.getElementById("m-prop-type").value = propVal;
-      document.getElementById("m-bq").value = bqVal;
-      document.getElementById("m-compound").checked = compChecked;
-      recalculateModalPrice();
-    }
-
     function openBookingModal(mode = "book", preselectCategory = null) {
       appState.modalMode = mode;
       appState.modalStep = 1;
@@ -1997,6 +2097,7 @@
       if (preselectCategory && document.getElementById("m-category")) {
         document.getElementById("m-category").value = preselectCategory;
       }
+      resetModalRooms();
       populateModalServices();
       prefillBookingContact();
       updateModalStepUI();
@@ -2007,16 +2108,169 @@
       document.getElementById("booking-modal").classList.add("hidden");
     }
 
+    // ---- Booking form: room-by-room prices (rules in TAKPricing) ----
+    function defaultRooms() {
+      const rooms = {};
+      TAKPricing.ROOMS.forEach(r => { rooms[r.key] = r.def; });
+      return rooms;
+    }
+
+    function resetModalRooms() {
+      appState.modalRooms = defaultRooms();
+      const no = document.querySelector('input[name="m-supplies"][value="0"]');
+      if (no) no.checked = true;
+      const freq = document.getElementById("m-freq");
+      if (freq) freq.value = "once";
+      document.querySelectorAll(".m-addon").forEach(cb => { cb.checked = false; });
+      renderModalRooms();
+    }
+
+    function renderModalRooms() {
+      const box = document.getElementById("m-rooms");
+      if (!box) return;
+      const rooms = appState.modalRooms || (appState.modalRooms = defaultRooms());
+      box.innerHTML = TAKPricing.ROOMS.map(r => `
+        <div class="flex items-center justify-between gap-3 py-2 border-b border-[#E5DFD3]">
+          <span class="text-sm text-[#14281D]">${r.label}</span>
+          <span class="flex items-center gap-2">
+            <button type="button" class="w-8 h-8 rounded-sm border border-[#C9C2B4] bg-white text-lg leading-none text-[#0F3D22] disabled:opacity-40" aria-label="One less: ${r.label}" onclick="stepModalRoom('${r.key}', -1)" ${rooms[r.key] <= 0 ? "disabled" : ""}>&minus;</button>
+            <output class="w-7 text-center font-bold text-[#0F3D22]" aria-live="polite">${rooms[r.key]}</output>
+            <button type="button" class="w-8 h-8 rounded-sm border border-[#C9C2B4] bg-white text-lg leading-none text-[#0F3D22] disabled:opacity-40" aria-label="One more: ${r.label}" onclick="stepModalRoom('${r.key}', 1)" ${rooms[r.key] >= r.max ? "disabled" : ""}>+</button>
+          </span>
+        </div>`).join("");
+    }
+
+    function stepModalRoom(key, delta) {
+      const r = TAKPricing.ROOMS.find(x => x.key === key);
+      const rooms = appState.modalRooms;
+      rooms[key] = Math.min(r.max, Math.max(0, (rooms[key] || 0) + delta));
+      renderModalRooms();
+      recalculateModalPrice();
+    }
+
+    function renderModalAddons() {
+      const box = document.getElementById("m-addons");
+      if (!box || box.dataset.ready) return;
+      box.dataset.ready = "1";
+      box.innerHTML = TAKPricing.ADDONS.map(a => `
+        <label class="flex items-center justify-between gap-2 p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
+          <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-key="${a.key}" data-name="${a.label}" onchange="recalculateModalPrice()">${a.label}</span>
+          <span class="font-bold text-[#0F3D22] whitespace-nowrap">${formatNaira(a.price)}</span>
+        </label>`).join("");
+    }
+
+    function modalService() {
+      const sel = document.getElementById("m-service");
+      return sel ? appState.services.find(s => s.id === sel.value) : null;
+    }
+
+    function modalQuoteInput() {
+      const supplies = document.querySelector('input[name="m-supplies"]:checked');
+      return {
+        rooms: appState.modalRooms || defaultRooms(),
+        frequency: (document.getElementById("m-freq") || {}).value || "once",
+        supplies: !!supplies && supplies.value === "1",
+        addons: Array.from(document.querySelectorAll(".m-addon:checked")).map(cb => cb.dataset.key)
+      };
+    }
+
+    // The price for what's chosen now. Fixed-price services add extras to their set price.
+    function currentModalQuote() {
+      const srv = modalService();
+      if (!srv) return null;
+      const input = modalQuoteInput();
+      if (srv.mode === "rooms") return TAKPricing.quote(srv.id, input, srv.basePrice);
+      const addons = TAKPricing.ADDONS.filter(a => input.addons.includes(a.key));
+      const perVisit = srv.basePrice + addons.reduce((t, a) => t + a.price, 0);
+      return { perVisit, perMonth: perVisit, visits: 1, crew: "", summary: "", supplies: 0, addons, frequency: TAKPricing.FREQUENCIES[0] };
+    }
+
+    function modalNeedsQuote() {
+      const srv = modalService();
+      return !srv || srv.mode === "quote" || appState.modalMode === "quote" ||
+        document.getElementById("m-condition").value === "Post-Renovation / Dusty";
+    }
+
     function populateModalServices() {
       const cat = document.getElementById("m-category").value;
       const sel = document.getElementById("m-service");
       const filtered = appState.services.filter(s => s.category === cat);
       sel.innerHTML = filtered.map(s => `
-        <option value="${s.id}" data-base="${s.basePrice}" data-mode="${s.mode}">
-          ${s.name} — ${s.mode === "quote" ? "Assessment / Custom Quote" : "From " + formatNaira(s.basePrice)}
+        <option value="${s.id}">
+          ${s.name} — ${s.mode === "quote" ? "we'll send a price" : "from " + formatNaira(s.basePrice)}
         </option>
       `).join("");
+      renderModalAddons();
+      renderModalRooms();
       recalculateModalPrice();
+    }
+
+    function recalculateModalPrice() {
+      const srv = modalService();
+      if (!srv) return 0;
+      const roomPriced = srv.mode === "rooms";
+      const rate = TAKPricing.RATES[srv.id];
+      document.getElementById("m-room-panel").classList.toggle("hidden", !roomPriced);
+      document.getElementById("m-freq-wrap").classList.toggle("hidden", !(rate && rate.recurring));
+      if (roomPriced) {
+        document.getElementById("m-supplies-price").textContent = "+" + formatNaira(TAKPricing.suppliesFee(appState.modalRooms || defaultRooms()));
+      }
+
+      const banner = document.getElementById("m-mode-banner");
+      const crew = document.getElementById("m-crew");
+      const live = document.getElementById("m-live-price");
+      if (modalNeedsQuote()) {
+        banner.innerHTML = "<strong>We'll send you a price.</strong> This job needs a look at the details first. Send the form and we'll reply with a price. You pay nothing until you accept it.";
+        live.textContent = "We'll send a price";
+        crew.textContent = "";
+        return 0;
+      }
+      const q = currentModalQuote();
+      banner.innerHTML = roomPriced
+        ? "<strong>Priced room by room.</strong> On the next step, set the rooms, how often, and whether we bring supplies. The price changes as you go."
+        : "<strong>Set price.</strong> Any extras you add on the next step are added to it.";
+      live.textContent = q.visits > 1 ? `${formatNaira(q.perVisit)} a visit` : formatNaira(q.perVisit);
+      crew.textContent = q.visits > 1 ? `${formatNaira(q.perMonth)} a month · ${q.crew}` : q.crew;
+      return q.perVisit;
+    }
+
+    function updateModalStepUI() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("modal-step-" + i).classList.toggle("hidden", i !== appState.modalStep);
+        const tab = document.getElementById("step-tab-" + i);
+        tab.className = i === appState.modalStep
+          ? "py-3 px-3 text-center border-b-2 border-[#0F3D22] text-[#0F3D22] bg-white"
+          : "py-3 px-3 text-center text-[#57534E]";
+      }
+      document.getElementById("m-prev-btn").classList.toggle("invisible", appState.modalStep === 1);
+      const nextBtn = document.getElementById("m-next-btn");
+      const priceVal = recalculateModalPrice();
+
+      if (appState.modalStep !== 4) { nextBtn.textContent = "Continue"; return; }
+
+      const srv = modalService();
+      const q = currentModalQuote();
+      const propType = document.getElementById("m-prop-type").value;
+      const dateVal = document.getElementById("m-date").value || "Next available day";
+      const extras = (q ? q.addons.map(a => a.label) : []).concat(q && q.supplies ? ["Cleaning supplies"] : []);
+
+      document.getElementById("rev-service").textContent = srv ? srv.name : "";
+      document.getElementById("rev-property").textContent = q && q.summary ? `${propType}: ${q.summary}` : propType;
+      document.getElementById("rev-location").textContent = document.getElementById("m-location").value;
+      document.getElementById("rev-schedule").textContent = `${dateVal}, ${document.getElementById("m-time").value}${q && q.visits > 1 ? ", " + q.frequency.label.toLowerCase() : ""}`;
+      document.getElementById("rev-addons").textContent = extras.length ? extras.join(", ") : "None";
+
+      if (priceVal === 0) {
+        document.getElementById("rev-workflow-tag").textContent = "Price to follow";
+        document.getElementById("rev-total").textContent = "We'll send a price";
+        nextBtn.textContent = "Send quote request";
+      } else {
+        document.getElementById("rev-workflow-tag").textContent = q.crew || "Booking";
+        document.getElementById("rev-total").textContent = q.visits > 1
+          ? `${formatNaira(q.perVisit)} a visit (${formatNaira(q.perMonth)} a month)`
+          : formatNaira(q.perVisit);
+        nextBtn.textContent = "Confirm booking";
+      }
     }
 
     function checkServiceLocation() {
@@ -2029,39 +2283,6 @@
       }
     }
 
-    function recalculateModalPrice() {
-      const sel = document.getElementById("m-service");
-      if (!sel || !sel.options[sel.selectedIndex]) return;
-      const opt = sel.options[sel.selectedIndex];
-      const base = Number(opt.dataset.base || 0);
-      const srvMode = opt.dataset.mode;
-
-      const propSel = document.getElementById("m-prop-type");
-      const mult = Number(propSel.options[propSel.selectedIndex].dataset.mult || 1);
-      const bqFee = Number(document.getElementById("m-bq").value || 0) * 5000;
-      const compFee = document.getElementById("m-compound").checked ? 8000 : 0;
-      const condition = document.getElementById("m-condition").value;
-
-      let addonTotal = 0;
-      document.querySelectorAll(".m-addon:checked").forEach(cb => {
-        addonTotal += Number(cb.dataset.price || 0);
-      });
-
-      const isQuoteRequired = srvMode === "quote" || appState.modalMode === "quote" || condition === "Post-Renovation / Dusty";
-      const banner = document.getElementById("m-mode-banner");
-
-      if (isQuoteRequired) {
-        banner.innerHTML = "<strong>Quotation Workflow Selected:</strong> Because this service or property condition requires an assessment, submitting this form will generate a reference number and route your details to TAK Care management for a tailored quotation.";
-        document.getElementById("m-live-price").textContent = "Quotation Review";
-      } else {
-        const total = Math.round((base * mult + bqFee + compFee + addonTotal) / 500) * 500;
-        banner.innerHTML = "<strong>Instant Fixed-Rate Booking:</strong> Your Naira price updates automatically based on your Nigerian property classification, BQ rooms, compound wash and selected add-ons.";
-        document.getElementById("m-live-price").textContent = formatNaira(total);
-        return total;
-      }
-      return 0;
-    }
-
     function changeModalStep(delta) {
       if (appState.modalStep === 4 && delta === 1) {
         submitBookingOrder();
@@ -2069,52 +2290,6 @@
       }
       appState.modalStep = Math.min(4, Math.max(1, appState.modalStep + delta));
       updateModalStepUI();
-    }
-
-    function updateModalStepUI() {
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById("modal-step-" + i).classList.toggle("hidden", i !== appState.modalStep);
-        const tab = document.getElementById("step-tab-" + i);
-        if (i === appState.modalStep) {
-          tab.className = "py-3 px-3 text-center border-b-2 border-[#0F3D22] text-[#0F3D22] bg-white";
-        } else {
-          tab.className = "py-3 px-3 text-center text-[#57534E]";
-        }
-      }
-
-      document.getElementById("m-prev-btn").classList.toggle("invisible", appState.modalStep === 1);
-      const nextBtn = document.getElementById("m-next-btn");
-      const priceVal = recalculateModalPrice();
-
-      if (appState.modalStep === 4) {
-        const srvText = document.getElementById("m-service").options[document.getElementById("m-service").selectedIndex].text.split(" — ")[0];
-        const propText = `${document.getElementById("m-prop-type").value} (${document.getElementById("m-rooms").value} Beds, ${document.getElementById("m-baths").value} Baths${Number(document.getElementById("m-bq").value) > 0 ? ', ' + document.getElementById("m-bq").value + '-Room BQ' : ''})`;
-        const locText = document.getElementById("m-location").value;
-        const dateVal = document.getElementById("m-date").value || "Next Available Slot";
-        const schedText = `${dateVal} • ${document.getElementById("m-time").value} (${document.getElementById("m-frequency").value})`;
-
-        const addons = [];
-        if (document.getElementById("m-compound").checked) addons.push("External Compound Wash");
-        document.querySelectorAll(".m-addon:checked").forEach(cb => addons.push(cb.dataset.name));
-
-        document.getElementById("rev-service").textContent = srvText;
-        document.getElementById("rev-property").textContent = propText;
-        document.getElementById("rev-location").textContent = locText;
-        document.getElementById("rev-schedule").textContent = schedText;
-        document.getElementById("rev-addons").textContent = addons.length ? addons.join(", ") : "None";
-
-        if (priceVal === 0) {
-          document.getElementById("rev-workflow-tag").textContent = "Awaiting Quotation";
-          document.getElementById("rev-total").textContent = "Assessment Quote";
-          nextBtn.textContent = "Submit Quote Request";
-        } else {
-          document.getElementById("rev-workflow-tag").textContent = "Direct Booking";
-          document.getElementById("rev-total").textContent = formatNaira(priceVal);
-          nextBtn.textContent = "Confirm & Proceed to Payment";
-        }
-      } else {
-        nextBtn.textContent = "Continue";
-      }
     }
 
     // =========================================================================
@@ -2267,6 +2442,8 @@
           <div><dt>Property</dt><dd>${esc(b.property) || "Not given"}</dd></div>
           <div><dt>Area</dt><dd>${esc(b.location) || "Not given"}${b.address ? ", " + esc(b.address) : ""}</dd></div>
           <div><dt>When</dt><dd>${esc(b.date)}</dd></div>
+          ${b.frequency && b.frequency !== "Once" ? `<div><dt>How often</dt><dd>${esc(b.frequency)}${b.monthly ? " (" + formatNaira(b.monthly) + " a month)" : ""}</dd></div>` : ""}
+          ${b.crew ? `<div><dt>Team</dt><dd>${esc(b.crew)}</dd></div>` : ""}
           <div><dt>Extras</dt><dd>${esc(b.addons)}</dd></div>
           ${b.notes ? `<div><dt>Notes</dt><dd>${esc(b.notes)}</dd></div>` : ""}
         </dl>`;
@@ -2343,9 +2520,9 @@
         </article>`;
       }).join("") : `<p class="muted">No bookings here.</p>`;
 
-      document.getElementById("admin-services-list").innerHTML = appState.services.filter(s => s.mode === "fixed").map(s => `
+      document.getElementById("admin-services-list").innerHTML = appState.services.filter(s => s.mode === "fixed" || s.mode === "rooms").map(s => `
         <div class="price-row">
-          <label for="pr-${s.id}">${esc(s.name)}</label>
+          <label for="pr-${s.id}">${esc(s.name)}${s.mode === "rooms" ? `<small class="muted" style="display:block;font-size:13px">1 bedroom, 1 bathroom, 1 living room, 1 kitchen. Other room prices change by the same amount.</small>` : ""}</label>
           <input id="pr-${s.id}" type="number" min="0" step="500" value="${s.basePrice}" onchange="updateAdminServicePrice('${s.id}', this.value)" />
         </div>
       `).join("");
@@ -2424,12 +2601,8 @@
 
     async function submitBookingOrder() {
       const priceVal = recalculateModalPrice();
-      const srvText = document.getElementById("m-service").options[document.getElementById("m-service").selectedIndex].text.split(" — ")[0].trim();
-      const bq = Number(document.getElementById("m-bq").value);
-      const propText = `${document.getElementById("m-prop-type").value} (${document.getElementById("m-rooms").value} beds, ${document.getElementById("m-baths").value} baths${bq > 0 ? ", " + bq + "-room BQ" : ""})`;
-      const addons = [];
-      if (document.getElementById("m-compound").checked) addons.push("External Compound Wash");
-      document.querySelectorAll(".m-addon:checked").forEach(cb => addons.push(cb.dataset.name));
+      const srv = modalService();
+      const input = modalQuoteInput();
       const name = document.getElementById("m-name").value.trim();
       const phone = document.getElementById("m-phone").value.trim();
       if (!name || !phone) { showToast("Add your name and phone number so we can confirm."); return; }
@@ -2441,15 +2614,18 @@
           customer: name,
           phone,
           email: document.getElementById("m-email").value.trim(),
-          service: srvText,
-          property: propText,
+          serviceId: srv ? srv.id : "",
+          propertyType: document.getElementById("m-prop-type").value,
+          condition: document.getElementById("m-condition").value,
+          rooms: input.rooms,
+          frequency: input.frequency,
+          supplies: input.supplies,
+          addons: input.addons,
           location: document.getElementById("m-location").value,
           address: document.getElementById("m-address") ? document.getElementById("m-address").value : "",
           date: `${document.getElementById("m-date").value || "Date to agree"} • ${document.getElementById("m-time").value}`,
-          addons: addons.length ? addons.join(", ") : "None",
           notes: document.getElementById("m-notes") ? document.getElementById("m-notes").value : "",
-          amount: priceVal,
-          isQuote: priceVal === 0
+          quoteRequest: priceVal === 0
         } });
         const b = data.booking;
         document.getElementById("modal-nav-footer").classList.add("hidden");

@@ -2,6 +2,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const pricing = require("./pricing.js");
 
 const PORT = Number(process.env.PORT || 3000);
 const SESSION_SECRET = process.env.SESSION_SECRET || "tak-care-dev-secret-change-in-production";
@@ -9,6 +10,7 @@ const DATA_DIR = path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const INDEX_FILE = path.join(__dirname, "index.html");
 const IMAGES_DIR = path.join(__dirname, "images");
+const PRICING_VERSION = 2;
 const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 const ADMIN_PASSWORD = String(process.env.ADMIN_PASSWORD || "");
 const IMAGE_TYPES = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
@@ -51,11 +53,12 @@ function verifyToken(token) {
 
 function seedDatabase() {
   return {
+    pricingVersion: PRICING_VERSION,
     users: [],
     services: [
-      { id: "srv-1", category: "cleaning", name: "Regular Home Cleaning", basePrice: 25000, mode: "fixed", duration: "3-4 hrs" },
-      { id: "srv-2", category: "cleaning", name: "Deep Home Cleaning", basePrice: 45000, mode: "fixed", duration: "5-7 hrs" },
-      { id: "srv-3", category: "cleaning", name: "Move-In / Move-Out Cleaning", basePrice: 50000, mode: "fixed", duration: "6-8 hrs" },
+      { id: "srv-1", category: "cleaning", name: "Regular Home Cleaning", basePrice: pricing.defaultFrom("srv-1"), mode: "rooms", duration: "3-4 hrs" },
+      { id: "srv-2", category: "cleaning", name: "Deep Home Cleaning", basePrice: pricing.defaultFrom("srv-2"), mode: "rooms", duration: "5-7 hrs" },
+      { id: "srv-3", category: "cleaning", name: "Move-In / Move-Out Cleaning", basePrice: pricing.defaultFrom("srv-3"), mode: "rooms", duration: "6-8 hrs" },
       { id: "srv-4", category: "cleaning", name: "Post-Construction & Renovation Cleaning", basePrice: 0, mode: "quote", duration: "Site Assessment" },
       { id: "srv-5", category: "cleaning", name: "Office & Commercial Cleaning", basePrice: 35000, mode: "fixed", duration: "3-5 hrs" },
       { id: "srv-6", category: "cleaning", name: "Upholstery, Carpet & Mattress Cleaning", basePrice: 22000, mode: "fixed", duration: "2-3 hrs" },
@@ -66,7 +69,7 @@ function seedDatabase() {
       { id: "srv-11", category: "property", name: "Property Preparation & Tenant Handover", basePrice: 48000, mode: "fixed", duration: "5-6 hrs" },
       { id: "srv-12", category: "property", name: "Property Maintenance Coordination", basePrice: 0, mode: "quote", duration: "Custom Scope" },
       { id: "srv-13", category: "facilities", name: "Commercial & Estate Facilities Management", basePrice: 0, mode: "quote", duration: "Monthly Retainer" },
-      { id: "srv-14", category: "shortlet", name: "Short-let Turnover Cleaning & Linen Change", basePrice: 20000, mode: "fixed", duration: "2-3 hrs" },
+      { id: "srv-14", category: "shortlet", name: "Short-let Turnover Cleaning & Linen Change", basePrice: pricing.defaultFrom("srv-14"), mode: "rooms", duration: "2-3 hrs" },
       { id: "srv-15", category: "shortlet", name: "Multi-Unit Short-let Recurring Support", basePrice: 0, mode: "quote", duration: "Custom Schedule" }
     ],
     bookings: [],
@@ -268,20 +271,42 @@ const server = http.createServer(async (req, res) => {
       const customer = clean(body.customer || (auth && auth.name), 120);
       const phone = clean(body.phone, 40);
       if (!customer || !phone) return sendJSON(res, 400, { error: "Your name and phone number are needed to book." });
-      const amount = Math.max(0, Math.round(Number(body.amount) || 0));
-      const isQuote = Boolean(body.isQuote) || amount === 0;
+      const srv = db.services.find(x => x.id === body.serviceId);
+      const addonKeys = Array.isArray(body.addons) ? body.addons.map(String) : [];
+      const wantsQuote = !srv || srv.mode === "quote" || body.quoteRequest === true || body.condition === "Post-Renovation / Dusty";
+      let amount = 0;
+      let monthly = 0;
+      let details = { property: clean(body.propertyType, 120), frequency: "Once", crew: "", supplies: false, addons: [] };
+      if (srv && srv.mode === "rooms") {
+        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys }, srv.basePrice);
+        amount = q.perVisit;
+        monthly = q.perMonth;
+        details = {
+          property: [clean(body.propertyType, 120), q.summary].filter(Boolean).join(": "),
+          frequency: q.frequency.label, crew: q.crew, supplies: q.supplies > 0,
+          addons: q.addons.map(x => x.label).concat(q.supplies ? ["Cleaning supplies (" + q.supplies.toLocaleString("en-NG") + ")"] : [])
+        };
+      } else if (srv) {
+        const extras = pricing.ADDONS.filter(x => addonKeys.includes(x.key));
+        amount = srv.basePrice + extras.reduce((t, x) => t + x.price, 0);
+        details.addons = extras.map(x => x.label);
+      }
+      const isQuote = wantsQuote || amount === 0;
       const booking = {
         ref,
         userId: auth ? auth.id : null,
         customer,
         email: auth ? auth.email : clean(body.email, 200).toLowerCase(),
         phone,
-        service: clean(body.service, 160) || "Cleaning service",
-        property: clean(body.property, 200),
+        service: srv ? srv.name : "Cleaning service",
+        property: details.property,
+        frequency: details.frequency,
+        crew: isQuote ? "" : details.crew,
+        monthly: isQuote ? 0 : monthly,
         location: clean(body.location, 200),
         address: clean(body.address, 300),
         date: clean(body.date, 80) || "Next available slot",
-        addons: clean(body.addons, 400) || "None",
+        addons: details.addons.length ? details.addons.join(", ") : "None",
         notes: clean(body.notes, 1000),
         amount: isQuote ? 0 : amount,
         isQuote,
@@ -408,7 +433,19 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// Move room-priced services to the room-by-room prices (once per database)
+function migratePricing() {
+  const db = readDB();
+  if (db.pricingVersion === PRICING_VERSION) return;
+  db.services.forEach(s => {
+    if (pricing.isRoomPriced(s.id)) { s.basePrice = pricing.defaultFrom(s.id); s.mode = "rooms"; }
+  });
+  db.pricingVersion = PRICING_VERSION;
+  writeDB(db);
+}
+
 ensureAdmin();
+migratePricing();
 server.listen(PORT, () => {
   console.log(`TAK Care server running at http://localhost:${PORT}`);
 });
