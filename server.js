@@ -8,6 +8,11 @@ const SESSION_SECRET = process.env.SESSION_SECRET || "tak-care-dev-secret-change
 const DATA_DIR = path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const INDEX_FILE = path.join(__dirname, "index.html");
+const IMAGES_DIR = path.join(__dirname, "images");
+const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+const ADMIN_PASSWORD = String(process.env.ADMIN_PASSWORD || "");
+const IMAGE_TYPES = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
+const BOOKING_STATUSES = ["Booking received", "Awaiting quotation", "Quote sent", "Quote accepted", "Booking confirmed", "Staff assigned", "Service in progress", "Service completed", "Cancelled"];
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
@@ -46,24 +51,7 @@ function verifyToken(token) {
 
 function seedDatabase() {
   return {
-    users: [
-      {
-        id: "usr-admin-1",
-        name: "TAK Care Admin",
-        email: "admin@takcare.ng",
-        phone: "+234 800 825 2273",
-        role: "admin",
-        passwordHash: hashPassword("admin123")
-      },
-      {
-        id: "usr-cust-1",
-        name: "Adebayo Johnson",
-        email: "adebayo.johnson@example.ng",
-        phone: "+234 803 555 0194",
-        role: "customer",
-        passwordHash: hashPassword("customer123")
-      }
-    ],
+    users: [],
     services: [
       { id: "srv-1", category: "cleaning", name: "Regular Home Cleaning", basePrice: 25000, mode: "fixed", duration: "3-4 hrs" },
       { id: "srv-2", category: "cleaning", name: "Deep Home Cleaning", basePrice: 45000, mode: "fixed", duration: "5-7 hrs" },
@@ -81,46 +69,8 @@ function seedDatabase() {
       { id: "srv-14", category: "shortlet", name: "Short-let Turnover Cleaning & Linen Change", basePrice: 20000, mode: "fixed", duration: "2-3 hrs" },
       { id: "srv-15", category: "shortlet", name: "Multi-Unit Short-let Recurring Support", basePrice: 0, mode: "quote", duration: "Custom Schedule" }
     ],
-    bookings: [
-      {
-        ref: "TAK-2026-1042",
-        userId: "usr-cust-1",
-        customer: "Adebayo Johnson",
-        email: "adebayo.johnson@example.ng",
-        phone: "+234 803 555 0194",
-        service: "Deep Home Cleaning",
-        property: "Semi-Detached Duplex (4 Beds, 4 Baths + 1-Room BQ)",
-        location: "Lekki Phase 1 / Ikate, Lagos",
-        date: "2026-12-30 • 08:00 AM",
-        addons: "External Compound Wash, Oven Cleaning",
-        amount: 85000,
-        isQuote: false,
-        status: "Booking confirmed",
-        staff: "Team Alpha (Sup. Chinedu O.)",
-        createdAt: new Date().toISOString()
-      },
-      {
-        ref: "TAK-2026-1048",
-        userId: "usr-cust-1",
-        customer: "Adebayo Johnson",
-        email: "adebayo.johnson@example.ng",
-        phone: "+234 803 555 0194",
-        service: "Post-Construction & Renovation Cleaning",
-        property: "Fully Detached Duplex (5 Beds, 5 Baths + 2-Room BQ)",
-        location: "Ikeja GRA / Maryland, Lagos",
-        date: "2027-01-05 • 08:00 AM",
-        addons: "External Compound Wash",
-        amount: 0,
-        isQuote: true,
-        status: "Awaiting quotation",
-        staff: "Unassigned",
-        createdAt: new Date().toISOString()
-      }
-    ],
-    savedProperties: [
-      { id: "prop-1", userId: "usr-cust-1", label: "Primary Residence", type: "Semi-Detached Duplex + 1-Room BQ", address: "Plot 18, Admiralty Way, Lekki Phase 1, Lagos" },
-      { id: "prop-2", userId: "usr-cust-1", label: "Renovation Project House", type: "Fully Detached Duplex + 2-Room BQ", address: "12 Oduduwa Crescent, Ikeja GRA, Lagos" }
-    ],
+    bookings: [],
+    savedProperties: [],
     enquiries: [],
     applications: []
   };
@@ -134,6 +84,47 @@ function readDB() {
     return initial;
   }
   return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+}
+
+// Create or update the admin account from the ADMIN_EMAIL and ADMIN_PASSWORD settings
+function ensureAdmin() {
+  const db = readDB();
+  // Remove the old built-in demo admin, whose password was public
+  const before = db.users.length;
+  db.users = db.users.filter(u => !(u.id === "usr-admin-1" && u.email === "admin@takcare.ng" && verifyPassword("admin123", u.passwordHash)));
+  let changed = db.users.length !== before;
+  if (ADMIN_EMAIL && ADMIN_PASSWORD.length >= 8) {
+    let admin = db.users.find(u => u.email === ADMIN_EMAIL);
+    if (!admin) {
+      admin = { id: "usr-" + crypto.randomUUID(), name: "TAK Care Admin", email: ADMIN_EMAIL, phone: "", role: "admin", passwordHash: hashPassword(ADMIN_PASSWORD) };
+      db.users.push(admin);
+    } else {
+      admin.role = "admin";
+      if (!verifyPassword(ADMIN_PASSWORD, admin.passwordHash)) admin.passwordHash = hashPassword(ADMIN_PASSWORD);
+    }
+    changed = true;
+  } else {
+    console.warn("No admin account: set ADMIN_EMAIL and ADMIN_PASSWORD (8+ characters) to use the admin dashboard.");
+  }
+  if (changed) writeDB(db);
+}
+
+// Slow down password guessing: 10 failed sign-ins per address every 15 minutes
+const failedLogins = new Map();
+function tooManyFailures(ip) {
+  const now = Date.now();
+  const list = (failedLogins.get(ip) || []).filter(t => now - t < 15 * 60 * 1000);
+  failedLogins.set(ip, list);
+  return list.length >= 10;
+}
+function recordFailure(ip) {
+  const list = failedLogins.get(ip) || [];
+  list.push(Date.now());
+  failedLogins.set(ip, list);
+}
+
+function clean(value, max = 300) {
+  return String(value == null ? "" : value).trim().slice(0, max);
 }
 
 function writeDB(db) {
@@ -202,9 +193,9 @@ const server = http.createServer(async (req, res) => {
       }
       const user = {
         id: "usr-" + crypto.randomUUID(),
-        name: String(name).trim(),
-        email: normalized,
-        phone: String(phone || "").trim(),
+        name: clean(name, 120),
+        email: normalized.slice(0, 200),
+        phone: clean(phone, 40),
         role: "customer",
         passwordHash: hashPassword(String(password))
       };
@@ -216,11 +207,14 @@ const server = http.createServer(async (req, res) => {
 
     // Auth: Login
     if (req.method === "POST" && pathname === "/api/auth/login") {
+      const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+      if (tooManyFailures(ip)) return sendJSON(res, 429, { error: "Too many sign-in attempts. Try again in 15 minutes." });
       const { email, password } = await readBody(req);
       const db = readDB();
       const normalized = String(email || "").trim().toLowerCase();
       const user = db.users.find(u => u.email === normalized);
       if (!user || !verifyPassword(String(password || ""), user.passwordHash)) {
+        recordFailure(ip);
         return sendJSON(res, 401, { error: "Invalid email or password." });
       }
       const token = signToken({ id: user.id, email: user.email, name: user.name, role: user.role, exp: Date.now() + 7 * 864e5 });
@@ -256,16 +250,13 @@ const server = http.createServer(async (req, res) => {
 
     // Bookings: List
     if (req.method === "GET" && pathname === "/api/bookings") {
-      const db = readDB();
       const auth = getAuthUser(req);
-      if (auth && auth.role === "admin") {
+      if (!auth) return sendJSON(res, 401, { error: "Sign in to see bookings." });
+      const db = readDB();
+      if (auth.role === "admin") {
         return sendJSON(res, 200, { bookings: db.bookings });
       }
-      if (auth) {
-        return sendJSON(res, 200, { bookings: db.bookings.filter(b => b.userId === auth.id || b.email === auth.email) });
-      }
-      // Demo read fallback when browsing unauthenticated
-      return sendJSON(res, 200, { bookings: db.bookings });
+      return sendJSON(res, 200, { bookings: db.bookings.filter(b => b.userId === auth.id) });
     }
 
     // Bookings: Create (public or authenticated)
@@ -274,19 +265,25 @@ const server = http.createServer(async (req, res) => {
       const auth = getAuthUser(req);
       const db = readDB();
       const ref = "TAK-" + new Date().getFullYear() + "-" + Math.floor(1050 + Math.random() * 8900);
-      const isQuote = Boolean(body.isQuote) || Number(body.amount || 0) === 0;
+      const customer = clean(body.customer || (auth && auth.name), 120);
+      const phone = clean(body.phone, 40);
+      if (!customer || !phone) return sendJSON(res, 400, { error: "Your name and phone number are needed to book." });
+      const amount = Math.max(0, Math.round(Number(body.amount) || 0));
+      const isQuote = Boolean(body.isQuote) || amount === 0;
       const booking = {
         ref,
         userId: auth ? auth.id : null,
-        customer: String(body.customer || "Guest Customer").trim(),
-        email: String(body.email || "").trim().toLowerCase(),
-        phone: String(body.phone || "").trim(),
-        service: String(body.service || "Cleaning Service").trim(),
-        property: String(body.property || "").trim(),
-        location: String(body.location || "").trim(),
-        date: String(body.date || "Next Available Slot").trim(),
-        addons: String(body.addons || "None").trim(),
-        amount: isQuote ? 0 : Math.round(Number(body.amount || 0)),
+        customer,
+        email: auth ? auth.email : clean(body.email, 200).toLowerCase(),
+        phone,
+        service: clean(body.service, 160) || "Cleaning service",
+        property: clean(body.property, 200),
+        location: clean(body.location, 200),
+        address: clean(body.address, 300),
+        date: clean(body.date, 80) || "Next available slot",
+        addons: clean(body.addons, 400) || "None",
+        notes: clean(body.notes, 1000),
+        amount: isQuote ? 0 : amount,
         isQuote,
         status: isQuote ? "Awaiting quotation" : "Booking received",
         staff: "Unassigned",
@@ -299,37 +296,51 @@ const server = http.createServer(async (req, res) => {
 
     // Bookings: Update status / staff / quote
     if (req.method === "PATCH" && pathname.startsWith("/api/bookings/")) {
-      const ref = pathname.replace("/api/bookings/", "");
+      const auth = getAuthUser(req);
+      if (!auth) return sendJSON(res, 401, { error: "Sign in first." });
+      const ref = decodeURIComponent(pathname.replace("/api/bookings/", ""));
       const body = await readBody(req);
       const db = readDB();
       const booking = db.bookings.find(b => b.ref === ref);
       if (!booking) return sendJSON(res, 404, { error: "Booking not found." });
-      if (typeof body.staff === "string") booking.staff = body.staff;
-      if (typeof body.status === "string") booking.status = body.status;
-      if (typeof body.amount === "number") booking.amount = Math.round(body.amount);
-      if (typeof body.isQuote === "boolean") booking.isQuote = body.isQuote;
+      if (auth.role === "admin") {
+        if (typeof body.staff === "string") booking.staff = clean(body.staff, 120) || "Unassigned";
+        if (typeof body.status === "string" && BOOKING_STATUSES.includes(body.status)) booking.status = body.status;
+        if (typeof body.amount === "number" && body.amount >= 0) booking.amount = Math.round(body.amount);
+        if (typeof body.isQuote === "boolean") booking.isQuote = body.isQuote;
+      } else {
+        // Customers can only accept a quote sent for their own booking
+        if (booking.userId !== auth.id) return sendJSON(res, 404, { error: "Booking not found." });
+        if (body.status !== "Quote accepted" || booking.status !== "Quote sent") {
+          return sendJSON(res, 403, { error: "This booking can't be changed from your account. Call us to change it." });
+        }
+        booking.status = "Quote accepted";
+        booking.isQuote = false;
+      }
       writeDB(db);
       return sendJSON(res, 200, { booking });
     }
 
     // Saved properties
     if (req.method === "GET" && pathname === "/api/properties") {
-      const db = readDB();
       const auth = getAuthUser(req);
-      const items = auth ? db.savedProperties.filter(p => p.userId === auth.id) : db.savedProperties;
+      if (!auth) return sendJSON(res, 401, { error: "Sign in to see saved properties." });
+      const db = readDB();
+      const items = db.savedProperties.filter(p => p.userId === auth.id);
       return sendJSON(res, 200, { properties: items });
     }
     if (req.method === "POST" && pathname === "/api/properties") {
-      const body = await readBody(req);
-      if (!body.label || !body.address) return sendJSON(res, 400, { error: "Label and address are required." });
       const auth = getAuthUser(req);
+      if (!auth) return sendJSON(res, 401, { error: "Sign in to save a property." });
+      const body = await readBody(req);
+      if (!clean(body.label) || !clean(body.address)) return sendJSON(res, 400, { error: "A name and an address are required." });
       const db = readDB();
       const prop = {
         id: "prop-" + crypto.randomUUID(),
-        userId: auth ? auth.id : "usr-cust-1",
-        label: String(body.label).trim(),
-        type: String(body.type || "3-Bedroom Flat").trim(),
-        address: String(body.address).trim()
+        userId: auth.id,
+        label: clean(body.label, 120),
+        type: clean(body.type, 120) || "3-Bedroom Flat",
+        address: clean(body.address, 300)
       };
       db.savedProperties.push(prop);
       writeDB(db);
@@ -340,9 +351,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && pathname === "/api/contact") {
       const body = await readBody(req);
       const db = readDB();
+      if (!clean(body.name) || !clean(body.phone)) return sendJSON(res, 400, { error: "Your name and phone number are needed." });
       const enquiry = {
         id: "enq-" + crypto.randomUUID(),
-        ...body,
+        name: clean(body.name, 120), phone: clean(body.phone, 40), email: clean(body.email, 200),
+        service: clean(body.service, 120), area: clean(body.area, 200), message: clean(body.message, 2000),
         createdAt: new Date().toISOString()
       };
       db.enquiries.unshift(enquiry);
@@ -354,9 +367,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && pathname === "/api/careers") {
       const body = await readBody(req);
       const db = readDB();
+      if (!clean(body.name) || !clean(body.phone)) return sendJSON(res, 400, { error: "Your name and phone number are needed." });
       const application = {
         id: "app-" + crypto.randomUUID(),
-        ...body,
+        name: clean(body.name, 120), phone: clean(body.phone, 40), email: clean(body.email, 200),
+        role: clean(body.role, 120), experience: clean(body.experience, 2000),
         createdAt: new Date().toISOString()
       };
       db.applications.unshift(application);
@@ -364,11 +379,20 @@ const server = http.createServer(async (req, res) => {
       return sendJSON(res, 201, { ok: true, application });
     }
 
-    // Admin Reset Demo Data
-    if (req.method === "POST" && pathname === "/api/admin/reset") {
-      const fresh = seedDatabase();
-      writeDB(fresh);
-      return sendJSON(res, 200, { ok: true });
+    // Admin: contact messages and job applications
+    if (req.method === "GET" && pathname === "/api/admin/messages") {
+      const auth = getAuthUser(req);
+      if (!auth || auth.role !== "admin") return sendJSON(res, 403, { error: "Admin access required." });
+      const db = readDB();
+      return sendJSON(res, 200, { enquiries: db.enquiries || [], applications: db.applications || [] });
+    }
+
+    // Photos
+    if (req.method === "GET" && /^\/images\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(pathname)) {
+      const file = path.join(IMAGES_DIR, path.basename(pathname));
+      if (!fs.existsSync(file)) return sendJSON(res, 404, { error: "Image not found." });
+      res.writeHead(200, { "Content-Type": IMAGE_TYPES[path.extname(file)], "Cache-Control": "public, max-age=86400" });
+      return fs.createReadStream(file).pipe(res);
     }
 
     // Serve frontend SPA
@@ -384,8 +408,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+ensureAdmin();
 server.listen(PORT, () => {
-  console.log(`TAK Care full-stack server running at http://localhost:${PORT}`);
-  console.log("Demo Admin:    admin@takcare.ng / admin123");
-  console.log("Demo Customer: adebayo.johnson@example.ng / customer123");
+  console.log(`TAK Care server running at http://localhost:${PORT}`);
 });

@@ -9,3 +9,8 @@ services:
     envVars:
       - key: SESSION_SECRET
         generateValue: true
+      # The admin dashboard login. Set both in the Render dashboard (Environment tab).
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
