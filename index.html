@@ -207,6 +207,7 @@
     .stepper button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
     .stepper button:hover:not(:disabled) { border-color: #fff; background: rgba(255,255,255,.08); }
     .stepper button:disabled { opacity: .35; cursor: default; }
+    .estimate-note { margin-top: 20px; max-width: 70ch; font-size: 14px; color: #fff; padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(255,255,255,.06); }
     .stepper-note { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.7); }
     .stepper output { min-width: 2ch; text-align: center; font-size: 24px; font-weight: 700; }
     .picker-out { display: grid; gap: 20px; margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.2); align-items: end; }
@@ -884,9 +885,10 @@
                 <div class="sm:col-span-2"><span class="text-[#57534E]">Extras &amp; Add-Ons:</span> <strong id="rev-addons" class="text-[#0F3D22]">None</strong></div>
               </div>
               <div class="pt-3 border-t border-[#E5DFD3] flex items-center justify-between">
-                <span class="font-semibold text-[#14281D]">Price</span>
+                <span class="font-semibold text-[#14281D]">Estimated price</span>
                 <span id="rev-total" class="font-editorial font-bold text-2xl text-[#0F3D22]">₦35,000</span>
               </div>
+              <p class="text-xs text-[#57534E]">This is an estimate. The final price can change once we see your home, for example a large parlour with lots of chairs. We'll agree any change with you before we start.</p>
             </div>
 
             <div id="modal-confirmation-box" class="hidden p-5 bg-[#0F3D22] text-[#FAF7F2] border border-[#C8A96A] rounded-sm space-y-2">
@@ -910,7 +912,7 @@
             </button>
             <div class="flex items-center gap-4">
               <div class="text-right">
-                <div class="text-[11px] font-bold text-[#8F6F30]">Price</div>
+                <div class="text-[11px] font-bold text-[#8F6F30]">Estimated price</div>
                 <div id="m-live-price" class="font-editorial font-bold text-lg text-[#0F3D22]"></div>
                 <div id="m-crew" class="text-xs text-[#57534E]"></div>
               </div>
@@ -1676,7 +1678,7 @@
 
             <div class="picker-out">
               <div>
-                <span class="price-label">Price per visit</span>
+                <span class="price-label">Estimated price a visit</span>
                 <output id="picker-price" class="price" aria-live="polite">${formatNaira(pickerPrice())}</output>
                 <p class="price-note" id="picker-crew">${pickerQuote() ? pickerQuote().crew : ""}</p>
               </div>
@@ -1686,6 +1688,7 @@
               </label>
               <button class="btn btn-gold" onclick="bookFromPicker()">Book this clean</button>
             </div>
+            <p class="estimate-note">This is an estimate. The final price can change once we see your home, for example a large parlour with lots of chairs. We'll agree any change with you before we start.</p>
           </div>
         </section>
 
@@ -2020,7 +2023,7 @@
 
             <div class="picker-out">
               <div>
-                <span class="price-label">Price a month</span>
+                <span class="price-label">Estimated price a month</span>
                 <output id="plan-month" class="price" aria-live="polite">${t.month}</output>
                 <p class="price-note" id="plan-visit">${t.visit}</p>
                 <p class="price-note"><b id="plan-saved">${t.saved}</b> · <span id="plan-crew">${t.crew}</span></p>
@@ -2031,6 +2034,7 @@
               </label>
               <button class="btn btn-gold" onclick="startPlan()">Start this plan</button>
             </div>
+            <p class="estimate-note">This is an estimate. The final price can change once we see your home, for example a large parlour with lots of chairs. We'll agree any change with you before we start.</p>
           </div>
         </section>
 
@@ -2105,7 +2109,7 @@
       const faqs = [
         ["Which areas do you cover?", "Lagos, Ogun State and Ibadan. If you're nearby but not sure we cover your area, call or WhatsApp us on 0808 481 7489."],
         ["Do I need to provide cleaning supplies?", "We can use your cleaning products if you have them. If you don't, we bring our own for an extra charge. Just tell us when you book."],
-        ["How are jobs priced?", "Home cleaning and short-let turnovers have set prices by property size and number of rooms. Cleaning after building work, offices and facilities are quoted after photos or a site visit."],
+        ["How are jobs priced?", "Home cleaning and short-let turnovers are priced by the number of rooms, and the price you see online is an estimate. It can change once we see the home, for example a large parlour with lots of chairs, and we agree any change with you before we start. Cleaning after building work, offices and facilities are quoted after photos or a site visit."],
         ["Can you check on my property if I live abroad?", "Yes. We check the parts of the property we can see and send you photo notes. This isn't a structural or engineering survey."],
         ["Do you do plumbing or electrical repairs?", "We arrange approved technicians for the repairs you agree to, and follow up until the work is finished."],
         ["How do I pay?", todo("payment methods, such as bank transfer, card or Paystack, and invoice terms")]
@@ -2851,7 +2855,7 @@
         document.getElementById("modal-confirmation-box").classList.remove("hidden");
         document.getElementById("modal-conf-msg").innerHTML = `
           We've received your ${b.isQuote ? "quote request" : "booking"}. Your reference is <strong>${esc(b.ref)}</strong>.
-          We'll call ${esc(b.phone)} to confirm${b.isQuote ? " and send your price" : " the date and time"}.
+          We'll call ${esc(b.phone)} to confirm${b.isQuote ? " and send your price" : " the date, time and final price"}.
           ${session.user ? "You can follow it in your account." : ""}`;
         if (session.user) loadAccountData();
       } catch (err) {
