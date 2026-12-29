@@ -10,7 +10,7 @@ const DATA_DIR = path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const INDEX_FILE = path.join(__dirname, "index.html");
 const IMAGES_DIR = path.join(__dirname, "images");
-const PRICING_VERSION = 2;
+const PRICING_VERSION = 3;
 const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 const ADMIN_PASSWORD = String(process.env.ADMIN_PASSWORD || "");
 const IMAGE_TYPES = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
@@ -278,13 +278,13 @@ const server = http.createServer(async (req, res) => {
       let monthly = 0;
       let details = { property: clean(body.propertyType, 120), frequency: "Once", crew: "", supplies: false, addons: [] };
       if (srv && srv.mode === "rooms") {
-        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys }, srv.basePrice);
+        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys, extraKeepers: body.extraKeepers }, srv.basePrice);
         amount = q.perVisit;
         monthly = q.perMonth;
         details = {
           property: [clean(body.propertyType, 120), q.summary].filter(Boolean).join(": "),
           frequency: q.frequency.label, crew: q.crew, supplies: q.supplies > 0,
-          addons: q.addons.map(x => x.label).concat(q.supplies ? ["Cleaning supplies (" + q.supplies.toLocaleString("en-NG") + ")"] : [])
+          addons: q.addons.map(x => x.label).concat(q.extraKeepers ? [q.extraKeepers + " extra " + (q.extraKeepers === 1 ? pricing.KEEPER.one : pricing.KEEPER.many) + " (" + q.extraKeeperFee.toLocaleString("en-NG") + ")"] : []).concat(q.supplies ? ["Cleaning supplies (" + q.supplies.toLocaleString("en-NG") + ")"] : [])
         };
       } else if (srv) {
         const extras = pricing.ADDONS.filter(x => addonKeys.includes(x.key));

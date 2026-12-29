@@ -24,12 +24,12 @@
     },
     "srv-2": { // Deep home cleaning
       name: "Deep cleaning", base: 0, linen: 0, recurring: false,
-      price: { bedrooms: 5500, bathrooms: 3500, guestToilets: 2500, livingRooms: 4000, kitchens: 4500, offices: 4000, laundryRooms: 2500, bq: 5000 },
+      price: { bedrooms: 8500, bathrooms: 5000, guestToilets: 3500, livingRooms: 5500, kitchens: 6500, offices: 5500, laundryRooms: 3500, bq: 7000 },
       hours: { bedrooms: 1.5, bathrooms: 1, guestToilets: 0.5, livingRooms: 1.5, kitchens: 1.5, offices: 1, laundryRooms: 0.5, bq: 1 }
     },
     "srv-3": { // Move-in or move-out cleaning
       name: "Move-in or move-out cleaning", base: 6000, linen: 0, recurring: false,
-      price: { bedrooms: 7000, bathrooms: 4500, guestToilets: 3000, livingRooms: 6000, kitchens: 8000, offices: 5000, laundryRooms: 3000, bq: 6000 },
+      price: { bedrooms: 9500, bathrooms: 5500, guestToilets: 3500, livingRooms: 6500, kitchens: 9000, offices: 6000, laundryRooms: 3500, bq: 7500 },
       hours: { bedrooms: 1.75, bathrooms: 1.25, guestToilets: 0.5, livingRooms: 1.75, kitchens: 2, offices: 1.25, laundryRooms: 0.5, bq: 1.25 }
     },
     "srv-14": { // Short-let turnover: regular rates plus a linen change per bedroom
@@ -66,6 +66,10 @@
 
   const KEEPER = { one: "Keeper", many: "Keepers" };
   const HOURS_PER_KEEPER = 6;
+  const MAX_KEEPERS = 4;
+  // Each Keeper added on top of the number we send costs this much a visit
+  // (their transport and time). The job finishes sooner.
+  const EXTRA_KEEPER_FEE = 5000;
 
   function cleanRooms(input) {
     const rooms = {};
@@ -102,11 +106,16 @@
     const addons = ADDONS.filter(a => picked.has(a.key));
     const addonTotal = addons.reduce((t, a) => t + a.price, 0);
 
-    const perVisit = visit + supplies + addonTotal;
-    const keepers = Math.min(4, Math.max(1, Math.ceil(hours / HOURS_PER_KEEPER)));
+    const suggested = Math.min(MAX_KEEPERS, Math.max(1, Math.ceil(hours / HOURS_PER_KEEPER)));
+    const askedExtra = Math.floor(Number(input && input.extraKeepers)) || 0;
+    const extraKeepers = Math.min(MAX_KEEPERS - suggested, Math.max(0, askedExtra));
+    const keepers = suggested + extraKeepers;
+    const extraKeeperFee = extraKeepers * EXTRA_KEEPER_FEE;
+    const perVisit = visit + supplies + addonTotal + extraKeeperFee;
     const onSite = Math.max(1, Math.round((hours / keepers) * 2) / 2);
     return {
       serviceId, service: rate.name, rooms, frequency: freq, supplies, addons,
+      suggestedKeepers: suggested, extraKeepers, extraKeeperFee,
       perVisit, perMonth: perVisit * freq.perMonth, visits: freq.perMonth,
       keepers, hours: onSite,
       crew: `${keepers} ${keepers === 1 ? KEEPER.one : KEEPER.many} · about ${onSite} ${onSite === 1 ? "hour" : "hours"}`,
@@ -134,7 +143,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, ADDONS, KEEPER, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);
