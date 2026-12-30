@@ -262,6 +262,9 @@
 
     .cta { display: grid; gap: 40px; }
     @media (min-width: 900px) { .cta { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 72px; align-items: start; } }
+    /* A call to action with nothing beside it uses the full width */
+    @media (min-width: 900px) { .cta.cta-solo { grid-template-columns: 1fr; } }
+    .cta-solo .lede { max-width: 80ch; }
 
     /* Service pages */
     .page-top { background: var(--paper); padding: 28px 0 52px; border-bottom: 1px solid var(--line); }
@@ -2092,7 +2095,7 @@
         </section>
 
         <section class="band band-paper">
-          <div class="wrap cta">
+          <div class="wrap cta cta-solo">
             <div>
               <h2>Offices, estates and several short-lets</h2>
               <p class="lede muted">For bigger places we agree the days and the checklist with you, then send a written price.</p>
