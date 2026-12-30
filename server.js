@@ -278,7 +278,7 @@ const server = http.createServer(async (req, res) => {
       let monthly = 0;
       let details = { property: clean(body.propertyType, 120), frequency: "Once", crew: "", supplies: false, addons: [] };
       if (srv && srv.mode === "rooms") {
-        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys, extraKeepers: body.extraKeepers }, srv.basePrice);
+        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys, pieces: body.pieces, extraKeepers: body.extraKeepers }, srv.basePrice);
         amount = q.perVisit;
         monthly = q.perMonth;
         details = {
@@ -287,8 +287,8 @@ const server = http.createServer(async (req, res) => {
           addons: q.addons.map(x => x.label).concat(q.extraKeepers ? [q.extraKeepers + " extra " + (q.extraKeepers === 1 ? pricing.KEEPER.one : pricing.KEEPER.many) + " (" + q.extraKeeperFee.toLocaleString("en-NG") + ")"] : []).concat(q.supplies ? ["Cleaning supplies (" + q.supplies.toLocaleString("en-NG") + ")"] : [])
         };
       } else if (srv) {
-        const extras = pricing.ADDONS.filter(x => addonKeys.includes(x.key));
-        amount = srv.basePrice + extras.reduce((t, x) => t + x.price, 0);
+        const extras = pricing.pickAddons({ addons: addonKeys, pieces: body.pieces });
+        amount = srv.basePrice + extras.reduce((t, x) => t + x.total, 0);
         details.addons = extras.map(x => x.label);
       }
       const isQuote = wantsQuote || amount === 0;

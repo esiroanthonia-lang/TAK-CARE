@@ -1023,9 +1023,24 @@
     { key: "windows", label: "Inside windows", price: 4500 },
     { key: "sofa", label: "Sofa wash", price: 9500 },
     { key: "carpet", label: "Carpet or rug wash", price: 7000 },
-    { key: "laundry", label: "Laundry and ironing (one basket)", price: 6000 },
-    { key: "compound", label: "Sweep and wash the compound", price: 8000 }
+    { key: "compound", label: "Sweep and wash the compound", price: 8000 },
+    // Priced per piece of clothing. A bedsheet or duvet counts as 2 pieces.
+    { key: "washIron", label: "Wash and iron", price: 500, unit: "piece", step: 5, max: 100 },
+    { key: "ironOnly", label: "Ironing only", price: 250, unit: "piece", step: 5, max: 100 }
   ];
+
+  // The extras chosen: flat ones by key in input.addons, per-piece ones by count in input.pieces.
+  function pickAddons(input) {
+    const picked = new Set(Array.isArray(input && input.addons) ? input.addons.map(String) : []);
+    const pieces = (input && input.pieces) || {};
+    return ADDONS.map(a => {
+      if (a.unit) {
+        const n = Math.min(a.max, Math.max(0, Math.floor(Number(pieces[a.key])) || 0));
+        return n > 0 ? Object.assign({}, a, { qty: n, total: n * a.price, label: `${a.label} (${n} ${n === 1 ? "piece" : "pieces"})` }) : null;
+      }
+      return picked.has(a.key) ? Object.assign({}, a, { qty: 1, total: a.price }) : null;
+    }).filter(Boolean);
+  }
 
   // Cleaning products and equipment, if the customer doesn't have their own.
   function suppliesFee(rooms) {
@@ -1070,9 +1085,8 @@
     if (freq.off) visit = Math.max(visit - freq.off, roundTo(visit / 2, 500));
 
     const supplies = input && input.supplies ? suppliesFee(rooms) : 0;
-    const picked = new Set(Array.isArray(input && input.addons) ? input.addons : []);
-    const addons = ADDONS.filter(a => picked.has(a.key));
-    const addonTotal = addons.reduce((t, a) => t + a.price, 0);
+    const addons = pickAddons(input);
+    const addonTotal = addons.reduce((t, a) => t + a.total, 0);
 
     const suggested = Math.min(MAX_KEEPERS, Math.max(1, Math.ceil(hours / HOURS_PER_KEEPER)));
     const askedExtra = Math.floor(Number(input && input.extraKeepers)) || 0;
@@ -1112,7 +1126,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, pickAddons, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);
@@ -1222,9 +1236,9 @@
             ]
           }
         ],
-        addons: ["Extra Ironing Bundle (₦4,500)", "Bed Linen & Towel Change (₦5,000)", "Wardrobe Re-arrangement (₦8,000)", "Pantry Labelling & Sorting (₦7,500)"],
+        addons: ["Ironing only (₦250 a piece)", "Wash and iron (₦500 a piece)", "Bed Linen & Towel Change (₦5,000)", "Wardrobe Re-arrangement (₦8,000)", "Pantry Labelling & Sorting (₦7,500)"],
         faqs: [
-          { q: "How are laundry and ironing priced?", a: "Laundry and ironing can be booked by estimated basket/item count or bundled alongside a regular home cleaning appointment." },
+          { q: "How are laundry and ironing priced?", a: "By the piece of clothing: wash and iron is ₦500 a piece, and ironing only is ₦250 a piece. A bedsheet or duvet counts as 2 pieces. You can add it on its own or with a home cleaning visit." },
           { q: "Can I combine Home Organisation with Deep Cleaning?", a: "Yes. Many homeowners book a Deep Clean first, followed by Wardrobe and Kitchen Organisation." }
         ]
       },
@@ -1518,7 +1532,7 @@
       { key: "bedrooms", label: "Bedrooms", min: 1, max: 10 },
       { key: "bathrooms", label: "Bathrooms and toilets", min: 1, max: 10 }
     ];
-    const picker = { service: "srv-2", bedrooms: 3, bathrooms: 3, supplies: false, extraKeepers: 0, addons: [] };
+    const picker = { service: "srv-2", bedrooms: 3, bathrooms: 3, supplies: false, extraKeepers: 0, addons: [], pieces: {} };
 
     function pickerQuote() {
       const srv = appState.services.find(s => s.id === picker.service);
@@ -1527,7 +1541,8 @@
         rooms: { bedrooms: picker.bedrooms, bathrooms: picker.bathrooms, livingRooms: 1, kitchens: 1 },
         supplies: picker.supplies,
         extraKeepers: picker.extraKeepers,
-        addons: picker.addons
+        addons: picker.addons,
+        pieces: picker.pieces
       }, srv.basePrice);
     }
 
@@ -1557,6 +1572,14 @@
 
     function stepPickerKeepers(delta) {
       picker.extraKeepers = Math.max(0, picker.extraKeepers + delta);
+      updatePickerOutput();
+    }
+
+    function stepPickerPiece(key, dir) {
+      const a = TAKPricing.ADDONS.find(x => x.key === key);
+      picker.pieces[key] = Math.min(a.max, Math.max(0, (picker.pieces[key] || 0) + dir * a.step));
+      document.getElementById("pick-piece-" + key).textContent = picker.pieces[key];
+      document.querySelector(`[data-piece="${key}"][data-dir="-1"]`).disabled = picker.pieces[key] <= 0;
       updatePickerOutput();
     }
 
@@ -1609,6 +1632,8 @@
       if (sup) sup.checked = true;
       appState.modalExtraKeepers = picker.extraKeepers;
       document.querySelectorAll(".m-addon").forEach(cb => { cb.checked = picker.addons.includes(cb.dataset.key); });
+      appState.modalPieces = Object.assign({}, picker.pieces);
+      syncModalPieces();
       renderModalRooms();
       recalculateModalPrice();
     }
@@ -1689,8 +1714,20 @@
 
             <fieldset>
               <legend>Extras</legend>
-              <div class="chips">${TAKPricing.ADDONS.map(a => `<button type="button" class="chip" aria-pressed="${picker.addons.includes(a.key)}" onclick="togglePickerAddon('${a.key}', this)">${a.label} +${formatNaira(a.price)}</button>`).join("")}</div>
+              <div class="chips">${TAKPricing.ADDONS.filter(a => !a.unit).map(a => `<button type="button" class="chip" aria-pressed="${picker.addons.includes(a.key)}" onclick="togglePickerAddon('${a.key}', this)">${a.label} +${formatNaira(a.price)}</button>`).join("")}</div>
             </fieldset>
+            <div class="counts-row">
+              ${TAKPricing.ADDONS.filter(a => a.unit).map(a => `
+                <fieldset>
+                  <legend>${a.label}, ${formatNaira(a.price)} a piece</legend>
+                  <div class="stepper">
+                    <button type="button" data-piece="${a.key}" data-dir="-1" aria-label="Fewer pieces: ${a.label}" onclick="stepPickerPiece('${a.key}', -1)" ${(picker.pieces[a.key] || 0) > 0 ? "" : "disabled"}>&minus;</button>
+                    <output id="pick-piece-${a.key}" aria-live="polite">${picker.pieces[a.key] || 0}</output>
+                    <button type="button" data-piece="${a.key}" data-dir="1" aria-label="More pieces: ${a.label}" onclick="stepPickerPiece('${a.key}', 1)">+</button>
+                  </div>
+                </fieldset>`).join("")}
+            </div>
+            <p class="stepper-note">Clothes are counted by the piece. A bedsheet or duvet counts as 2.</p>
 
             <div class="picker-out">
               <div>
@@ -2374,6 +2411,8 @@
       const freq = document.getElementById("m-freq");
       if (freq) freq.value = "once";
       document.querySelectorAll(".m-addon").forEach(cb => { cb.checked = false; });
+      appState.modalPieces = {};
+      syncModalPieces();
       const safety = document.getElementById("m-safety");
       if (safety) safety.checked = false;
       renderModalRooms();
@@ -2424,11 +2463,39 @@
       const box = document.getElementById("m-addons");
       if (!box || box.dataset.ready) return;
       box.dataset.ready = "1";
-      box.innerHTML = TAKPricing.ADDONS.map(a => `
+      const B = "w-7 h-7 rounded-sm border border-[#C9C2B4] bg-white text-base leading-none text-[#0F3D22] disabled:opacity-40";
+      box.innerHTML = TAKPricing.ADDONS.filter(a => !a.unit).map(a => `
         <label class="flex items-center justify-between gap-2 p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2] cursor-pointer">
           <span><input type="checkbox" class="m-addon mr-1.5 accent-[#0F3D22]" data-key="${a.key}" data-name="${a.label}" onchange="recalculateModalPrice()">${a.label}</span>
           <span class="font-bold text-[#0F3D22] whitespace-nowrap">${formatNaira(a.price)}</span>
-        </label>`).join("");
+        </label>`).join("") + TAKPricing.ADDONS.filter(a => a.unit).map(a => `
+        <div class="sm:col-span-3 flex items-center justify-between gap-3 p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2]">
+          <span><b class="text-[#0F3D22]">${a.label}</b>, ${formatNaira(a.price)} a piece of clothing. A bedsheet or duvet counts as 2.</span>
+          <span class="flex items-center gap-2">
+            <button type="button" class="${B}" id="m-piece-less-${a.key}" aria-label="Fewer pieces: ${a.label}" onclick="stepModalPiece('${a.key}', -1)">&minus;</button>
+            <output id="m-piece-${a.key}" class="w-8 text-center font-bold text-[#0F3D22]" aria-live="polite">0</output>
+            <button type="button" class="${B}" aria-label="More pieces: ${a.label}" onclick="stepModalPiece('${a.key}', 1)">+</button>
+          </span>
+        </div>`).join("");
+      syncModalPieces();
+    }
+
+    function stepModalPiece(key, dir) {
+      const a = TAKPricing.ADDONS.find(x => x.key === key);
+      const pieces = appState.modalPieces || (appState.modalPieces = {});
+      pieces[key] = Math.min(a.max, Math.max(0, (pieces[key] || 0) + dir * a.step));
+      syncModalPieces();
+      recalculateModalPrice();
+    }
+
+    function syncModalPieces() {
+      const pieces = appState.modalPieces || {};
+      TAKPricing.ADDONS.filter(a => a.unit).forEach(a => {
+        const out = document.getElementById("m-piece-" + a.key);
+        if (out) out.textContent = pieces[a.key] || 0;
+        const less = document.getElementById("m-piece-less-" + a.key);
+        if (less) less.disabled = !(pieces[a.key] > 0);
+      });
     }
 
     function modalService() {
@@ -2443,6 +2510,7 @@
         frequency: (document.getElementById("m-freq") || {}).value || "once",
         supplies: !!supplies && supplies.value === "1",
         addons: Array.from(document.querySelectorAll(".m-addon:checked")).map(cb => cb.dataset.key),
+        pieces: Object.assign({}, appState.modalPieces || {}),
         extraKeepers: appState.modalExtraKeepers || 0
       };
     }
@@ -2453,8 +2521,8 @@
       if (!srv) return null;
       const input = modalQuoteInput();
       if (srv.mode === "rooms") return TAKPricing.quote(srv.id, input, srv.basePrice);
-      const addons = TAKPricing.ADDONS.filter(a => input.addons.includes(a.key));
-      const perVisit = srv.basePrice + addons.reduce((t, a) => t + a.price, 0);
+      const addons = TAKPricing.pickAddons(input);
+      const perVisit = srv.basePrice + addons.reduce((t, a) => t + a.total, 0);
       return { perVisit, perMonth: perVisit, visits: 1, crew: "", summary: "", supplies: 0, addons, frequency: TAKPricing.FREQUENCIES[0] };
     }
 
@@ -2899,6 +2967,7 @@
           frequency: input.frequency,
           supplies: input.supplies,
           addons: input.addons,
+          pieces: input.pieces,
           extraKeepers: input.extraKeepers,
           location: document.getElementById("m-location").value,
           address: document.getElementById("m-address") ? document.getElementById("m-address").value : "",

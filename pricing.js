@@ -58,9 +58,24 @@
     { key: "windows", label: "Inside windows", price: 4500 },
     { key: "sofa", label: "Sofa wash", price: 9500 },
     { key: "carpet", label: "Carpet or rug wash", price: 7000 },
-    { key: "laundry", label: "Laundry and ironing (one basket)", price: 6000 },
-    { key: "compound", label: "Sweep and wash the compound", price: 8000 }
+    { key: "compound", label: "Sweep and wash the compound", price: 8000 },
+    // Priced per piece of clothing. A bedsheet or duvet counts as 2 pieces.
+    { key: "washIron", label: "Wash and iron", price: 500, unit: "piece", step: 5, max: 100 },
+    { key: "ironOnly", label: "Ironing only", price: 250, unit: "piece", step: 5, max: 100 }
   ];
+
+  // The extras chosen: flat ones by key in input.addons, per-piece ones by count in input.pieces.
+  function pickAddons(input) {
+    const picked = new Set(Array.isArray(input && input.addons) ? input.addons.map(String) : []);
+    const pieces = (input && input.pieces) || {};
+    return ADDONS.map(a => {
+      if (a.unit) {
+        const n = Math.min(a.max, Math.max(0, Math.floor(Number(pieces[a.key])) || 0));
+        return n > 0 ? Object.assign({}, a, { qty: n, total: n * a.price, label: `${a.label} (${n} ${n === 1 ? "piece" : "pieces"})` }) : null;
+      }
+      return picked.has(a.key) ? Object.assign({}, a, { qty: 1, total: a.price }) : null;
+    }).filter(Boolean);
+  }
 
   // Cleaning products and equipment, if the customer doesn't have their own.
   function suppliesFee(rooms) {
@@ -105,9 +120,8 @@
     if (freq.off) visit = Math.max(visit - freq.off, roundTo(visit / 2, 500));
 
     const supplies = input && input.supplies ? suppliesFee(rooms) : 0;
-    const picked = new Set(Array.isArray(input && input.addons) ? input.addons : []);
-    const addons = ADDONS.filter(a => picked.has(a.key));
-    const addonTotal = addons.reduce((t, a) => t + a.price, 0);
+    const addons = pickAddons(input);
+    const addonTotal = addons.reduce((t, a) => t + a.total, 0);
 
     const suggested = Math.min(MAX_KEEPERS, Math.max(1, Math.ceil(hours / HOURS_PER_KEEPER)));
     const askedExtra = Math.floor(Number(input && input.extraKeepers)) || 0;
@@ -147,7 +161,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, pickAddons, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);
