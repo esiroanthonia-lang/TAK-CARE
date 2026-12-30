@@ -82,6 +82,17 @@
     return 5500 + 500 * Math.min(10, Math.max(1, rooms.bedrooms || 0));
   }
 
+  // Tools the customer doesn't have and wants the Keeper to bring, each a small fee a visit.
+  const TOOLS = [
+    { key: "mop", label: "Mop" },
+    { key: "broom", label: "Broom" },
+    { key: "bucket", label: "Bucket" },
+    { key: "packer", label: "Packer (dustpan)" },
+    { key: "brush", label: "Scrubbing brush" },
+    { key: "cloths", label: "Cleaning cloths" }
+  ];
+  const TOOL_FEE = 1000;
+
   const KEEPER = { one: "Keeper", many: "Keepers" };
   const HOURS_PER_KEEPER = 6;
   const MAX_KEEPERS = 4;
@@ -128,10 +139,13 @@
     const extraKeepers = Math.min(MAX_KEEPERS - suggested, Math.max(0, askedExtra));
     const keepers = suggested + extraKeepers;
     const extraKeeperFee = extraKeepers * EXTRA_KEEPER_FEE;
-    const perVisit = visit + supplies + addonTotal + extraKeeperFee;
+    const wanted = new Set(Array.isArray(input && input.tools) ? input.tools.map(String) : []);
+    const tools = TOOLS.filter(t => wanted.has(t.key));
+    const toolsFee = tools.length * TOOL_FEE;
+    const perVisit = visit + supplies + addonTotal + extraKeeperFee + toolsFee;
     const onSite = Math.max(1, Math.round((hours / keepers) * 2) / 2);
     return {
-      serviceId, service: rate.name, rooms, frequency: freq, supplies, addons,
+      serviceId, service: rate.name, rooms, frequency: freq, supplies, addons, tools, toolsFee,
       suggestedKeepers: suggested, extraKeepers, extraKeeperFee,
       perVisit, perMonth: perVisit * freq.perMonth, visits: freq.perMonth,
       isPlan: freq.off > 0, savedPerMonth: freq.off * freq.perMonth,
@@ -161,7 +175,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, pickAddons, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, pickAddons, TOOLS, TOOL_FEE, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);

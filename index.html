@@ -208,6 +208,7 @@
     .stepper button:hover:not(:disabled) { border-color: #fff; background: rgba(255,255,255,.08); }
     .stepper button:disabled { opacity: .35; cursor: default; }
     .estimate-note { margin-top: 20px; max-width: 70ch; font-size: 14px; color: #fff; padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(255,255,255,.06); }
+    .supplies-hint { display: block; font-size: 13px; opacity: .75; font-weight: 400; }
     .stepper-note { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.7); }
     .stepper output { min-width: 2ch; text-align: center; font-size: 24px; font-weight: 700; }
     .picker-out { display: grid; gap: 20px; margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.2); align-items: end; }
@@ -817,11 +818,17 @@
               </div>
               <fieldset class="p-3.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2]">
                 <legend class="px-1 text-sm font-bold text-[#0F3D22]">Do you need us to bring cleaning supplies?</legend>
+                <p class="mb-2 text-xs text-[#57534E]">Soap, detergent, Jik, disinfectant and polish.</p>
                 <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#14281D]">
                   <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="m-supplies" value="0" checked onchange="recalculateModalPrice()" class="accent-[#0F3D22]"> No, I have my own products</label>
                   <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="m-supplies" value="1" onchange="recalculateModalPrice()" class="accent-[#0F3D22]"><span>Yes, bring them (<span id="m-supplies-price"></span>)</span></label>
                 </div>
                 <p class="mt-2 text-xs text-[#57534E]">If you say no, please have cleaning products ready for your Keepers.</p>
+              </fieldset>
+              <fieldset class="p-3.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2]">
+                <legend class="px-1 text-sm font-bold text-[#0F3D22]">Any cleaning tools you don't have?</legend>
+                <p class="mb-2 text-xs text-[#57534E]">Tick any you don't have and your Keeper will bring them (+<span id="m-tool-fee"></span> each).</p>
+                <div id="m-tools" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-[#14281D]"></div>
               </fieldset>
             </div>
 
@@ -901,7 +908,8 @@
                   <li>Show us anything fragile or that shouldn't be moved.</li>
                   <li>Have an adult at home to let us in, or tell us how to get in.</li>
                   <li>Provide water for cleaning: running water, or filled drums or buckets.</li>
-                  <li>Tell us if there may be no light on the day.</li>
+                  <li>Have a mop, broom, bucket and packer ready, unless you asked us to bring them.</li>
+                  <li>No light? We can still clean. For ironing or anything that needs power, please put on your generator or inverter.</li>
                 </ul>
                 <label class="mt-3 flex items-start gap-2 cursor-pointer font-semibold">
                   <input type="checkbox" id="m-safety" class="mt-1 accent-[#0F3D22]">
@@ -1050,6 +1058,17 @@
     return 5500 + 500 * Math.min(10, Math.max(1, rooms.bedrooms || 0));
   }
 
+  // Tools the customer doesn't have and wants the Keeper to bring, each a small fee a visit.
+  const TOOLS = [
+    { key: "mop", label: "Mop" },
+    { key: "broom", label: "Broom" },
+    { key: "bucket", label: "Bucket" },
+    { key: "packer", label: "Packer (dustpan)" },
+    { key: "brush", label: "Scrubbing brush" },
+    { key: "cloths", label: "Cleaning cloths" }
+  ];
+  const TOOL_FEE = 1000;
+
   const KEEPER = { one: "Keeper", many: "Keepers" };
   const HOURS_PER_KEEPER = 6;
   const MAX_KEEPERS = 4;
@@ -1096,10 +1115,13 @@
     const extraKeepers = Math.min(MAX_KEEPERS - suggested, Math.max(0, askedExtra));
     const keepers = suggested + extraKeepers;
     const extraKeeperFee = extraKeepers * EXTRA_KEEPER_FEE;
-    const perVisit = visit + supplies + addonTotal + extraKeeperFee;
+    const wanted = new Set(Array.isArray(input && input.tools) ? input.tools.map(String) : []);
+    const tools = TOOLS.filter(t => wanted.has(t.key));
+    const toolsFee = tools.length * TOOL_FEE;
+    const perVisit = visit + supplies + addonTotal + extraKeeperFee + toolsFee;
     const onSite = Math.max(1, Math.round((hours / keepers) * 2) / 2);
     return {
-      serviceId, service: rate.name, rooms, frequency: freq, supplies, addons,
+      serviceId, service: rate.name, rooms, frequency: freq, supplies, addons, tools, toolsFee,
       suggestedKeepers: suggested, extraKeepers, extraKeeperFee,
       perVisit, perMonth: perVisit * freq.perMonth, visits: freq.perMonth,
       isPlan: freq.off > 0, savedPerMonth: freq.off * freq.perMonth,
@@ -1129,7 +1151,7 @@
       .join(", ");
   }
 
-  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, pickAddons, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
+  const api = { ROOMS, RATES, FREQUENCIES, PLAN_OFF, ADDONS, pickAddons, TOOLS, TOOL_FEE, KEEPER, MAX_KEEPERS, EXTRA_KEEPER_FEE, quote, defaultFrom, suppliesFee, isRoomPriced: id => !!RATES[id] };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TAKPricing = api;
 })(typeof window !== "undefined" ? window : this);
@@ -1205,7 +1227,7 @@
         ],
         addons: ["Oven Cleaning (₦4,500)", "Refrigerator Cleaning (₦4,000)", "Sofa Upholstery Cleaning (₦9,500)", "Carpet & Rug Cleaning (₦7,000)", "Interior Window Cleaning (₦4,500)", "External Interlocking Compound Wash (₦8,000)"],
         faqs: [
-          { q: "Do I need to provide cleaning materials and equipment?", a: "We can use your cleaning products if you have them. If you don't, we bring our own for an extra charge. Just tell us when you book." },
+          { q: "Do I need to provide cleaning materials and equipment?", a: "Cleaning supplies are soap, detergent, Jik, disinfectant and polish. We can use yours, or bring ours for an extra charge. Please also have a mop, broom, bucket and packer ready. If you don't have any of them, tick them when you book and your Keeper brings them for a small fee." },
           { q: "How is post-construction cleaning priced?", a: "Because renovation dust and residue vary widely, post-construction cleaning is routed for a rapid quotation review—you can upload photos or request a site check." }
         ]
       },
@@ -1740,7 +1762,7 @@
               </div>
               <label class="bq">
                 <input type="checkbox" ${picker.supplies ? "checked" : ""} onchange="picker.supplies = this.checked; updatePickerOutput();" />
-                <span>Bring cleaning supplies (+<span id="picker-supplies-fee">${formatNaira(TAKPricing.suppliesFee({ bedrooms: picker.bedrooms }))}</span>)</span>
+                <span>Bring cleaning supplies (+<span id="picker-supplies-fee">${formatNaira(TAKPricing.suppliesFee({ bedrooms: picker.bedrooms }))}</span>)<small class="supplies-hint">Soap, detergent, Jik, disinfectant and polish</small></span>
               </label>
               <button class="btn btn-gold" onclick="bookFromPicker()">Book this clean</button>
             </div>
@@ -1780,7 +1802,7 @@
                 <li><div><b>We do the work</b><span>The team arrives in the agreed time window and works through a written checklist.</span></div></li>
                 <li><div><b>Check it with us</b><span>Walk through the space before the team leaves and point out anything that needs another look.</span></div></li>
               </ol>
-              <p class="note"><b>Supplies:</b> We can use your cleaning products. If you don't have any, we bring ours for an extra charge. Tell us when you book.</p>
+              <p class="note"><b>Supplies and tools:</b> Cleaning supplies are soap, detergent, Jik, disinfectant and polish. We can use yours, or bring ours for an extra charge. Please have a mop, broom, bucket and packer ready, or tick the ones you don't have when you book and we'll bring them.</p>
             </div>
           </div>
         </section>
@@ -2086,7 +2108,7 @@
               </div>
               <label class="bq">
                 <input type="checkbox" ${plan.supplies ? "checked" : ""} onchange="plan.supplies = this.checked; updatePlanOutput();" />
-                <span>Bring cleaning supplies (+<span id="plan-supplies-fee">${formatNaira(TAKPricing.suppliesFee({ bedrooms: plan.bedrooms }))}</span> a visit)</span>
+                <span>Bring cleaning supplies (+<span id="plan-supplies-fee">${formatNaira(TAKPricing.suppliesFee({ bedrooms: plan.bedrooms }))}</span> a visit)<small class="supplies-hint">Soap, detergent, Jik, disinfectant and polish</small></span>
               </label>
               <button class="btn btn-gold" onclick="startPlan()">Start this plan</button>
             </div>
@@ -2164,9 +2186,9 @@
       );
       const faqs = [
         ["Which areas do you cover?", "Lagos, Ogun State and Ibadan. If you're nearby but not sure we cover your area, call or WhatsApp us on 0808 481 7489."],
-        ["Do I need to provide cleaning supplies?", "We can use your cleaning products if you have them. If you don't, we bring our own for an extra charge. Just tell us when you book."],
+        ["Do I need to provide cleaning supplies?", "Cleaning supplies are soap, detergent, Jik, disinfectant and polish. We can use yours, or bring ours for an extra charge. Please also have a mop, broom, bucket and packer ready. If you don't have any of them, tick them when you book and your Keeper brings them for a small fee."],
         ["How are jobs priced?", "Home cleaning and short-let turnovers are priced by the number of rooms, and the price you see online is an estimate. It can change once we see the home, for example a large parlour with lots of chairs, and we agree any change with you before we start. Cleaning after building work, offices and facilities are quoted after photos or a site visit."],
-        ["What should I do before the Keeper arrives?", "Keep dogs and other pets tied, caged or in a closed room while we work. Put away cash, jewellery and other valuables, and show us anything fragile or that shouldn't be moved. Provide water for cleaning, either running water or filled drums or buckets. Have an adult at home to let us in, or tell us how to get in, and let us know if there may be no light on the day."],
+        ["What should I do before the Keeper arrives?", "Keep dogs and other pets tied, caged or in a closed room while we work. Put away cash, jewellery and other valuables, and show us anything fragile or that shouldn't be moved. Provide water for cleaning, either running water or filled drums or buckets. Have an adult at home to let us in, or tell us how to get in. If there's no light, we can still clean, but please put on your generator or inverter for ironing or anything that needs power."],
         ["Can you check on my property if I live abroad?", "Yes. We check the parts of the property we can see and send you photo notes. This isn't a structural or engineering survey."],
         ["Do you do plumbing or electrical repairs?", "We arrange approved technicians for the repairs you agree to, and follow up until the work is finished."],
         ["How do I pay?", todo("payment methods, such as bank transfer, card or Paystack, and invoice terms")]
@@ -2416,6 +2438,7 @@
       document.querySelectorAll(".m-addon").forEach(cb => { cb.checked = false; });
       appState.modalPieces = {};
       syncModalPieces();
+      document.querySelectorAll(".m-tool").forEach(cb => { cb.checked = false; });
       const safety = document.getElementById("m-safety");
       if (safety) safety.checked = false;
       renderModalRooms();
@@ -2483,6 +2506,15 @@
       syncModalPieces();
     }
 
+    function renderModalTools() {
+      const box = document.getElementById("m-tools");
+      if (!box || box.dataset.ready) return;
+      box.dataset.ready = "1";
+      document.getElementById("m-tool-fee").textContent = formatNaira(TAKPricing.TOOL_FEE);
+      box.innerHTML = TAKPricing.TOOLS.map(t => `
+        <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="m-tool accent-[#0F3D22]" data-key="${t.key}" onchange="recalculateModalPrice()"> ${t.label}</label>`).join("");
+    }
+
     function stepModalPiece(key, dir) {
       const a = TAKPricing.ADDONS.find(x => x.key === key);
       const pieces = appState.modalPieces || (appState.modalPieces = {});
@@ -2514,6 +2546,7 @@
         supplies: !!supplies && supplies.value === "1",
         addons: Array.from(document.querySelectorAll(".m-addon:checked")).map(cb => cb.dataset.key),
         pieces: Object.assign({}, appState.modalPieces || {}),
+        tools: Array.from(document.querySelectorAll(".m-tool:checked")).map(cb => cb.dataset.key),
         extraKeepers: appState.modalExtraKeepers || 0
       };
     }
@@ -2545,6 +2578,7 @@
         </option>
       `).join("");
       renderModalAddons();
+      renderModalTools();
       renderModalRooms();
       recalculateModalPrice();
     }
@@ -2599,7 +2633,8 @@
       const dateVal = document.getElementById("m-date").value || "Next available day";
       const extras = (q ? q.addons.map(a => a.label) : [])
         .concat(q && q.extraKeepers ? [`${q.extraKeepers} extra ${q.extraKeepers === 1 ? TAKPricing.KEEPER.one : TAKPricing.KEEPER.many}`] : [])
-        .concat(q && q.supplies ? ["Cleaning supplies"] : []);
+        .concat(q && q.supplies ? ["Cleaning supplies"] : [])
+        .concat(q && q.tools && q.tools.length ? [`Tools to bring: ${q.tools.map(t => t.label.toLowerCase()).join(", ")}`] : []);
 
       document.getElementById("rev-service").textContent = srv ? srv.name : "";
       document.getElementById("rev-property").textContent = q && q.summary ? `${propType}: ${q.summary}` : propType;
@@ -2971,6 +3006,7 @@
           supplies: input.supplies,
           addons: input.addons,
           pieces: input.pieces,
+          tools: input.tools,
           extraKeepers: input.extraKeepers,
           location: document.getElementById("m-location").value,
           address: document.getElementById("m-address") ? document.getElementById("m-address").value : "",

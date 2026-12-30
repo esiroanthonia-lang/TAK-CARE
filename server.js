@@ -278,13 +278,13 @@ const server = http.createServer(async (req, res) => {
       let monthly = 0;
       let details = { property: clean(body.propertyType, 120), frequency: "Once", crew: "", supplies: false, addons: [] };
       if (srv && srv.mode === "rooms") {
-        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys, pieces: body.pieces, extraKeepers: body.extraKeepers }, srv.basePrice);
+        const q = pricing.quote(srv.id, { rooms: body.rooms, frequency: body.frequency, supplies: body.supplies === true, addons: addonKeys, pieces: body.pieces, tools: body.tools, extraKeepers: body.extraKeepers }, srv.basePrice);
         amount = q.perVisit;
         monthly = q.perMonth;
         details = {
           property: [clean(body.propertyType, 120), q.summary].filter(Boolean).join(": "),
           frequency: q.frequency.label, crew: q.crew, supplies: q.supplies > 0,
-          addons: q.addons.map(x => x.label).concat(q.extraKeepers ? [q.extraKeepers + " extra " + (q.extraKeepers === 1 ? pricing.KEEPER.one : pricing.KEEPER.many) + " (" + q.extraKeeperFee.toLocaleString("en-NG") + ")"] : []).concat(q.supplies ? ["Cleaning supplies (" + q.supplies.toLocaleString("en-NG") + ")"] : [])
+          addons: q.addons.map(x => x.label).concat(q.extraKeepers ? [q.extraKeepers + " extra " + (q.extraKeepers === 1 ? pricing.KEEPER.one : pricing.KEEPER.many) + " (" + q.extraKeeperFee.toLocaleString("en-NG") + ")"] : []).concat(q.supplies ? ["Cleaning supplies (" + q.supplies.toLocaleString("en-NG") + ")"] : []).concat(q.tools.length ? ["Tools to bring: " + q.tools.map(t => t.label).join(", ") + " (" + q.toolsFee.toLocaleString("en-NG") + ")"] : [])
         };
       } else if (srv) {
         const extras = pricing.pickAddons({ addons: addonKeys, pieces: body.pieces });
