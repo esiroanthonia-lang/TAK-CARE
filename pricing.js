@@ -55,13 +55,18 @@
   const ADDONS = [
     { key: "oven", label: "Inside the oven", price: 4500 },
     { key: "fridge", label: "Inside the fridge", price: 4000 },
-    { key: "windows", label: "Inside windows", price: 4500 },
     { key: "sofa", label: "Sofa wash", price: 9500 },
     { key: "carpet", label: "Carpet or rug wash", price: 7000 },
     { key: "compound", label: "Sweep and wash the compound", price: 8000 },
-    // Priced per piece of clothing. A bedsheet or duvet counts as 2 pieces.
-    { key: "washIron", label: "Wash and iron", price: 500, unit: "piece", step: 5, max: 100 },
-    { key: "ironOnly", label: "Ironing only", price: 250, unit: "piece", step: 5, max: 100 }
+    // Counted extras: priced per window or per piece of clothing.
+    { key: "windowsIn", label: "Windows, inside", price: 500, unit: "window", units: "windows", step: 1, max: 60,
+      note: "One window is one frame, with all its glass panes and burglar-proof bars." },
+    { key: "windowsBoth", label: "Windows, inside and outside", price: 1000, unit: "window", units: "windows", step: 1, max: 60,
+      note: "Upstairs windows need a ladder for the outside. Please have one ready." },
+    { key: "washIron", label: "Wash and iron", price: 500, unit: "piece", units: "pieces", step: 5, max: 100,
+      note: "Clothes are counted by the piece. A bedsheet or duvet counts as 2." },
+    { key: "ironOnly", label: "Ironing only", price: 250, unit: "piece", units: "pieces", step: 5, max: 100,
+      note: "Clothes are counted by the piece. A bedsheet or duvet counts as 2." }
   ];
 
   // The extras chosen: flat ones by key in input.addons, per-piece ones by count in input.pieces.
@@ -71,7 +76,7 @@
     return ADDONS.map(a => {
       if (a.unit) {
         const n = Math.min(a.max, Math.max(0, Math.floor(Number(pieces[a.key])) || 0));
-        return n > 0 ? Object.assign({}, a, { qty: n, total: n * a.price, label: `${a.label} (${n} ${n === 1 ? "piece" : "pieces"})` }) : null;
+        return n > 0 ? Object.assign({}, a, { qty: n, total: n * a.price, label: `${a.label} (${n} ${n === 1 ? a.unit : a.units})` }) : null;
       }
       return picked.has(a.key) ? Object.assign({}, a, { qty: 1, total: a.price }) : null;
     }).filter(Boolean);
@@ -141,7 +146,7 @@
     const extraKeeperFee = extraKeepers * EXTRA_KEEPER_FEE;
     const wanted = new Set(Array.isArray(input && input.tools) ? input.tools.map(String) : []);
     const tools = TOOLS.filter(t => wanted.has(t.key));
-    const toolsFee = tools.length * TOOL_FEE;
+    const toolsFee = tools.reduce((t, x) => t + (x.price || TOOL_FEE), 0);
     const perVisit = visit + supplies + addonTotal + extraKeeperFee + toolsFee;
     const onSite = Math.max(1, Math.round((hours / keepers) * 2) / 2);
     return {

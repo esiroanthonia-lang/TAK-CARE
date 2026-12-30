@@ -909,6 +909,7 @@
                   <li>Have an adult at home to let us in, or tell us how to get in.</li>
                   <li>Provide water for cleaning: running water, or filled drums or buckets.</li>
                   <li>Have a mop, broom, bucket and packer ready, unless you asked us to bring them.</li>
+                  <li>For outside windows upstairs, have a ladder ready.</li>
                   <li>No light? We can still clean. For ironing or anything that needs power, please put on your generator or inverter.</li>
                 </ul>
                 <label class="mt-3 flex items-start gap-2 cursor-pointer font-semibold">
@@ -1031,13 +1032,18 @@
   const ADDONS = [
     { key: "oven", label: "Inside the oven", price: 4500 },
     { key: "fridge", label: "Inside the fridge", price: 4000 },
-    { key: "windows", label: "Inside windows", price: 4500 },
     { key: "sofa", label: "Sofa wash", price: 9500 },
     { key: "carpet", label: "Carpet or rug wash", price: 7000 },
     { key: "compound", label: "Sweep and wash the compound", price: 8000 },
-    // Priced per piece of clothing. A bedsheet or duvet counts as 2 pieces.
-    { key: "washIron", label: "Wash and iron", price: 500, unit: "piece", step: 5, max: 100 },
-    { key: "ironOnly", label: "Ironing only", price: 250, unit: "piece", step: 5, max: 100 }
+    // Counted extras: priced per window or per piece of clothing.
+    { key: "windowsIn", label: "Windows, inside", price: 500, unit: "window", units: "windows", step: 1, max: 60,
+      note: "One window is one frame, with all its glass panes and burglar-proof bars." },
+    { key: "windowsBoth", label: "Windows, inside and outside", price: 1000, unit: "window", units: "windows", step: 1, max: 60,
+      note: "Upstairs windows need a ladder for the outside. Please have one ready." },
+    { key: "washIron", label: "Wash and iron", price: 500, unit: "piece", units: "pieces", step: 5, max: 100,
+      note: "Clothes are counted by the piece. A bedsheet or duvet counts as 2." },
+    { key: "ironOnly", label: "Ironing only", price: 250, unit: "piece", units: "pieces", step: 5, max: 100,
+      note: "Clothes are counted by the piece. A bedsheet or duvet counts as 2." }
   ];
 
   // The extras chosen: flat ones by key in input.addons, per-piece ones by count in input.pieces.
@@ -1047,7 +1053,7 @@
     return ADDONS.map(a => {
       if (a.unit) {
         const n = Math.min(a.max, Math.max(0, Math.floor(Number(pieces[a.key])) || 0));
-        return n > 0 ? Object.assign({}, a, { qty: n, total: n * a.price, label: `${a.label} (${n} ${n === 1 ? "piece" : "pieces"})` }) : null;
+        return n > 0 ? Object.assign({}, a, { qty: n, total: n * a.price, label: `${a.label} (${n} ${n === 1 ? a.unit : a.units})` }) : null;
       }
       return picked.has(a.key) ? Object.assign({}, a, { qty: 1, total: a.price }) : null;
     }).filter(Boolean);
@@ -1117,7 +1123,7 @@
     const extraKeeperFee = extraKeepers * EXTRA_KEEPER_FEE;
     const wanted = new Set(Array.isArray(input && input.tools) ? input.tools.map(String) : []);
     const tools = TOOLS.filter(t => wanted.has(t.key));
-    const toolsFee = tools.length * TOOL_FEE;
+    const toolsFee = tools.reduce((t, x) => t + (x.price || TOOL_FEE), 0);
     const perVisit = visit + supplies + addonTotal + extraKeeperFee + toolsFee;
     const onSite = Math.max(1, Math.round((hours / keepers) * 2) / 2);
     return {
@@ -1225,7 +1231,7 @@
             ]
           }
         ],
-        addons: ["Oven Cleaning (₦4,500)", "Refrigerator Cleaning (₦4,000)", "Sofa Upholstery Cleaning (₦9,500)", "Carpet & Rug Cleaning (₦7,000)", "Interior Window Cleaning (₦4,500)", "External Interlocking Compound Wash (₦8,000)"],
+        addons: ["Oven Cleaning (₦4,500)", "Refrigerator Cleaning (₦4,000)", "Sofa Upholstery Cleaning (₦9,500)", "Carpet & Rug Cleaning (₦7,000)", "Windows, inside (₦500 a window)", "Windows, inside and outside (₦1,000 a window; upstairs needs a ladder)", "External Interlocking Compound Wash (₦8,000)"],
         faqs: [
           { q: "Do I need to provide cleaning materials and equipment?", a: "Cleaning supplies are soap, detergent, Jik, disinfectant and polish. We can use yours, or bring ours for an extra charge. Please also have a mop, broom, bucket and packer ready. If you don't have any of them, tick them when you book and your Keeper brings them for a small fee." },
           { q: "How is post-construction cleaning priced?", a: "Because renovation dust and residue vary widely, post-construction cleaning is routed for a rapid quotation review—you can upload photos or request a site check." }
@@ -1744,15 +1750,15 @@
             <div class="counts-row">
               ${TAKPricing.ADDONS.filter(a => a.unit).map(a => `
                 <fieldset>
-                  <legend>${a.label}, ${formatNaira(a.price)} a piece</legend>
+                  <legend>${a.label}, ${formatNaira(a.price)} a ${a.unit}</legend>
                   <div class="stepper">
-                    <button type="button" data-piece="${a.key}" data-dir="-1" aria-label="Fewer pieces: ${a.label}" onclick="stepPickerPiece('${a.key}', -1)" ${(picker.pieces[a.key] || 0) > 0 ? "" : "disabled"}>&minus;</button>
+                    <button type="button" data-piece="${a.key}" data-dir="-1" aria-label="Fewer ${a.units}: ${a.label}" onclick="stepPickerPiece('${a.key}', -1)" ${(picker.pieces[a.key] || 0) > 0 ? "" : "disabled"}>&minus;</button>
                     <output id="pick-piece-${a.key}" aria-live="polite">${picker.pieces[a.key] || 0}</output>
-                    <button type="button" data-piece="${a.key}" data-dir="1" aria-label="More pieces: ${a.label}" onclick="stepPickerPiece('${a.key}', 1)">+</button>
+                    <button type="button" data-piece="${a.key}" data-dir="1" aria-label="More ${a.units}: ${a.label}" onclick="stepPickerPiece('${a.key}', 1)">+</button>
                   </div>
                 </fieldset>`).join("")}
             </div>
-            <p class="stepper-note">Clothes are counted by the piece. A bedsheet or duvet counts as 2.</p>
+            <p class="stepper-note">${[...new Set(TAKPricing.ADDONS.filter(a => a.unit).map(a => a.note))].join(" ")}</p>
 
             <div class="picker-out">
               <div>
@@ -2496,11 +2502,11 @@
           <span class="font-bold text-[#0F3D22] whitespace-nowrap">${formatNaira(a.price)}</span>
         </label>`).join("") + TAKPricing.ADDONS.filter(a => a.unit).map(a => `
         <div class="sm:col-span-3 flex items-center justify-between gap-3 p-2.5 border border-[#E5DFD3] rounded-sm bg-[#FAF7F2]">
-          <span><b class="text-[#0F3D22]">${a.label}</b>, ${formatNaira(a.price)} a piece of clothing. A bedsheet or duvet counts as 2.</span>
+          <span><b class="text-[#0F3D22]">${a.label}</b>, ${formatNaira(a.price)} a ${a.unit}. ${a.note}</span>
           <span class="flex items-center gap-2">
-            <button type="button" class="${B}" id="m-piece-less-${a.key}" aria-label="Fewer pieces: ${a.label}" onclick="stepModalPiece('${a.key}', -1)">&minus;</button>
+            <button type="button" class="${B}" id="m-piece-less-${a.key}" aria-label="Fewer ${a.units}: ${a.label}" onclick="stepModalPiece('${a.key}', -1)">&minus;</button>
             <output id="m-piece-${a.key}" class="w-8 text-center font-bold text-[#0F3D22]" aria-live="polite">0</output>
-            <button type="button" class="${B}" aria-label="More pieces: ${a.label}" onclick="stepModalPiece('${a.key}', 1)">+</button>
+            <button type="button" class="${B}" aria-label="More ${a.units}: ${a.label}" onclick="stepModalPiece('${a.key}', 1)">+</button>
           </span>
         </div>`).join("");
       syncModalPieces();
@@ -2512,7 +2518,7 @@
       box.dataset.ready = "1";
       document.getElementById("m-tool-fee").textContent = formatNaira(TAKPricing.TOOL_FEE);
       box.innerHTML = TAKPricing.TOOLS.map(t => `
-        <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="m-tool accent-[#0F3D22]" data-key="${t.key}" onchange="recalculateModalPrice()"> ${t.label}</label>`).join("");
+        <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="m-tool accent-[#0F3D22]" data-key="${t.key}" onchange="recalculateModalPrice()"> ${t.label}${t.price ? ` (+${formatNaira(t.price)})` : ""}</label>`).join("");
     }
 
     function stepModalPiece(key, dir) {
